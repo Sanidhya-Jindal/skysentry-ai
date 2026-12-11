@@ -14,7 +14,7 @@ A docked drone patrols a logistics yard every 30 minutes. SkySentry AI reads eve
 ![Tests](https://img.shields.io/badge/tests-27%20passing-2EA44F)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**[Live demo](https://YOUR-DEPLOYMENT.vercel.app)** · [Results](#results) · [Architecture](#architecture) · [Experiments](#experiments) · [Run it](#quick-start) · [API](#api-reference)
+**[Live demo](https://skysentry-twb8.onrender.com)** · [Results](#results) · [Architecture](#architecture) · [Experiments](#experiments) · [Run it](#quick-start) · [API](#api-reference)
 
 <img src="docs/screenshots/live.jpg" alt="SkySentry AI live console: a fence intrusion waiting for operator approval, the drone feed with detections, and the night timeline" width="100%">
 
@@ -638,7 +638,7 @@ Two visual rules hold everywhere. The **blue gradient** means the agent is speak
 Requires **Python 3.10+**.
 
 ```bash
-git clone https://github.com/<your-username>/skysentry-ai.git
+git clone https://github.com/<Sanidhya-Jindal>/skysentry-ai.git
 cd skysentry-ai
 pip install -r requirements.txt
 
