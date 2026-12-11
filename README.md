@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/hero.jpg" alt="A security drone with its spotlight on, hovering over a container yard at dusk" width="100%">
+
 # SkySentry AI
 
 ### A drone security analyst that verifies before it alarms, remembers what it saw, and learns from the operator
@@ -795,9 +797,9 @@ About 2,000 lines of Python for the agent and API, and 1,100 lines of JavaScript
 
 ## What is real and what is simulated
 
-**Real:** all the agent code, rules, memory, index, tests and experiments · the DJI SRT telemetry format and parser · the warehouse park's outline, buildings and access road in Chakan, Pune (OpenStreetMap) · the drone footage and photos (stock, see credits) · the detection boxes on them (YOLOX-M, run offline) · Gemini integration (tool calling, JSON-schema parsing, vision captions) when a key is set.
+**Real:** all the agent code, rules, memory, index, tests and experiments · the DJI SRT telemetry format and parser · the warehouse park's outline, buildings and access road in Chakan, Pune (OpenStreetMap) · the drone video clips (Pexels stock footage) · the detection boxes on every picture and clip (YOLOX-M, run offline) · Gemini integration (tool calling, JSON-schema parsing, vision captions) when a key is set.
 
-**Simulated:** the yard's name, its people and events · the drone's flights and telemetry values · the frame descriptions the agent reads (the brief asks for text descriptions) · the operator's approvals and verdicts. The thermal view of RGB footage is a false-colour filter, and the dashboard labels it as one. Stock footage is chosen to match each frame: a frame about a person always shows real people, and a frame about a vehicle shows real vehicles.
+**Simulated:** the yard's name, its people and events · the drone's flights and telemetry values · the frame descriptions the agent reads (the brief asks for text descriptions) · the operator's approvals and verdicts. The camera pictures and both site maps (day and night) are AI-generated stand-ins made for this project with Gemini, one set per place and situation (fence climb, loiterer at the gate, container break-in, smoke at the tank, and so on), most with a matching thermal twin. A rule per place picks the picture from the words in each frame, so a frame about a climber shows a climber. **Auto / RGB / Thermal** switch between real twins; only where no twin exists is the view a false-colour or low-light filter, labelled *sim.* on screen.
 
 ## Limitations and next steps
 
@@ -814,7 +816,7 @@ About 2,000 lines of Python for the agent and API, and 1,100 lines of JavaScript
 - **Footage:** Pexels videos [13450403](https://www.pexels.com/video/13450403/), [20654633](https://www.pexels.com/video/20654633/), [14294644](https://www.pexels.com/video/14294644/); photos by Marcin Jozwiak ([2804929](https://www.pexels.com/photo/2804929/)) and [35501715](https://www.pexels.com/photo/35501715/). Pexels License.
 - **Map:** yard outline and buildings used for GPS: OpenStreetMap contributors (ODbL).
 - **Libraries:** YOLOX by Megvii (Apache-2.0, used offline, not shipped), FastAPI, PyYAML, google-genai.
-- **Placeholders to replace before commercial use:** the two site photos (`web/media/aerial.jpg` and `web/media/topdown.jpg`) and the thermal fence photos (`web/media/stills/fence*.jpg`) were supplied without a recorded source, so confirm their licence before any commercial use. If you swap a site photo, update its zone pixel positions in `web/media/aerial.json`.
+- **AI-generated pictures:** the 37 scene pictures in `web/media/stills/` (fence, gate, container yard, tank, car park, loading bay, office, warehouse, dock), the four site maps (`aerial*.jpg`, `topdown*.jpg`) and the banner were generated for this project by the author with Google Gemini, and ship with the code. If you swap a site map, update its zone pixel positions in `web/media/aerial.json`.
 - Every media source and licence is also listed in the dashboard under *Under the hood → Media & sources* and in `web/media/manifest.json`.
 
 Code and original assets: [MIT License](LICENSE) © 2026 Sanidhya Jindal.

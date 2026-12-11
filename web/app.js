@@ -56,10 +56,10 @@ const getFrame = async (fid) => (frameCache[fid] ||= api(`/api/frame/${fid}`));
 const PERSON_RE = /\b(person|people|man|woman|men|someone|guard|figure|intruder|rider|worker|loiter\w*)\b/i;
 const VEHICLE_RE = /\b(car|cars|truck|van|vehicle|pickup|scooter|motorcycle|bike|tanker|forklift|suv|hatchback|lorry|jeep|nexon|swift|activa|f150|prima)\b/i;
 function sceneFor(f) {
-  const z = S.man.zones[f.zone] || S.man.zones.dock;
+  const z = S.man.zones[f.zone] || S.man.zones.dock, text = (f.text || "").toLowerCase();
   const night = f.night ?? isNight(f.t);
-  let key = PERSON_RE.test(f.text || "") ? z.person : VEHICLE_RE.test(f.text || "") ? z.vehicle : (!night && z.day ? z.day : z.default);
-  if (!night && z.day && key === z.default) key = z.day;
+  const rule = z.rules.find((r) => !r.if || new RegExp(r.if).test(text));
+  let key = night ? rule.night || rule.day : rule.day || rule.night;
   const vs = S.man.variants?.[key];
   if (vs) key = vs[[...String(f.id || f.t)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % vs.length];
   const scene = S.man.scenes[key];
@@ -68,22 +68,22 @@ function sceneFor(f) {
   const clip = c && (PERSON_RE.test(f.text || "") || !c.tracks.some((t) => t.label === "person")) ? scene.clip : null;
   return { key, scene, clip, night, focus: PERSON_RE.test(f.text || "") };
 }
-function irOn(f, scene, override) {
-  const mode = override || S.ir;
-  if (scene?.ir_native) return false;           // already a thermal picture
-  if (mode === "rgb") return false;
-  if (mode === "ir") return true;
-  const night = f ? (f.night ?? isNight(f.t)) : false;
-  return night && !scene?.night;                 // real night footage stays as it is
+// What the camera shows for a frame in a mode. Thermal uses the real thermal twin of a picture when there is one,
+// RGB uses the colour twin of a thermal picture; only when no twin exists is a filter used (and labelled "sim.").
+function shown(f, override) {
+  const sc = sceneFor(f), mode = override || S.ir, M = S.man.scenes;
+  let scene = sc.scene, filter = "";
+  const thermal = mode === "ir" || (mode === "auto" && sc.night);
+  if (thermal) {
+    if (scene.thermal) scene = M[scene.thermal];
+    else if (!scene.ir_native && (mode === "ir" || !scene.night)) filter = "ir";
+  } else if (scene.ir_native) {
+    if (scene.rgb) scene = M[scene.rgb]; else filter = "gray";
+  }
+  const label = filter === "ir" ? "Thermal (sim.)" : filter === "gray" ? "Night RGB (sim.)" : scene.ir_native ? "Thermal" : sc.night ? "Night RGB" : "RGB";
+  return { ...sc, scene, filter, label, cls: filter };
 }
-// a thermal-only picture has no colour version: in RGB mode show it as a low-light black-and-white camera would
-const grayOn = (f, scene, override) => !!scene?.ir_native && (override || S.ir) === "rgb";
-function camLabel(f, scene, override) {
-  if (grayOn(f, scene, override)) return "Night RGB (sim.)";
-  if (scene?.ir_native) return "Thermal";
-  return irOn(f, scene, override) ? "Thermal (sim.)" : (f.night ?? isNight(f.t)) ? "Night RGB" : "RGB";
-}
-const thumbFor = (f) => { const { scene } = sceneFor(f); return { src: scene.thumb, ir: irOn(f, scene) }; };
+const thumbFor = (f) => { const v = shown(f); return { src: v.scene.thumb, cls: v.filter }; };
 
 class MediaView {
   constructor(el) {
@@ -155,7 +155,7 @@ class MediaView {
   destroy() { this.stopClip(); this.ro.disconnect(); }
 }
 function showFrame(mv, f, irMode) {
-  const sc = sceneFor(f); mv.still(sc.scene, { ir: irOn(f, sc.scene, irMode), gray: grayOn(f, sc.scene, irMode), focus: sc.focus }); return sc;
+  const v = shown(f, irMode); mv.still(v.scene, { ir: v.filter === "ir", gray: v.filter === "gray", focus: v.focus }); return v;
 }
 
 const zoneLL = (z) => S.ov.geo.zones[z] || S.ov.geo.center;
@@ -195,7 +195,7 @@ const VIEW = (v) => S.aer.views[v];
 class Aerial {
   constructor(el, opt = {}) {
     this.el = el; this.o = { controls: true, labels: true, route: true, fence: true, toggle: true, view: "aerial", ...opt };
-    this.v = this.o.view; this.last = null;
+    this.v = this.o.view; this.last = null; this.night = !!this.o.night;
     el.classList.add("aerial");
     this.ro = new ResizeObserver(() => this.layout()); this.ro.observe(el);
     // drag to pan, wheel to zoom
@@ -215,7 +215,7 @@ class Aerial {
     [this.fx, this.fy] = f || A.focus; this.z = this.o.zoom || 1;
     const pts = (arr) => arr.map((p) => p.join(",")).join(" ");
     const route = ["dock", ...S.ov.site.patrol.route, "dock"].map((z) => A.zones[z]).filter(Boolean);
-    el.innerHTML = `<div class="aer-layer"><img src="${A.src}" alt="${this.v === "top" ? "Top-down" : "Aerial"} photo of the site" draggable="false"><div class="aer-shade"></div>
+    el.innerHTML = `<div class="aer-layer"><img src="${this.night && A.night_src ? A.night_src : A.src}" alt="${this.v === "top" ? "Top-down" : "Aerial"} photo of the site" draggable="false"><div class="aer-shade"></div>
       <svg viewBox="0 0 ${this.W} ${this.H}" preserveAspectRatio="none" aria-hidden="true">
         ${this.o.fence ? `<polyline class="fence" points="${pts(A.fence)}"/>` : ""}
         ${this.o.route ? `<polyline class="route" points="${pts(route)}"/>` : ""}<g class="links"></g></svg>
@@ -223,7 +223,7 @@ class Aerial {
       ${this.o.controls ? `<div class="aer-ctl"><div class="stackbtn"><button data-z="1" aria-label="Zoom in" title="Zoom in">${ICON.plus}</button><button data-z="-1" aria-label="Zoom out" title="Zoom out">${ICON.minus}</button></div>
         <button class="single" data-fit aria-label="Show the whole site" title="Show the whole site">${ICON.target}</button></div>` : ""}
       ${this.o.toggle ? `<div class="aer-mode" role="group" aria-label="Map type"><button class="${this.v === "aerial" ? "on" : ""}" data-m="aerial">Aerial</button><button class="${this.v === "top" ? "on" : ""}" data-m="top">Satellite</button></div>` : ""}
-      <div class="aer-credit">Photo: supplied by the author · pins illustrative</div>`;
+      <div class="aer-credit">AI-generated site photo · pins illustrative</div>`;
     this.layer = $(".aer-layer", el); this.pinsEl = $(".aer-pins", el); this.dyn = $(".aer-dyn", el);
     if (this.o.labels) this.labels(this.o.labels === true ? null : this.o.labels);
     $$(".aer-ctl [data-z]", el).forEach((b) => (b.onclick = () => { this.z = Math.max(1, Math.min(3, this.z * (+b.dataset.z > 0 ? 1.3 : 1 / 1.3))); this.layout(); }));
@@ -264,6 +264,7 @@ class Aerial {
   }
   mode(m) { if (m === this.v || !S.aer.views[m]) return; this.v = m; this.o.focusZone = null; this.build(); }
   update(args) { this.last = args; this.render(args); }
+  setNight(n) { n = !!n; if (n === this.night) return; this.night = n; const img = $(".aer-layer img", this.el), A = this.A; if (img) img.src = n && A.night_src ? A.night_src : A.src; this.el.classList.toggle("night", n); }
   focusZone(z, zoom = 1.6) { const p = this.A.zones[z]; if (!p) return; [this.fx, this.fy] = p; this.z = zoom; this.layout(); }
   destroy() { this.ro.disconnect(); }
 }
@@ -353,7 +354,7 @@ async function pageLive() {
   const hours = Array.from({ length: 13 }, (_, i) => DAY_START + i * 7200).map((t) => `<span style="left:${pct(t)}%">${pad(Math.floor((t % 86400) / 3600))}</span>`).join("");
   const sky = `linear-gradient(90deg, #8DA3E8 0%, #F6CF85 ${pct(24300)}%, #BFDBFE ${pct(31000)}%, #BFDBFE ${pct(60500)}%, #F4B26B ${pct(65700)}%, #24356E ${pct(69500)}%, #0C1534 ${pct(90000)}%, #24356E ${pct(103000)}%, #8DA3E8 100%)`;
   const evThumb = (a) => { const f = D.fidx[a.evidence?.[0]]; return f ? thumbFor(f) : null; };
-  const thumbs = D.alerts.filter((a) => a.severity !== "INFO").filter((a, i, arr) => !arr.slice(0, i).some((b) => Math.abs(b.t - a.t) < 5400)).map((a) => { const th = evThumb(a); return th ? `<button class="tthumb ${a.severity}" style="left:${pct(a.t)}%" data-t="${a.t}" title="${esc(a.time + " · " + firstSentence(a.message))}"><img class="${th.ir ? "ir" : ""}" src="${th.src}" alt=""></button>` : ""; }).join("");
+  const thumbs = D.alerts.filter((a) => a.severity !== "INFO").filter((a, i, arr) => !arr.slice(0, i).some((b) => Math.abs(b.t - a.t) < 5400)).map((a) => { const th = evThumb(a); return th ? `<button class="tthumb ${a.severity}" style="left:${pct(a.t)}%" data-t="${a.t}" title="${esc(a.time + " · " + firstSentence(a.message))}"><img class="${th.cls}" src="${th.src}" alt=""></button>` : ""; }).join("");
   const marks = D.alerts.map((a) => `<span class="dia ${a.severity}" style="left:${pct(a.t)}%" data-t="${a.t}" title="${esc(a.time + " · " + firstSentence(a.message))}"></span>`).join("");
   const BIN = 1800, nb = Math.ceil((DAY_END - DAY_START) / BIN), bins = new Array(nb).fill(0);
   D.frames.forEach((f) => { if (PERSON_RE.test(f.text) || VEHICLE_RE.test(f.text)) bins[Math.min(nb - 1, Math.floor((f.t - DAY_START) / BIN))]++; });
@@ -475,22 +476,30 @@ async function pageLive() {
     $("#rec").classList.toggle("on", !!flying);
     $("#cam-where").textContent = f ? (flying ? `${f.mode === "operator" ? (L.op.cmd === "hold" ? "Holding (you)" : "Second look (you)") : f.mode === "recheck" ? "Second look" : "Patrol"} · ${cap(f.zone_name)}` : L.docked ? "Docked · by your command" : `Docked · last frame ${hhmm(f.t)}`) : "Not flown yet";
     const fkey = (f ? f.id : "none") + "|" + flying + "|" + S.ir + "|" + S.cam;
-    if (f && fkey !== L.lastFrame) {
+    const atDock = !f || (L.docked && !flying);
+    if (atDock && L.lastFrame !== "dock" + S.ir) {
+      L.lastFrame = "dock" + S.ir; L.hasClip = false;
+      mv.still(S.man.scenes.drone_dock, {}); $("#cam").style.opacity = 1;
+      mv.hud(`<div class="tl"><span class="chipx rec">Docked</span><span class="chipx">Charging</span></div><div class="tr"><span class="chipx sim">Simulated feed</span></div>`);
+      $("#instr-bg").src = S.man.scenes.drone_dock.thumb; $("#instr-bg").className = "";
+      $("#instr-row").innerHTML = f ? readout("Battery", Math.max(f.battery, 60), "%") + readout("Wind", f.wind, " m/s") + '<span class="muted-w">On the dock until the next patrol.</span>' : '<span class="muted-w">The drone has not flown yet tonight.</span>';
+    } else if (!atDock && fkey !== L.lastFrame) {
       L.lastFrame = fkey;
-      const sc = sceneFor(f), ir = irOn(f, sc.scene);
+      const sc = shown(f);
       const usingClip = flying && S.cam === "video" && sc.clip;
-      if (usingClip) mv.clip(sc.clip, { ir: irOn(f, S.man.clips[sc.clip]), focus: sc.focus }); else mv.still(sc.scene, { ir, gray: grayOn(f, sc.scene), kb: flying, focus: sc.focus });
+      const clipIr = usingClip && (S.ir === "ir" || (S.ir === "auto" && sc.night && !S.man.clips[sc.clip].night));
+      if (usingClip) mv.clip(sc.clip, { ir: clipIr, focus: sc.focus }); else mv.still(sc.scene, { ir: sc.filter === "ir", gray: sc.filter === "gray", kb: flying, focus: sc.focus });
       L.hasClip = !!(flying && sc.clip);
       $("#cam").style.opacity = flying ? 1 : 0.6;
-      const irShown = usingClip ? irOn(f, S.man.clips[sc.clip]) : ir;
+      const irShown = usingClip ? clipIr : sc.filter === "ir";
       const hdg = headingTo(frames[i - 1], f);
-      mv.hud(`<div class="tl"><span class="chipx rec">${flying ? "● " + f.time.slice(0, 8) : "Idle"}</span><span class="chipx">${usingClip ? (irShown ? "Thermal (sim.)" : f.night ? "Night RGB" : "RGB") : camLabel(f, sc.scene)}</span>${f.mode === "recheck" || f.mode === "operator" ? `<span class="chipx look">${f.mode === "operator" ? (L.op.cmd === "hold" ? "You: hold" : "You: look again") : "Second look"}${f.spotlight ? " · light" : ""}</span>` : ""}</div>
+      mv.hud(`<div class="tl"><span class="chipx rec">${flying ? "● " + f.time.slice(0, 8) : "Idle"}</span><span class="chipx">${usingClip ? (irShown ? "Thermal (sim.)" : f.night ? "Night RGB" : "RGB") : sc.label}</span>${f.mode === "recheck" || f.mode === "operator" ? `<span class="chipx look">${f.mode === "operator" ? (L.op.cmd === "hold" ? "You: hold" : "You: look again") : "Second look"}${f.spotlight ? " · light" : ""}</span>` : ""}</div>
         <div class="tr"><span class="chipx sim">Simulated feed</span></div>
         <div class="bl cap"><span class="chipx caption">${ICON.spark}<span>${esc(f.text)}</span></span></div>`);
-      const bg = $("#instr-bg"); bg.src = sc.scene.thumb || sc.scene.src; bg.className = irShown ? "ir" : !usingClip && grayOn(f, sc.scene) ? "gray" : "";
+      const bg = $("#instr-bg"); bg.src = sc.scene.thumb || sc.scene.src; bg.className = usingClip ? (irShown ? "ir" : "") : sc.filter;
       $("#instr-row").innerHTML = readout("Height", Math.round(f.alt), " m") + readout("Wind", f.wind, " m/s") + compass(hdg) + readout("Battery", f.battery, "%") + readout("GPS", `${f.lat.toFixed(4)}`, `, ${f.lon.toFixed(4)}`);
       $("#cam-open").onclick = () => (f.mode === "operator" ? toast("This look was flown just now on your command. It is not part of the stored night, so it has no inspector page.") : openFrame(f.id));
-    } else if (!f) { mv.hud(""); $("#instr-row").innerHTML = '<span class="muted-w">The drone has not flown yet tonight.</span>'; }
+    }
     // alerts and queue
     const seen = D.alerts.filter((a) => a.t <= t);
     if (L.timer && seen.length > L.alertsSeen && $("#voice").checked) { const a = seen[seen.length - 1]; if (a.severity !== "INFO") speak(a.briefing); }
@@ -509,6 +518,7 @@ async function pageLive() {
     const incPins = Object.values(latest).filter((a) => a.severity !== "INFO").map((a) => ({ ...a, old: t - a.t > 3600, label: t - a.t < 1800 ? kindName(a.kind) : "", sub: `${a.time}${t - a.t < 120 ? " · now" : ""}`, title: a.time + " · " + firstSentence(a.message) }));
     // keep only the newest pin per place
     const byZone = {}; incPins.forEach((p) => { if (!byZone[p.zone] || byZone[p.zone].t < p.t) byZone[p.zone] = p; });
+    M.setNight(isNight(t));
     M.update({ drone: z, droneLabel: flying ? `Drone 1 · ${f.mode === "recheck" ? "second look" : "patrol"}<em>${Math.round(f.alt)} m · ${f.battery}%</em>` : "", incidents: Object.values(byZone) });
     const qKey = items.map((x) => x.a.id + (x.waiting ? "w" : "") + x.acts.length + (x.old ? "o" : "")).join(",");
     if (qKey !== L.qKey) {
@@ -537,7 +547,7 @@ async function pageLive() {
       const a = x.a, f2 = D.fidx[a.evidence?.[0]], th = f2 ? thumbFor(f2) : null;
       const doneActs = x.acts.filter((c) => c !== x.waiting).map((c) => `<span class="tag ${c.kind === "call" ? "warn" : "accent"}">${c.kind === "talk_down" ? "Warning played" : c.kind === "call" ? "Police and guard called" : c.kind === "hover" ? "Holding overhead" : "Guard asked"}</span>`).join("");
       return `<article class="lead ${a.severity}" data-inc="${a.incident_id}">
-        <div class="lead-img">${th ? `<img class="${th.ir ? "ir" : ""}" src="${th.src}" alt="">` : ""}${sev(a.severity)}<span class="ltime">${a.time}</span></div>
+        <div class="lead-img">${th ? `<img class="${th.cls}" src="${th.src}" alt="">` : ""}${sev(a.severity)}<span class="ltime">${a.time}</span></div>
         <div class="lead-body"><div class="ttl">${esc(firstSentence(a.message).replace(/, \d\d:\d\d\.$/, "."))}</div>${restSentences(a.message) ? `<div class="sub">${esc(restSentences(a.message))}</div>` : ""}
         ${doneActs ? `<div class="chips">${doneActs}</div>` : ""}
         ${x.waiting ? `<div class="rec-line">${ICON.spark}Agent asks to ${esc(ACT_LABEL(x.waiting))}</div><button class="btn danger wide" data-approve="${esc(actKey(x.waiting))}">${ICON.check}Approve: ${esc(cap(ACT_LABEL(x.waiting)))}</button>`
@@ -546,7 +556,7 @@ async function pageLive() {
     }
     function queueRow(x) {
       const a = x.a, f2 = D.fidx[a.evidence?.[0]], th = f2 ? thumbFor(f2) : null;
-      return `<article class="qrow${x.old ? " old" : ""}" data-inc="${a.incident_id}">${th ? `<img class="${th.ir ? "ir" : ""}" src="${th.src}" alt="">` : "<span></span>"}
+      return `<article class="qrow${x.old ? " old" : ""}" data-inc="${a.incident_id}">${th ? `<img class="${th.cls}" src="${th.src}" alt="">` : "<span></span>"}
         <div><div class="meta">${sev(a.severity)}<span class="mono">${a.time}</span></div><div class="ttl">${esc(kindName(a.kind))}</div><div class="sub">${esc(cap(zname(a.zone)))}${x.waiting ? " · waiting for you" : ""}</div></div>
         <button class="icon-btn mini" data-say="${a.id}" title="Read the briefing aloud" aria-label="Read aloud">${ICON.speak}</button></article>`;
     }
@@ -615,7 +625,7 @@ async function pageIncidents(id) {
       <h2>Incidents tonight</h2>
       <div class="chips">${chips.map(([k, l, n]) => `<button class="chip${filt === k ? " on" : ""}" data-f="${k}">${l}<span class="n">×${n}</span></button>`).join("")}</div>
       <div class="irows">${incs.filter(pass).map((i) => { const f = D.fidx[i.evidence[0]], th = f ? thumbFor(f) : null, vv = V[i.id];
-        return `<a class="irow${i.id === inc.id ? " on" : ""}" href="#incidents/${i.id}">${th ? `<img class="${th.ir ? "ir" : ""}" src="${th.src}" alt="">` : "<span></span>"}
+        return `<a class="irow${i.id === inc.id ? " on" : ""}" href="#incidents/${i.id}">${th ? `<img class="${th.cls}" src="${th.src}" alt="">` : "<span></span>"}
         <div><div class="t1"><span class="sdot" style="background:${SEV_DOT[i.severity]}"></span>${esc(kindName(i.kind))}</div>
         <div class="t2"><span class="mono">${hhmm(i.start)}</span> · ${esc(cap(zname(i.zone)))}${vv ? ` <span class="tag ${vv.verdict === "confirmed" ? "ok" : "bad"}">${vv.verdict === "confirmed" ? "Real" : "False alarm"}</span>` : ""}</div></div></a>`; }).join("") || '<div class="empty small">None</div>'}</div>
       <div class="gtip">${ICON.spark}Alerts about the same person or place fold into one incident.</div>
@@ -634,7 +644,7 @@ async function pageIncidents(id) {
             <div class="evmedia" id="ev-media"><div class="pop" id="pop" hidden></div></div>
             <div class="player"><button class="pbtn" id="ev-play" aria-label="Play evidence">${ICON.play}</button><span class="mono" id="ev-t0"></span>
               <div class="pbar" id="ev-bar"><i id="ev-fill"></i><b id="ev-knob"></b></div><span class="mono dim" id="ev-t1"></span><div class="pro" id="ev-ro"></div></div>
-            <div class="film" id="film">${ev.map((f, k) => { const th = thumbFor(f); return `<button data-k="${k}" class="${k ? "" : "on"}"><img class="${th.ir ? "ir" : ""}" src="${th.src}" alt=""><span><b>${f.time.slice(0, 5)}</b> ${f.mode === "recheck" ? "Second look" : "Patrol"}</span></button>`; }).join("")}</div>
+            <div class="film" id="film">${ev.map((f, k) => { const th = thumbFor(f); return `<button data-k="${k}" class="${k ? "" : "on"}"><img class="${th.cls}" src="${th.src}" alt=""><span><b>${f.time.slice(0, 5)}</b> ${f.mode === "recheck" ? "Second look" : "Patrol"}</span></button>`; }).join("")}</div>
             <div class="evread" id="ev-read"></div>
           </section>
           <section class="card steps" aria-label="What happened"><h2>What happened</h2>
@@ -664,7 +674,7 @@ async function pageIncidents(id) {
   const showEv = () => {
     const f = ev[k]; if (!f) { $("#ev-media").innerHTML = '<div class="empty">No evidence frames</div>'; return; }
     const sc = showFrame(mv, f, irMode);
-    mv.hud(`<div class="tl"><span class="chipx">${f.time.slice(0, 8)}</span><span class="chipx">${esc(cap(f.zone_name))}</span><span class="chipx">${Math.round(f.alt)} m</span>${f.mode === "recheck" ? '<span class="chipx look">Second look</span>' : ""}</div><div class="tr"><span class="chipx sim">Stock footage · YOLOX boxes</span></div>`);
+    mv.hud(`<div class="tl"><span class="chipx">${f.time.slice(0, 8)}</span><span class="chipx">${esc(cap(f.zone_name))}</span><span class="chipx">${Math.round(f.alt)} m</span>${f.mode === "recheck" ? '<span class="chipx look">Second look</span>' : ""}</div><div class="tr"><span class="chipx sim">Stand-in picture · YOLOX boxes</span></div>`);
     $("#ev-cap").textContent = `${f.time.slice(0, 5)} · ${f.mode === "recheck" ? "second look" : "patrol pass"}`;
     $("#ev-read").innerHTML = `${ICON.spark}<span><b>Agent read:</b> ${esc(f.text)}</span>`;
     $("#ev-open").onclick = () => openFrame(f.id);
@@ -677,7 +687,7 @@ async function pageIncidents(id) {
     const boxes = sc.scene.boxes || [], b = boxes.find((x) => x.label === "person") || boxes[0], pop = $("#pop");
     if (b) {
       pop.hidden = false;
-      pop.innerHTML = `<button class="px" aria-label="Close">${ICON.x}</button><div class="crop${irOn(f, sc.scene, irMode) ? " ir" : ""}" style="${cropStyle(sc.scene, b.box)}"></div>
+      pop.innerHTML = `<button class="px" aria-label="Close">${ICON.x}</button><div class="crop ${sc.filter}" style="${cropStyle(sc.scene, b.box)}"></div>
         <div class="ph"><b>${esc(cap(b.label))}</b><span>${Math.round(b.conf * 100)}%</span></div>
         <button data-a="report">${ICON.report}Add to report</button><button data-a="similar">${ICON.search}Search similar</button><button data-a="watch">${ICON.eye}Where else seen</button>`;
       $(".px", pop).onclick = () => (pop.hidden = true);
@@ -706,7 +716,7 @@ async function pageIncidents(id) {
     try { const r = await askAgent(q, ` (about incident ${inc.id}, ${kindName(inc.kind)} at the ${zname(inc.zone)}, ${hhmm(inc.start)}, night ${S.day})`); $("#i-ans").innerHTML = `<div class="bubble me">${esc(q)}</div><div class="bubble">${r.html}</div>`; bindFrameLinks($("#i-ans")); }
     catch (err) { $("#i-ans").innerHTML = `<div class="bubble">Error: ${esc(err.message)}</div>`; }
   };
-  const IM = new Aerial($("#imap"), { controls: false, toggle: false, labels: [], route: false, view: "top", focusZone: inc.zone, zoom: 1.5 });
+  const IM = new Aerial($("#imap"), { controls: false, toggle: false, labels: [], route: false, view: "top", focusZone: inc.zone, zoom: 1.5, night: isNight(inc.start) });
   S.cleanup.push(() => IM.destroy());
   IM.update({ incidents: [{ ...last, label: kindName(inc.kind), sub: hhmm(inc.start) }, ...(linkInc ? [{ zone: linkInc.zone, severity: linkInc.severity, label: kindName(linkInc.kind), sub: hhmm(linkInc.start) }] : [])], link: linkInc ? [linkInc.zone, inc.zone] : null });
   try {
@@ -817,7 +827,7 @@ function drawAnswer(m) {
   bindFrameLinks($("#answer"));
   $("#a-say").onclick = () => speak(m.a);
   $("#fu").onsubmit = (e) => { e.preventDefault(); const q = $("#fuq").value.trim(); if (q) { $("#askq").value = q; ask(q); } };
-  ids.forEach((id) => getFrame(id).then((f) => { const th = thumbFor(f), img = $("#ath-" + id); if (img) { img.src = th.src; img.className = th.ir ? "ir" : ""; } }).catch(() => {}));
+  ids.forEach((id) => getFrame(id).then((f) => { const th = thumbFor(f), img = $("#ath-" + id); if (img) { img.src = th.src; img.className = th.cls; } }).catch(() => {}));
 }
 
 /* ================= REPORT ================= */
@@ -861,13 +871,13 @@ async function pageReport() {
           </div>
         </section>
         <section class="card pad" aria-label="Evidence"><div class="shead"><h2>Evidence</h2><span class="muted" id="sel-n2">${sel.size} selected</span><div class="top-gap"></div><button class="linkbtn" id="sel-all">Select all</button></div>
-          <div class="gallery" id="gallery">${evFrames.map((f) => { const th = thumbFor(f); return `<button class="gtile${sel.has(f.id) ? " on" : ""}" data-id="${f.id}"><span class="gimg"><img class="${th.ir ? "ir" : ""}" src="${th.src}" alt=""><i class="cb">${ICON.check}</i></span><span class="gcap"><b>${f.time.slice(0, 5)}</b> ${esc(cap(f.zone_name))}</span><span class="gtxt">${esc(f.text)}</span></button>`; }).join("")}</div></section>
+          <div class="gallery" id="gallery">${evFrames.map((f) => { const th = thumbFor(f); return `<button class="gtile${sel.has(f.id) ? " on" : ""}" data-id="${f.id}"><span class="gimg"><img class="${th.cls}" src="${th.src}" alt=""><i class="cb">${ICON.check}</i></span><span class="gcap"><b>${f.time.slice(0, 5)}</b> ${esc(cap(f.zone_name))}</span><span class="gtxt">${esc(f.text)}</span></button>`; }).join("")}</div></section>
         <section class="card pad" aria-label="Your notes"><h2>Your notes</h2>
           <div class="notebox big"><textarea id="r-notes" placeholder="What happened after the alerts? Police, damage, follow-ups…">${esc(local(notesKey, ""))}</textarea><button class="micbtn" id="r-mic" type="button" aria-label="Speak a note">${ICON.mic}<span>Speak a note</span></button></div>
           <label class="toggle"><input type="checkbox" id="r-cap" ${local("as-captions", true) ? "checked" : ""}><span></span>Let the agent caption each picture</label></section>
         <section class="card pad" aria-label="Incidents"><div class="shead"><h2>Incidents</h2><span class="muted">${real.length} real · ${fa.length} false alarm${fa.length === 1 ? "" : "s"} · ${incs.length - real.length - fa.length} informational</span></div>
           <div class="rincs">${incs.map((i) => { const last = A[i.alerts[i.alerts.length - 1]], f = D.fidx[i.evidence[0]], th = f ? thumbFor(f) : null, v = V[i.id];
-            return `<a class="rinc" href="#incidents/${i.id}">${th ? `<img class="${th.ir ? "ir" : ""}" src="${th.src}" alt="">` : "<span></span>"}<div><div class="t1">${sev(i.severity)}<span class="mono">${hhmm(i.start)}</span><span>${esc(cap(zname(i.zone)))}</span><div class="top-gap"></div>${v ? `<span class="tag ${v.verdict === "confirmed" ? "ok" : "bad"}">${v.verdict === "confirmed" ? "Real" : "False alarm"}</span>` : '<span class="tag">Info</span>'}</div>
+            return `<a class="rinc" href="#incidents/${i.id}">${th ? `<img class="${th.cls}" src="${th.src}" alt="">` : "<span></span>"}<div><div class="t1">${sev(i.severity)}<span class="mono">${hhmm(i.start)}</span><span>${esc(cap(zname(i.zone)))}</span><div class="top-gap"></div>${v ? `<span class="tag ${v.verdict === "confirmed" ? "ok" : "bad"}">${v.verdict === "confirmed" ? "Real" : "False alarm"}</span>` : '<span class="tag">Info</span>'}</div>
               <div class="t3">${esc(firstSentence(last.message))}${v?.note && v.verdict === "false_alarm" ? ` <i>Operator: "${esc(v.note)}"</i>` : ""}</div></div></a>`; }).join("")}</div></section>
       </div>
       <div class="rside">
@@ -893,7 +903,7 @@ async function pageReport() {
   $("#r-say").onclick = () => speak(`Night ${D.day} report. ${D.summary.replace(/^Day \d+:\s*/, "")} ${recs[0] ? "Recommendation: " + recs[0].text : ""}`);
   $("#r-print").onclick = () => window.print();
   syncSel();
-  const RM = new Aerial($("#rmap"), { controls: false, toggle: false, labels: [], route: false, view: "top", onIncident: (id) => go(`incidents/${id}`) });
+  const RM = new Aerial($("#rmap"), { controls: false, toggle: false, labels: [], route: false, view: "top", night: true, onIncident: (id) => go(`incidents/${id}`) });
   S.cleanup.push(() => RM.destroy());
   const pins = {}; incs.filter((i) => i.severity !== "INFO").forEach((i) => { const a = A[i.alerts[i.alerts.length - 1]]; if (!pins[i.zone] || SEVS.indexOf(a.severity) > SEVS.indexOf(pins[i.zone].severity)) pins[i.zone] = { ...a, old: V[i.id]?.verdict === "false_alarm", label: SEVS.indexOf(a.severity) >= 2 ? kindName(i.kind) : "", sub: hhmm(i.start) }; });
   RM.update({ incidents: Object.values(pins) });
@@ -910,7 +920,7 @@ async function openFrame(fid) {
     <h1 style="margin-top:4px">${esc(cap(f.zone_name))} · ${f.time.slice(0, 5)}</h1>
     <div class="chips" style="margin-top:8px"><span class="tag">${dateOf(D, f.t)} ${f.time}</span><span class="tag ${f.mode === "recheck" ? "accent" : ""}">${f.mode === "recheck" ? "Second look" + (f.reason ? ": " + esc(f.reason) : "") : f.mode === "try" ? "Typed frame" : "Patrol"}</span>${inc ? `<a class="tag warn" href="#incidents/${inc.id}">Evidence for ${inc.id} · ${esc(kindName(inc.kind))}</a>` : ""}</div>
     <div id="dr-media"></div>
-    <div class="vbar"><div class="seg small" id="dr-ir"><button data-v="auto">Auto</button><button data-v="rgb">RGB</button><button data-v="ir">Thermal</button></div><div class="top-gap"></div><span class="label">Stock footage · boxes by YOLOX</span></div>
+    <div class="vbar"><div class="seg small" id="dr-ir"><button data-v="auto">Auto</button><button data-v="rgb">RGB</button><button data-v="ir">Thermal</button></div><div class="top-gap"></div><span class="label">Stand-in picture · boxes by YOLOX</span></div>
     <div class="dsec"><h3>What the agent read</h3><div class="read">${esc(f.text)}</div></div>
     <div class="dsec"><h3>Agent's detections (from the description)</h3>
       <table><tr><th>Kind</th><th>Label</th><th>Remembered as</th><th>Doing</th></tr>${f.detections.map((d) => `<tr><td>${esc(d.kind)}</td><td>${esc(d.label)}</td><td>${esc(d.name || "")} <span class="mono dim">${esc(d.entity_id || "")}</span></td><td>${esc(d.action || d.state || "")}${d.carrying ? " · carrying " + esc(d.carrying) : ""}</td></tr>`).join("") || '<tr><td colspan="4" class="muted">Nothing</td></tr>'}</table></div>
@@ -923,7 +933,7 @@ async function openFrame(fid) {
   const set = (m) => { $$("#dr-ir button").forEach((b) => b.classList.toggle("on", b.dataset.v === m)); showFrame(mv, f, m); };
   $$("#dr-ir button").forEach((b) => (b.onclick = () => set(b.dataset.v))); set("auto");
   mv.hud(`<div class="tr"><span class="chipx">${dateOf(D, f.t)}  ${f.time}</span></div><div class="bl"><span class="chipx"><em>Alt</em>${Math.round(f.alt)} m</span><span class="chipx"><em>Bat</em>${f.battery}%</span><span class="chipx"><em>GPS</em>${f.lat.toFixed(5)}, ${f.lon.toFixed(5)}</span></div>`);
-  const dmap = new Aerial($("#dr-map"), { controls: false, toggle: false, labels: [f.zone], route: false, view: "top", focusZone: f.zone, zoom: 1.6 });
+  const dmap = new Aerial($("#dr-map"), { controls: false, toggle: false, labels: [f.zone], route: false, view: "top", focusZone: f.zone, zoom: 1.6, night: !!(f.night ?? isNight(f.t)) });
   dmap.update({ drone: f.zone });
   const close = () => { dr.hidden = true; mv.destroy(); dmap.destroy(); document.removeEventListener("keydown", esck); };
   const esck = (e) => { if (e.key === "Escape") close(); };
@@ -979,7 +989,7 @@ async function hoodTry() {
         <div class="label">Replayed ${r.replayed_frames} earlier frames · ${r.after_hours ? "after hours" : "working hours"} · read by ${esc(r.perceiver)}</div>
         ${r.alerts.length ? r.alerts.map((a) => `<div class="note" style="margin-top:10px">${sev(a.severity)} <b>${esc(a.message)}</b><div class="label" style="margin-top:4px">Recommended: ${esc(a.recommendation)}</div><button class="btn small ghost" style="margin-top:6px" onclick='speak(${JSON.stringify(a.briefing)})'>${ICON.speak}Read aloud</button></div>`).join("") : '<div class="note" style="margin-top:10px">No alert. Nothing here breaks a rule, or the person or vehicle is known or expected.</div>'}
         <h3 style="margin-top:14px">How the agents handled it</h3>${r.trace.map((m) => `<div class="trace-row" style="grid-template-columns:200px minmax(0,1fr);padding:6px 0"><span><span class="who ${m.from}">${cap(m.from)}</span> <span class="dim">→</span> <span class="who ${m.to}">${cap(m.to)}</span></span><span>${esc(m.content)}</span></div>`).join("")}`;
-      const mv = new MediaView($("#t-media")); showFrame(mv, f); mv.hud('<div class="bl"><span class="chipx sim">Stand-in footage for this place · stock</span></div>'); S.cleanup.push(() => mv.destroy());
+      const mv = new MediaView($("#t-media")); showFrame(mv, f); mv.hud(`<div class="bl"><span class="chipx sim">Stand-in picture for this place</span></div>`); S.cleanup.push(() => mv.destroy());
     } catch (e) { $("#t-res").textContent = "Error: " + e.message; }
   };
   $$("#hood [data-p]").forEach((b) => (b.onclick = () => { const p = JSON.parse(b.dataset.p); $("#t-day").value = p.day; $("#t-time").value = p.time; $("#t-zone").value = p.zone; $("#t-text").value = p.text; run(); }));
@@ -1020,8 +1030,8 @@ async function hoodHow() {
       <p><b>Feedback with a safety floor.</b> Learning can only quiet rules about known people and schedules, never a critical one.</p>
       <p><b>Precompute, then replay.</b> The site serves stored results; only Ask and Try run live, so a quota never breaks the demo.</p></div>
       <div class="panel card prose"><h2 style="margin-bottom:10px">What is real and what is simulated</h2>
-      <p><b>Real:</b> the agent code, rules, memory, index, tests and experiments; the warehouse park's outline (OpenStreetMap), used for GPS; the footage and photos (stock); the boxes on them (YOLOX-M, run offline).</p>
-      <p><b>Simulated:</b> the yard's name, its people and events, the drone's flights and telemetry, the frame descriptions the agent reads, and the operator's approvals and verdicts. The thermal view of RGB footage is a false-colour filter.</p>
+      <p><b>Real:</b> the agent code, rules, memory, index, tests and experiments; the warehouse park's outline (OpenStreetMap), used for GPS; the drone video clips (Pexels stock footage); the boxes on every picture (YOLOX-M, run offline).</p>
+      <p><b>Simulated:</b> the yard's name, its people and events, the drone's flights and telemetry, the frame descriptions the agent reads, and the operator's approvals and verdicts. The scene pictures and site maps are AI-generated stand-ins (Gemini); most have a matching thermal twin, and where one is missing the thermal view is a false-colour filter, labelled "sim.".</p>
       <p><b>Scale:</b> Watcher, rules and memory run on the dock computer (0.3 ms per frame without models); only changed frames go to a vision model. Per site: a queue per drone, stateless Analyst workers, memory in Postgres, frames in object storage.</p></div></div>`;
 }
 async function hoodMedia() {

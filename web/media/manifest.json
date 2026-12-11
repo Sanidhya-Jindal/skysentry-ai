@@ -1,5 +1,5 @@
 {
- "note": "Stock footage stands in for the drone camera. Events, people and telemetry in the dashboard are simulated; boxes are what YOLOX-M (COCO, run offline) found in these pictures.",
+ "note": "Scene pictures are AI-generated stand-ins (Gemini); the video clips are real stock drone footage (Pexels). Boxes on both come from YOLOX-M run offline. The agent reads frame descriptions, not these pictures.",
  "detector": "YOLOX-M, COCO classes person/car/truck, ONNX on CPU, whole frame + 2x2 tiles, NMS",
  "clips": {
   "yard": {
@@ -6734,7 +6734,8 @@
       0.1434
      ]
     }
-   ]
+   ],
+   "thermal": "container_night_thermal"
   },
   "port_night_1": {
    "src": "/static/media/stills/port_night_1.jpg",
@@ -6777,7 +6778,8 @@
       0.0493
      ]
     }
-   ]
+   ],
+   "thermal": "container_night_thermal"
   },
   "port_night_2": {
    "src": "/static/media/stills/port_night_2.jpg",
@@ -6810,7 +6812,8 @@
       0.1262
      ]
     }
-   ]
+   ],
+   "thermal": "container_night_thermal"
   },
   "port_night_3": {
    "src": "/static/media/stills/port_night_3.jpg",
@@ -6843,72 +6846,1314 @@
       0.0377
      ]
     }
-   ]
+   ],
+   "thermal": "container_night_thermal"
   },
-  "parking": {
-   "src": "/static/media/stills/parking.jpg",
-   "thumb": "/static/media/thumbs/parking.jpg",
+  "fence_empty_night_rgb": {
+   "src": "/static/media/stills/fence_empty_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/fence_empty_night_rgb.jpg",
    "w": 1600,
-   "h": 1065,
+   "h": 900,
    "clip": null,
-   "night": false,
+   "night": true,
    "ir_native": false,
-   "description": "Top-down view of a logistics centre with staff parking and trailers",
-   "boxes": []
+   "description": "Perimeter fence at night, nobody there",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.81,
+     "box": [
+      0.5755,
+      0.089,
+      0.0494,
+      0.1213
+     ]
+    }
+   ],
+   "ai": true,
+   "thermal": "fence_empty_night_thermal"
   },
-  "docks": {
-   "src": "/static/media/stills/docks.jpg",
-   "thumb": "/static/media/thumbs/docks.jpg",
+  "fence_empty_night_thermal": {
+   "src": "/static/media/stills/fence_empty_night_thermal.jpg",
+   "thumb": "/static/media/thumbs/fence_empty_night_thermal.jpg",
    "w": 1600,
-   "h": 1200,
-   "clip": null,
-   "night": false,
-   "ir_native": false,
-   "description": "Top-down view of loading docks with trailers",
-   "boxes": []
-  },
-  "fence": {
-   "src": "/static/media/stills/fence.jpg",
-   "thumb": "/static/media/thumbs/fence.jpg",
-   "w": 1600,
-   "h": 899,
+   "h": 900,
    "clip": null,
    "night": true,
    "ir_native": true,
-   "description": "Thermal view along a perimeter fence; two people walking",
+   "description": "Perimeter fence at night, thermal",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.63,
+     "box": [
+      0.5456,
+      0.0785,
+      0.0432,
+      0.1099
+     ]
+    }
+   ],
+   "ai": true,
+   "rgb": "fence_empty_night_rgb"
+  },
+  "fence_walk_night_rgb": {
+   "src": "/static/media/stills/fence_walk_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/fence_walk_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Person in a dark hoodie walking along the fence",
    "boxes": [
     {
      "label": "person",
-     "conf": 0.93,
+     "conf": 0.9,
      "box": [
-      0.3672,
-      0.5626,
-      0.0434,
-      0.1836
+      0.4867,
+      0.5401,
+      0.033,
+      0.1723
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.75,
+     "box": [
+      0.5752,
+      0.0888,
+      0.0493,
+      0.1202
+     ]
+    }
+   ],
+   "ai": true,
+   "thermal": "fence_walk_night_thermal"
+  },
+  "fence_walk_night_thermal": {
+   "src": "/static/media/stills/fence_walk_night_thermal.jpg",
+   "thumb": "/static/media/thumbs/fence_walk_night_thermal.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": true,
+   "description": "Person walking along the fence, thermal",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.91,
+     "box": [
+      0.4864,
+      0.5398,
+      0.0324,
+      0.173
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.72,
+     "box": [
+      0.5728,
+      0.0927,
+      0.0514,
+      0.1189
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.6,
+     "box": [
+      0.6402,
+      0.0893,
+      0.3162,
+      0.203
+     ]
+    }
+   ],
+   "ai": true,
+   "rgb": "fence_walk_night_rgb"
+  },
+  "fence_climb_night_rgb": {
+   "src": "/static/media/stills/fence_climb_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/fence_climb_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Person climbing the fence on a ladder",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.9,
+     "box": [
+      0.517,
+      0.3377,
+      0.0497,
+      0.1586
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.77,
+     "box": [
+      0.5753,
+      0.0879,
+      0.0492,
+      0.1212
+     ]
+    }
+   ],
+   "ai": true,
+   "thermal": "fence_climb_night_thermal"
+  },
+  "fence_climb_night_thermal": {
+   "src": "/static/media/stills/fence_climb_night_thermal.jpg",
+   "thumb": "/static/media/thumbs/fence_climb_night_thermal.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": true,
+   "description": "Person climbing the fence, thermal",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.91,
+     "box": [
+      0.5166,
+      0.3381,
+      0.0487,
+      0.1603
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.77,
+     "box": [
+      0.6855,
+      0.1068,
+      0.2734,
+      0.1843
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.7,
+     "box": [
+      0.5751,
+      0.0879,
+      0.0491,
+      0.1218
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.62,
+     "box": [
+      0.5465,
+      0.0786,
+      0.0433,
+      0.1097
+     ]
+    }
+   ],
+   "ai": true,
+   "rgb": "fence_climb_night_rgb"
+  },
+  "fence_ladder_night_rgb": {
+   "src": "/static/media/stills/fence_ladder_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/fence_ladder_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Ladder left leaning on the fence",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.77,
+     "box": [
+      0.5753,
+      0.0881,
+      0.0495,
+      0.1225
+     ]
+    }
+   ],
+   "ai": true,
+   "thermal": "fence_ladder_night_thermal"
+  },
+  "fence_ladder_night_thermal": {
+   "src": "/static/media/stills/fence_ladder_night_thermal.jpg",
+   "thumb": "/static/media/thumbs/fence_ladder_night_thermal.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": true,
+   "description": "Ladder on the fence, thermal",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.8,
+     "box": [
+      0.5463,
+      0.0812,
+      0.0411,
+      0.104
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.79,
+     "box": [
+      0.7372,
+      0.1208,
+      0.2072,
+      0.1679
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.68,
+     "box": [
+      0.5754,
+      0.0878,
+      0.0504,
+      0.118
+     ]
+    }
+   ],
+   "ai": true,
+   "rgb": "fence_ladder_night_rgb"
+  },
+  "fence_day": {
+   "src": "/static/media/stills/fence_day.jpg",
+   "thumb": "/static/media/thumbs/fence_day.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": false,
+   "ir_native": false,
+   "description": "Perimeter fence in daylight",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.88,
+     "box": [
+      0.5455,
+      0.0712,
+      0.0792,
+      0.1195
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.82,
+     "box": [
+      0.7093,
+      0.1146,
+      0.2386,
+      0.1744
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.62,
+     "box": [
+      0.8322,
+      0.0426,
+      0.1128,
+      0.0838
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "fence_dog_night_thermal": {
+   "src": "/static/media/stills/fence_dog_night_thermal.jpg",
+   "thumb": "/static/media/thumbs/fence_dog_night_thermal.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": true,
+   "description": "Stray dog along the fence, thermal",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.82,
+     "box": [
+      0.8346,
+      0.0389,
+      0.108,
+      0.1004
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.8,
+     "box": [
+      0.5733,
+      0.0927,
+      0.0509,
+      0.1191
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.72,
+     "box": [
+      0.7024,
+      0.104,
+      0.254,
+      0.1881
+     ]
+    },
+    {
+     "label": "dog",
+     "conf": 0.68,
+     "box": [
+      0.5126,
+      0.5744,
+      0.0417,
+      0.0634
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "fence_guard_night_rgb": {
+   "src": "/static/media/stills/fence_guard_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/fence_guard_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Night guard in a hi-vis vest with a torch at the fence",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.9,
+     "box": [
+      0.4867,
+      0.5021,
+      0.0338,
+      0.1618
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.73,
+     "box": [
+      0.5751,
+      0.0892,
+      0.0496,
+      0.121
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "fence_boltcutter_dusk_rgb": {
+   "src": "/static/media/stills/fence_boltcutter_dusk_rgb.jpg",
+   "thumb": "/static/media/thumbs/fence_boltcutter_dusk_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Person with bolt cutters at the fence corner, dusk",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.89,
+     "box": [
+      0.2535,
+      0.89,
+      0.0683,
+      0.1078
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.66,
+     "box": [
+      0.0001,
+      0.09,
+      0.0408,
+      0.1185
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.65,
+     "box": [
+      0.0198,
+      0.0005,
+      0.0913,
+      0.0678
+     ]
+    }
+   ],
+   "ai": true,
+   "thermal": "fence_boltcutter_night_thermal"
+  },
+  "fence_boltcutter_night_thermal": {
+   "src": "/static/media/stills/fence_boltcutter_night_thermal.jpg",
+   "thumb": "/static/media/thumbs/fence_boltcutter_night_thermal.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": true,
+   "description": "Person cutting the fence, thermal",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.89,
+     "box": [
+      0.4927,
+      0.5164,
+      0.0671,
+      0.2109
+     ]
+    }
+   ],
+   "ai": true,
+   "rgb": "fence_boltcutter_dusk_rgb"
+  },
+  "gate_loiter_night_rgb": {
+   "src": "/static/media/stills/gate_loiter_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/gate_loiter_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Hooded person outside the closed main gate",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.9,
+     "box": [
+      0.6069,
+      0.5097,
+      0.0411,
+      0.2134
+     ]
+    }
+   ],
+   "ai": true,
+   "thermal": "gate_loiter_night_thermal"
+  },
+  "gate_loiter_night_thermal": {
+   "src": "/static/media/stills/gate_loiter_night_thermal.jpg",
+   "thumb": "/static/media/thumbs/gate_loiter_night_thermal.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": true,
+   "description": "Person at the main gate, thermal",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.91,
+     "box": [
+      0.6024,
+      0.51,
+      0.0442,
+      0.215
+     ]
+    }
+   ],
+   "ai": true,
+   "rgb": "gate_loiter_night_rgb"
+  },
+  "gate_truck_night_rgb": {
+   "src": "/static/media/stills/gate_truck_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/gate_truck_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "White container truck waiting at the main gate",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.95,
+     "box": [
+      0.589,
+      0.631,
+      0.4107,
+      0.3618
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "gate_open_night_rgb": {
+   "src": "/static/media/stills/gate_open_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/gate_open_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Main gate left half open at night",
+   "boxes": [],
+   "ai": true
+  },
+  "gate_empty_day": {
+   "src": "/static/media/stills/gate_empty_day.jpg",
+   "thumb": "/static/media/thumbs/gate_empty_day.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": false,
+   "ir_native": false,
+   "description": "Main gate in daylight",
+   "boxes": [],
+   "ai": true
+  },
+  "gate_empty_night_rgb": {
+   "src": "/static/media/stills/gate_empty_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/gate_empty_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Main gate at night, closed",
+   "boxes": [],
+   "ai": true
+  },
+  "container_open_night_rgb": {
+   "src": "/static/media/stills/container_open_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/container_open_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Person working a container door at night",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.87,
+     "box": [
+      0.5916,
+      0.5824,
+      0.0288,
+      0.127
+     ]
+    }
+   ],
+   "ai": true,
+   "thermal": "container_open_night_thermal"
+  },
+  "container_open_night_thermal": {
+   "src": "/static/media/stills/container_open_night_thermal.jpg",
+   "thumb": "/static/media/thumbs/container_open_night_thermal.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": true,
+   "description": "Person at a container door, thermal",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.91,
+     "box": [
+      0.5904,
+      0.5796,
+      0.0306,
+      0.1326
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.71,
+     "box": [
+      0.5475,
+      0.0792,
+      0.0416,
+      0.0773
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.65,
+     "box": [
+      0.833,
+      0.0395,
+      0.1102,
+      0.0925
+     ]
+    }
+   ],
+   "ai": true,
+   "rgb": "container_open_night_rgb"
+  },
+  "container_bike_night_rgb": {
+   "src": "/static/media/stills/container_bike_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/container_bike_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Container door forced open, motorcycle beside it",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.84,
+     "box": [
+      0.6012,
+      0.5804,
+      0.0345,
+      0.1277
+     ]
+    },
+    {
+     "label": "motorcycle",
+     "conf": 0.8,
+     "box": [
+      0.6293,
+      0.6929,
+      0.0836,
+      0.126
+     ]
+    }
+   ],
+   "ai": true,
+   "thermal": "container_bike_night_thermal"
+  },
+  "container_bike_night_thermal": {
+   "src": "/static/media/stills/container_bike_night_thermal.jpg",
+   "thumb": "/static/media/thumbs/container_bike_night_thermal.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": true,
+   "description": "Container break-in with motorcycle, thermal",
+   "boxes": [
+    {
+     "label": "motorcycle",
+     "conf": 0.89,
+     "box": [
+      0.6297,
+      0.6988,
+      0.0797,
+      0.1124
      ]
     },
     {
      "label": "person",
-     "conf": 0.93,
+     "conf": 0.86,
      "box": [
-      0.4948,
-      0.583,
-      0.0705,
-      0.2844
+      0.6014,
+      0.5802,
+      0.0337,
+      0.1277
      ]
     }
-   ]
+   ],
+   "ai": true,
+   "rgb": "container_bike_night_rgb"
   },
-  "fence_clear": {
-   "src": "/static/media/stills/fence_clear.jpg",
-   "thumb": "/static/media/thumbs/fence_clear.jpg",
+  "container_day": {
+   "src": "/static/media/stills/container_day.jpg",
+   "thumb": "/static/media/thumbs/container_day.jpg",
    "w": 1600,
-   "h": 2043,
+   "h": 900,
+   "clip": null,
+   "night": false,
+   "ir_native": false,
+   "description": "Container yard in daylight, reach stacker at work",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.77,
+     "box": [
+      0.6066,
+      0.3765,
+      0.1963,
+      0.174
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "container_night_thermal": {
+   "src": "/static/media/stills/container_night_thermal.jpg",
+   "thumb": "/static/media/thumbs/container_night_thermal.jpg",
+   "w": 1600,
+   "h": 900,
    "clip": null,
    "night": true,
    "ir_native": true,
-   "description": "Thermal view of the same fence line further along; nobody there",
-   "boxes": []
+   "description": "Container yard at night, thermal",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.78,
+     "box": [
+      0.5429,
+      0.0851,
+      0.2613,
+      0.4745
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "tank_smoke_day": {
+   "src": "/static/media/stills/tank_smoke_day.jpg",
+   "thumb": "/static/media/thumbs/tank_smoke_day.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": false,
+   "ir_native": false,
+   "description": "Smoke rising from the diesel tank",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.87,
+     "box": [
+      0.5456,
+      0.0707,
+      0.0792,
+      0.1192
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.79,
+     "box": [
+      0.7064,
+      0.1123,
+      0.2487,
+      0.1765
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.71,
+     "box": [
+      0.8315,
+      0.0435,
+      0.1117,
+      0.0841
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "tank_night_rgb": {
+   "src": "/static/media/stills/tank_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/tank_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Diesel tank at night",
+   "boxes": [],
+   "ai": true
+  },
+  "tank_guard_night_thermal": {
+   "src": "/static/media/stills/tank_guard_night_thermal.jpg",
+   "thumb": "/static/media/thumbs/tank_guard_night_thermal.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": true,
+   "description": "Guard by the diesel tank, thermal",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.89,
+     "box": [
+      0.4337,
+      0.7101,
+      0.0408,
+      0.1615
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.85,
+     "box": [
+      0.76,
+      0.1846,
+      0.24,
+      0.2626
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "parking_day": {
+   "src": "/static/media/stills/parking_day.jpg",
+   "thumb": "/static/media/thumbs/parking_day.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": false,
+   "ir_native": false,
+   "description": "Staff car park in daylight",
+   "boxes": [
+    {
+     "label": "car",
+     "conf": 0.95,
+     "box": [
+      0.4209,
+      0.6619,
+      0.0815,
+      0.1304
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.95,
+     "box": [
+      0.632,
+      0.4857,
+      0.0785,
+      0.0968
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.94,
+     "box": [
+      0.2672,
+      0.8634,
+      0.1142,
+      0.1355
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.94,
+     "box": [
+      0.5185,
+      0.5845,
+      0.0784,
+      0.1154
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.93,
+     "box": [
+      0.3282,
+      0.3912,
+      0.0571,
+      0.0814
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.93,
+     "box": [
+      0.2434,
+      0.4343,
+      0.0586,
+      0.0937
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.92,
+     "box": [
+      0.7157,
+      0.32,
+      0.0643,
+      0.059
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.92,
+     "box": [
+      0.347,
+      0.5828,
+      0.0729,
+      0.0977
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.91,
+     "box": [
+      0.165,
+      0.284,
+      0.0456,
+      0.062
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.91,
+     "box": [
+      0.4356,
+      0.3337,
+      0.0576,
+      0.0736
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.91,
+     "box": [
+      0.0855,
+      0.3081,
+      0.0473,
+      0.0722
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.9,
+     "box": [
+      0.8126,
+      0.2309,
+      0.0468,
+      0.0574
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.9,
+     "box": [
+      0.5257,
+      0.2852,
+      0.0523,
+      0.0631
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.86,
+     "box": [
+      0.2977,
+      0.2224,
+      0.0446,
+      0.0624
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.78,
+     "box": [
+      0.0199,
+      0.0004,
+      0.0949,
+      0.0673
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.76,
+     "box": [
+      0.4115,
+      0.1856,
+      0.0408,
+      0.0486
+     ]
+    },
+    {
+     "label": "car",
+     "conf": 0.56,
+     "box": [
+      0.5454,
+      0.1271,
+      0.0348,
+      0.0433
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.54,
+     "box": [
+      0.0001,
+      0.0892,
+      0.0404,
+      0.1161
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "parking_suv_night_rgb": {
+   "src": "/static/media/stills/parking_suv_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/parking_suv_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "One grey SUV in the staff car park at night",
+   "boxes": [
+    {
+     "label": "car",
+     "conf": 0.96,
+     "box": [
+      0.5151,
+      0.4973,
+      0.1576,
+      0.2098
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "parking_empty_night_rgb": {
+   "src": "/static/media/stills/parking_empty_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/parking_empty_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Empty staff car park at night",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.77,
+     "box": [
+      0.883,
+      0.2426,
+      0.056,
+      0.0747
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "parking_empty_dusk": {
+   "src": "/static/media/stills/parking_empty_dusk.jpg",
+   "thumb": "/static/media/thumbs/parking_empty_dusk.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Empty staff car park at dusk",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.69,
+     "box": [
+      0.0,
+      0.0854,
+      0.0411,
+      0.1223
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.66,
+     "box": [
+      0.0179,
+      0.0009,
+      0.0939,
+      0.068
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "bay_unload_day": {
+   "src": "/static/media/stills/bay_unload_day.jpg",
+   "thumb": "/static/media/thumbs/bay_unload_day.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": false,
+   "ir_native": false,
+   "description": "Workers unloading a blue pickup at the loading bay",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.95,
+     "box": [
+      0.2817,
+      0.5425,
+      0.3441,
+      0.4319
+     ]
+    },
+    {
+     "label": "person",
+     "conf": 0.9,
+     "box": [
+      0.6464,
+      0.4018,
+      0.0337,
+      0.1725
+     ]
+    },
+    {
+     "label": "person",
+     "conf": 0.86,
+     "box": [
+      0.517,
+      0.4659,
+      0.0524,
+      0.1388
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "bay_truck_night_rgb": {
+   "src": "/static/media/stills/bay_truck_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/bay_truck_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "White Tata truck at the loading bay at night",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.96,
+     "box": [
+      0.26,
+      0.3751,
+      0.3646,
+      0.5833
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "bay_empty_night_rgb": {
+   "src": "/static/media/stills/bay_empty_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/bay_empty_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Loading bay at night, shutters down",
+   "boxes": [],
+   "ai": true
+  },
+  "office_day": {
+   "src": "/static/media/stills/office_day.jpg",
+   "thumb": "/static/media/thumbs/office_day.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": false,
+   "ir_native": false,
+   "description": "Office entrance, staff walking in",
+   "boxes": [
+    {
+     "label": "person",
+     "conf": 0.9,
+     "box": [
+      0.4728,
+      0.5811,
+      0.0543,
+      0.2388
+     ]
+    },
+    {
+     "label": "person",
+     "conf": 0.88,
+     "box": [
+      0.6016,
+      0.4634,
+      0.0379,
+      0.159
+     ]
+    },
+    {
+     "label": "motorcycle",
+     "conf": 0.88,
+     "box": [
+      0.2291,
+      0.5237,
+      0.1076,
+      0.1906
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "warehouse_door_day": {
+   "src": "/static/media/stills/warehouse_door_day.jpg",
+   "thumb": "/static/media/thumbs/warehouse_door_day.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": false,
+   "ir_native": false,
+   "description": "Warehouse roller door with a forklift",
+   "boxes": [],
+   "ai": true
+  },
+  "warehouse_night_rgb": {
+   "src": "/static/media/stills/warehouse_night_rgb.jpg",
+   "thumb": "/static/media/thumbs/warehouse_night_rgb.jpg",
+   "w": 1600,
+   "h": 900,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Warehouse and yard at night",
+   "boxes": [
+    {
+     "label": "truck",
+     "conf": 0.94,
+     "box": [
+      0.5726,
+      0.3217,
+      0.164,
+      0.1491
+     ]
+    },
+    {
+     "label": "truck",
+     "conf": 0.9,
+     "box": [
+      0.7658,
+      0.2649,
+      0.1176,
+      0.0983
+     ]
+    }
+   ],
+   "ai": true
+  },
+  "drone_dock": {
+   "src": "/static/media/stills/drone_dock.jpg",
+   "thumb": "/static/media/thumbs/drone_dock.jpg",
+   "w": 1600,
+   "h": 1201,
+   "clip": null,
+   "night": true,
+   "ir_native": false,
+   "description": "Drone docked and charging on the warehouse roof",
+   "boxes": [],
+   "ai": true
   }
  },
  "variants": {
@@ -6947,88 +8192,308 @@
    "port_night_1",
    "port_night_2",
    "port_night_3"
+  ],
+  "parking_night": [
+   "parking_empty_night_rgb",
+   "parking_empty_dusk"
   ]
  },
  "zones": {
   "main_gate": {
-   "clip": "yard",
-   "default": "yard_empty",
-   "person": "yard_people",
-   "vehicle": "yard_cars"
-  },
-  "fuel_tank": {
-   "clip": "yard",
-   "default": "yard_empty",
-   "person": "yard_people",
-   "vehicle": "yard_empty"
-  },
-  "parking": {
-   "clip": "yard",
-   "default": "parking",
-   "person": "yard_people",
-   "vehicle": "yard_cars"
-  },
-  "office": {
-   "clip": "warehouse",
-   "default": "wh_side",
-   "person": "yard_people",
-   "vehicle": "wh_side"
-  },
-  "loading_bay": {
-   "clip": "warehouse",
-   "default": "wh_bay",
-   "person": "yard_people",
-   "vehicle": "wh_bay"
-  },
-  "warehouse": {
-   "clip": "warehouse",
-   "default": "wh_front",
-   "person": "yard_people",
-   "vehicle": "wh_front"
+   "rules": [
+    {
+     "if": "person|people|\\bman\\b|woman|someone|hoodie|jacket|hi-vis|worker",
+     "day": "yard_people",
+     "night": "gate_loiter_night_rgb"
+    },
+    {
+     "if": "truck|lorry|prima|tanker|\\bvan\\b|\\bcar\\b|suv|pickup|f.?150|nexon|swift|vehicle|motorcycle|scooter",
+     "day": "yard_cars",
+     "night": "gate_truck_night_rgb"
+    },
+    {
+     "if": "gate open",
+     "day": "gate_empty_day",
+     "night": "gate_open_night_rgb"
+    },
+    {
+     "day": "gate_empty_day",
+     "night": "gate_empty_night_rgb"
+    }
+   ]
   },
   "storage_yard": {
-   "clip": "port",
-   "default": "port_night",
-   "day": "docks",
-   "person": "port_night",
-   "vehicle": "port_night"
+   "rules": [
+    {
+     "if": "motorcycle|bike|helmet",
+     "day": "container_day",
+     "night": "container_bike_night_rgb"
+    },
+    {
+     "if": "person|people|\\bman\\b|woman|someone|hoodie|jacket|hi-vis|worker|door open|opening",
+     "day": "container_day",
+     "night": "container_open_night_rgb"
+    },
+    {
+     "day": "container_day",
+     "night": "port_night"
+    }
+   ]
   },
-  "north_fence": {
-   "clip": null,
-   "default": "fence_clear",
-   "person": "fence",
-   "vehicle": "fence_clear",
-   "day": "yard_empty"
+  "fuel_tank": {
+   "rules": [
+    {
+     "if": "smoke|fire|flame",
+     "day": "tank_smoke_day",
+     "night": "tank_smoke_day"
+    },
+    {
+     "if": "person|people|\\bman\\b|woman|someone|hoodie|jacket|hi-vis|worker|torch",
+     "day": "yard_people",
+     "night": "tank_guard_night_thermal"
+    },
+    {
+     "day": "yard_empty",
+     "night": "tank_night_rgb"
+    }
+   ]
   },
-  "east_fence": {
-   "clip": null,
-   "default": "fence_clear",
-   "person": "fence",
-   "vehicle": "fence_clear",
-   "day": "yard_empty"
+  "parking": {
+   "rules": [
+    {
+     "if": "person|people|\\bman\\b|woman|someone|hoodie|jacket|hi-vis|worker",
+     "day": "yard_people",
+     "night": "yard_people"
+    },
+    {
+     "if": "suv",
+     "day": "parking_day",
+     "night": "parking_suv_night_rgb"
+    },
+    {
+     "if": "truck|lorry|prima|tanker|\\bvan\\b|\\bcar\\b|suv|pickup|f.?150|nexon|swift|vehicle|motorcycle|scooter",
+     "day": "parking_day",
+     "night": "parking_suv_night_rgb"
+    },
+    {
+     "day": "parking_day",
+     "night": "parking_night"
+    }
+   ]
   },
-  "south_fence": {
-   "clip": null,
-   "default": "fence_clear",
-   "person": "fence",
-   "vehicle": "fence_clear",
-   "day": "yard_empty"
+  "loading_bay": {
+   "rules": [
+    {
+     "if": "truck|lorry|prima|tanker|\\bvan\\b|\\bcar\\b|suv|pickup|f.?150|nexon|swift|vehicle|motorcycle|scooter|forklift",
+     "day": "bay_unload_day",
+     "night": "bay_truck_night_rgb"
+    },
+    {
+     "if": "person|people|\\bman\\b|woman|someone|hoodie|jacket|hi-vis|worker",
+     "day": "bay_unload_day",
+     "night": "yard_people"
+    },
+    {
+     "day": "wh_bay",
+     "night": "bay_empty_night_rgb"
+    }
+   ]
   },
-  "west_fence": {
-   "clip": null,
-   "default": "fence_clear",
-   "person": "fence",
-   "vehicle": "fence_clear",
-   "day": "yard_empty"
+  "warehouse": {
+   "rules": [
+    {
+     "if": "person|people|\\bman\\b|woman|someone|hoodie|jacket|hi-vis|worker",
+     "day": "yard_people",
+     "night": "yard_people"
+    },
+    {
+     "day": "warehouse_door_day",
+     "night": "warehouse_night_rgb"
+    }
+   ]
+  },
+  "office": {
+   "rules": [
+    {
+     "day": "office_day",
+     "night": "warehouse_night_rgb"
+    }
+   ]
   },
   "dock": {
-   "clip": null,
-   "default": "wh_front",
-   "person": "wh_front",
-   "vehicle": "wh_front"
+   "rules": [
+    {
+     "day": "drone_dock",
+     "night": "drone_dock"
+    }
+   ]
+  },
+  "north_fence": {
+   "rules": [
+    {
+     "if": "bolt cutter|cutting",
+     "day": "fence_boltcutter_dusk_rgb",
+     "night": "fence_boltcutter_dusk_rgb"
+    },
+    {
+     "if": "climb",
+     "day": "fence_climb_night_rgb",
+     "night": "fence_climb_night_rgb"
+    },
+    {
+     "if": "hi-vis|reflective|guard|torch",
+     "day": "fence_day",
+     "night": "fence_guard_night_rgb"
+    },
+    {
+     "if": "dog|animal|cat\\b|cow|goat|warm shape|heat blob",
+     "day": "fence_day",
+     "night": "fence_dog_night_thermal"
+    },
+    {
+     "if": "person|people|\\bman\\b|woman|someone|figure",
+     "day": "fence_day",
+     "night": "fence_walk_night_rgb"
+    },
+    {
+     "if": "ladder",
+     "day": "fence_ladder_night_rgb",
+     "night": "fence_ladder_night_rgb"
+    },
+    {
+     "day": "fence_day",
+     "night": "fence_empty_night_rgb"
+    }
+   ]
+  },
+  "east_fence": {
+   "rules": [
+    {
+     "if": "bolt cutter|cutting",
+     "day": "fence_boltcutter_dusk_rgb",
+     "night": "fence_boltcutter_dusk_rgb"
+    },
+    {
+     "if": "climb",
+     "day": "fence_climb_night_rgb",
+     "night": "fence_climb_night_rgb"
+    },
+    {
+     "if": "hi-vis|reflective|guard|torch",
+     "day": "fence_day",
+     "night": "fence_guard_night_rgb"
+    },
+    {
+     "if": "dog|animal|cat\\b|cow|goat|warm shape|heat blob",
+     "day": "fence_day",
+     "night": "fence_dog_night_thermal"
+    },
+    {
+     "if": "person|people|\\bman\\b|woman|someone|figure",
+     "day": "fence_day",
+     "night": "fence_walk_night_rgb"
+    },
+    {
+     "if": "ladder",
+     "day": "fence_ladder_night_rgb",
+     "night": "fence_ladder_night_rgb"
+    },
+    {
+     "day": "fence_day",
+     "night": "fence_empty_night_rgb"
+    }
+   ]
+  },
+  "south_fence": {
+   "rules": [
+    {
+     "if": "bolt cutter|cutting",
+     "day": "fence_boltcutter_dusk_rgb",
+     "night": "fence_boltcutter_dusk_rgb"
+    },
+    {
+     "if": "climb",
+     "day": "fence_climb_night_rgb",
+     "night": "fence_climb_night_rgb"
+    },
+    {
+     "if": "hi-vis|reflective|guard|torch",
+     "day": "fence_day",
+     "night": "fence_guard_night_rgb"
+    },
+    {
+     "if": "dog|animal|cat\\b|cow|goat|warm shape|heat blob",
+     "day": "fence_day",
+     "night": "fence_dog_night_thermal"
+    },
+    {
+     "if": "person|people|\\bman\\b|woman|someone|figure",
+     "day": "fence_day",
+     "night": "fence_walk_night_rgb"
+    },
+    {
+     "if": "ladder",
+     "day": "fence_ladder_night_rgb",
+     "night": "fence_ladder_night_rgb"
+    },
+    {
+     "day": "fence_day",
+     "night": "fence_empty_night_rgb"
+    }
+   ]
+  },
+  "west_fence": {
+   "rules": [
+    {
+     "if": "bolt cutter|cutting",
+     "day": "fence_boltcutter_dusk_rgb",
+     "night": "fence_boltcutter_dusk_rgb"
+    },
+    {
+     "if": "climb",
+     "day": "fence_climb_night_rgb",
+     "night": "fence_climb_night_rgb"
+    },
+    {
+     "if": "hi-vis|reflective|guard|torch",
+     "day": "fence_day",
+     "night": "fence_guard_night_rgb"
+    },
+    {
+     "if": "dog|animal|cat\\b|cow|goat|warm shape|heat blob",
+     "day": "fence_day",
+     "night": "fence_dog_night_thermal"
+    },
+    {
+     "if": "person|people|\\bman\\b|woman|someone|figure",
+     "day": "fence_day",
+     "night": "fence_walk_night_rgb"
+    },
+    {
+     "if": "ladder",
+     "day": "fence_ladder_night_rgb",
+     "night": "fence_ladder_night_rgb"
+    },
+    {
+     "day": "fence_day",
+     "night": "fence_empty_night_rgb"
+    }
+   ]
   }
  },
  "sources": [
+  {
+   "what": "39 scene pictures (fence, gate, container yard, tank, car park, loading bay, office, warehouse, dock), RGB and matching thermal",
+   "source": "AI-generated for this project by the author with Google Gemini",
+   "licence": "Project asset (MIT, with the code)",
+   "used": "cropped to 16:9, YOLOX boxes added"
+  },
+  {
+   "what": "Aerial and top-down site photos, day and night versions",
+   "source": "AI-generated for this project by the author with Google Gemini",
+   "licence": "Project asset (MIT, with the code)",
+   "used": "resized; zone pins placed by hand (illustrative)"
+  },
   {
    "what": "Video clip 'yard' (Top-down pass over an open truck yard; people on foot, parked cars and trailers)",
    "source": "https://www.pexels.com/video/13450403/",
@@ -7048,24 +8513,6 @@
    "used": "2–12 s, re-encoded to 720p"
   },
   {
-   "what": "Photo 'parking' (Top-down view of a logistics centre with staff parking and trailers)",
-   "source": "Marcin Jozwiak, https://www.pexels.com/photo/2804929/",
-   "licence": "Pexels License (free to use, no attribution required)",
-   "used": "resized to 1600 px"
-  },
-  {
-   "what": "Photo 'docks' (Top-down view of loading docks with trailers)",
-   "source": "https://www.pexels.com/photo/35501715/",
-   "licence": "Pexels License (free to use, no attribution required)",
-   "used": "resized to 1600 px"
-  },
-  {
-   "what": "Photo 'fence' (Thermal view along a perimeter fence; two people walking)",
-   "source": "Supplied by the project author; original source not recorded",
-   "licence": "Unverified: replace before any public or commercial use",
-   "used": "resized to 1600 px"
-  },
-  {
    "what": "Site outline, warehouse footprints, access road",
    "source": "OpenStreetMap contributors",
    "licence": "ODbL",
@@ -7076,12 +8523,6 @@
    "source": "YOLOX-M, Megvii (github.com/Megvii-BaseDetection/YOLOX)",
    "licence": "Apache-2.0",
    "used": "run offline to make the boxes; not shipped"
-  },
-  {
-   "what": "Aerial and top-down site photos (Aerial and Satellite map views)",
-   "source": "Supplied by the project author; original source not recorded",
-   "licence": "Unverified: confirm the licence before any public or commercial use",
-   "used": "resized; zone pins placed by hand (illustrative)"
   },
   {
    "what": "Blue gradient (agent panels, menu logo)",

@@ -117,7 +117,8 @@
      95,
      575
     ]
-   ]
+   ],
+   "night_src": "/static/media/aerial_night.jpg"
   },
   "top": {
    "src": "/static/media/topdown.jpg",
@@ -248,9 +249,10 @@
      150,
      700
     ]
-   ]
+   ],
+   "night_src": "/static/media/topdown_night.jpg"
   }
  },
- "credit": "Aerial and top-down photos supplied by the project author. Pins are illustrative, placed by hand.",
+ "credit": "Site photos AI-generated (Gemini) for this project. Pins are illustrative, placed by hand.",
  "note": "Zone pixel positions are in each view's own size; the yard name and events are simulated."
 }
