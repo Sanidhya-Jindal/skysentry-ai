@@ -1,0 +1,378 @@
+{
+ "E1": [
+  {
+   "variant": "Full agent",
+   "days": [
+    {
+     "day": 1,
+     "found": 3,
+     "expected": 3,
+     "false_alarms": 5,
+     "precision": 0.286,
+     "recall": 1.0,
+     "minutes": 10.5,
+     "rechecks": 11,
+     "missed": []
+    },
+    {
+     "day": 2,
+     "found": 6,
+     "expected": 6,
+     "false_alarms": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "minutes": 16.8,
+     "rechecks": 3,
+     "missed": []
+    },
+    {
+     "day": 3,
+     "found": 7,
+     "expected": 7,
+     "false_alarms": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "minutes": 15.8,
+     "rechecks": 8,
+     "missed": []
+    }
+   ],
+   "total": {
+    "found": 16,
+    "expected": 16,
+    "false_alarms": 5,
+    "minutes": 14.4
+   }
+  },
+  {
+   "variant": "No second looks",
+   "days": [
+    {
+     "day": 1,
+     "found": 3,
+     "expected": 3,
+     "false_alarms": 4,
+     "precision": 0.333,
+     "recall": 1.0,
+     "minutes": 18.8,
+     "rechecks": 0,
+     "missed": []
+    },
+    {
+     "day": 2,
+     "found": 6,
+     "expected": 6,
+     "false_alarms": 1,
+     "precision": 0.857,
+     "recall": 1.0,
+     "minutes": 16.8,
+     "rechecks": 0,
+     "missed": []
+    },
+    {
+     "day": 3,
+     "found": 6,
+     "expected": 7,
+     "false_alarms": 4,
+     "precision": 0.556,
+     "recall": 0.857,
+     "minutes": 18.8,
+     "rechecks": 0,
+     "missed": [
+      "D3-5"
+     ]
+    }
+   ],
+   "total": {
+    "found": 15,
+    "expected": 16,
+    "false_alarms": 9,
+    "minutes": 18.1
+   }
+  },
+  {
+   "variant": "No memory (each frame alone)",
+   "days": [
+    {
+     "day": 1,
+     "found": 2,
+     "expected": 3,
+     "false_alarms": 5,
+     "precision": 0.286,
+     "recall": 0.667,
+     "minutes": 9.8,
+     "rechecks": 0,
+     "missed": [
+      "D1-1"
+     ]
+    },
+    {
+     "day": 2,
+     "found": 6,
+     "expected": 6,
+     "false_alarms": 20,
+     "precision": 0.231,
+     "recall": 1.0,
+     "minutes": 16.8,
+     "rechecks": 0,
+     "missed": []
+    },
+    {
+     "day": 3,
+     "found": 5,
+     "expected": 7,
+     "false_alarms": 6,
+     "precision": 0.455,
+     "recall": 0.714,
+     "minutes": 10.2,
+     "rechecks": 0,
+     "missed": [
+      "D3-1",
+      "D3-5"
+     ]
+    }
+   ],
+   "total": {
+    "found": 13,
+    "expected": 16,
+    "false_alarms": 31,
+    "minutes": 12.3
+   }
+  },
+  {
+   "variant": "No operator feedback",
+   "days": [
+    {
+     "day": 1,
+     "found": 3,
+     "expected": 3,
+     "false_alarms": 5,
+     "precision": 0.286,
+     "recall": 1.0,
+     "minutes": 10.5,
+     "rechecks": 11,
+     "missed": []
+    },
+    {
+     "day": 2,
+     "found": 6,
+     "expected": 6,
+     "false_alarms": 4,
+     "precision": 0.6,
+     "recall": 1.0,
+     "minutes": 16.8,
+     "rechecks": 7,
+     "missed": []
+    },
+    {
+     "day": 3,
+     "found": 7,
+     "expected": 7,
+     "false_alarms": 3,
+     "precision": 0.667,
+     "recall": 1.0,
+     "minutes": 15.8,
+     "rechecks": 12,
+     "missed": []
+    }
+   ],
+   "total": {
+    "found": 16,
+    "expected": 16,
+    "false_alarms": 12,
+    "minutes": 14.4
+   }
+  }
+ ],
+ "E2": {
+  "nights": 12,
+  "visitors": 632,
+  "loiterers": 142,
+  "rows": [
+   {
+    "second_looks": false,
+    "loiter_min": 0,
+    "recheck_min": null,
+    "false_alarms": 40,
+    "false_alarms_per_night": 3.33,
+    "loiterers_caught": 126,
+    "loiterers": 142,
+    "catch_rate": 0.887,
+    "median_minutes_to_alert": 14.5,
+    "mean_minutes_to_alert": 14.5,
+    "looks_per_night": 528
+   },
+   {
+    "second_looks": false,
+    "loiter_min": 5,
+    "recheck_min": null,
+    "false_alarms": 0,
+    "false_alarms_per_night": 0.0,
+    "loiterers_caught": 57,
+    "loiterers": 142,
+    "catch_rate": 0.401,
+    "median_minutes_to_alert": 38.5,
+    "mean_minutes_to_alert": 39.5,
+    "looks_per_night": 528
+   },
+   {
+    "second_looks": false,
+    "loiter_min": 10,
+    "recheck_min": null,
+    "false_alarms": 0,
+    "false_alarms_per_night": 0.0,
+    "loiterers_caught": 57,
+    "loiterers": 142,
+    "catch_rate": 0.401,
+    "median_minutes_to_alert": 38.5,
+    "mean_minutes_to_alert": 39.5,
+    "looks_per_night": 528
+   },
+   {
+    "second_looks": false,
+    "loiter_min": 20,
+    "recheck_min": null,
+    "false_alarms": 0,
+    "false_alarms_per_night": 0.0,
+    "loiterers_caught": 57,
+    "loiterers": 142,
+    "catch_rate": 0.401,
+    "median_minutes_to_alert": 38.5,
+    "mean_minutes_to_alert": 39.5,
+    "looks_per_night": 528
+   },
+   {
+    "second_looks": true,
+    "loiter_min": 0,
+    "recheck_min": 5,
+    "false_alarms": 42,
+    "false_alarms_per_night": 3.5,
+    "loiterers_caught": 126,
+    "loiterers": 142,
+    "catch_rate": 0.887,
+    "median_minutes_to_alert": 14.5,
+    "mean_minutes_to_alert": 14.6,
+    "looks_per_night": 542
+   },
+   {
+    "second_looks": true,
+    "loiter_min": 3,
+    "recheck_min": 5,
+    "false_alarms": 9,
+    "false_alarms_per_night": 0.75,
+    "loiterers_caught": 114,
+    "loiterers": 142,
+    "catch_rate": 0.803,
+    "median_minutes_to_alert": 19.5,
+    "mean_minutes_to_alert": 20.0,
+    "looks_per_night": 550
+   },
+   {
+    "second_looks": true,
+    "loiter_min": 5,
+    "recheck_min": 5,
+    "false_alarms": 9,
+    "false_alarms_per_night": 0.75,
+    "loiterers_caught": 114,
+    "loiterers": 142,
+    "catch_rate": 0.803,
+    "median_minutes_to_alert": 19.5,
+    "mean_minutes_to_alert": 20.0,
+    "looks_per_night": 550
+   },
+   {
+    "second_looks": true,
+    "loiter_min": 10,
+    "recheck_min": 5,
+    "false_alarms": 1,
+    "false_alarms_per_night": 0.08,
+    "loiterers_caught": 57,
+    "loiterers": 142,
+    "catch_rate": 0.401,
+    "median_minutes_to_alert": 38.0,
+    "mean_minutes_to_alert": 39.1,
+    "looks_per_night": 545
+   },
+   {
+    "second_looks": true,
+    "loiter_min": 15,
+    "recheck_min": 5,
+    "false_alarms": 0,
+    "false_alarms_per_night": 0.0,
+    "loiterers_caught": 57,
+    "loiterers": 142,
+    "catch_rate": 0.401,
+    "median_minutes_to_alert": 38.5,
+    "mean_minutes_to_alert": 39.4,
+    "looks_per_night": 545
+   },
+   {
+    "second_looks": true,
+    "loiter_min": 8,
+    "recheck_min": 8,
+    "false_alarms": 2,
+    "false_alarms_per_night": 0.17,
+    "loiterers_caught": 110,
+    "loiterers": 142,
+    "catch_rate": 0.775,
+    "median_minutes_to_alert": 22.0,
+    "mean_minutes_to_alert": 22.7,
+    "looks_per_night": 550
+   },
+   {
+    "second_looks": true,
+    "loiter_min": 10,
+    "recheck_min": 10,
+    "false_alarms": 1,
+    "false_alarms_per_night": 0.08,
+    "loiterers_caught": 105,
+    "loiterers": 142,
+    "catch_rate": 0.739,
+    "median_minutes_to_alert": 23.5,
+    "mean_minutes_to_alert": 24.1,
+    "looks_per_night": 549
+   },
+   {
+    "second_looks": true,
+    "loiter_min": 15,
+    "recheck_min": 15,
+    "false_alarms": 0,
+    "false_alarms_per_night": 0.0,
+    "loiterers_caught": 91,
+    "loiterers": 142,
+    "catch_rate": 0.641,
+    "median_minutes_to_alert": 27.0,
+    "mean_minutes_to_alert": 28.3,
+    "looks_per_night": 548
+   }
+  ]
+ },
+ "E3": {
+  "frames": 1574,
+  "seconds": 0.56,
+  "ms_per_frame_no_model": 0.358,
+  "frames_per_second_one_core": 2796,
+  "looks_per_drone_hour": 21.9,
+  "cost_per_frame_usd": 0.000193,
+  "cost_per_drone_hour": [
+   {
+    "mode": "Patrol keyframes only (what this prototype does)",
+    "frames_per_hour": 22,
+    "usd_per_hour": 0.0042,
+    "usd_per_month_24x7": 3.04
+   },
+   {
+    "mode": "Video at 1 frame/s, only frames that changed (~15%)",
+    "frames_per_hour": 540,
+    "usd_per_hour": 0.104,
+    "usd_per_month_24x7": 74.84
+   },
+   {
+    "mode": "Video at 1 frame/s, every frame",
+    "frames_per_hour": 3600,
+    "usd_per_hour": 0.693,
+    "usd_per_month_24x7": 498.96
+   }
+  ]
+ }
+}

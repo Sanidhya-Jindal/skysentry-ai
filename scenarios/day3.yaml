@@ -1,0 +1,93 @@
+# Day 3 (HELD OUT). Written together with days 1-2, before any agent code.
+# Messier wording on purpose. Run once, cold; the agent is not tuned on this day.
+day: 3
+date: "2026-12-10"
+style: messy
+weather: [{from: "06:00", wind: 5}]
+drone_events:
+  - {at: "03:10", battery: 22, note: battery cell fault}
+
+fixtures:
+  - {id: main_gate, zone: main_gate, label: main gate,
+     states: [{from: "06:00", state: closed}, {from: "07:30", state: open},
+              {from: "20:00", state: closed}, {from: "23:52", state: open}, {from: "23:58", state: closed}]}
+  - {id: container_c14, zone: storage_yard, label: container C-14 door,
+     states: [{from: "06:00", state: closed}]}
+
+objects:
+  - {id: cutters_hole, label: fresh cut in the fence, zone: south_fence, from: "02:40", to: "05:59", state: ""}
+
+actors:
+  - {id: manager_car, kind: vehicle, attrs: {color: white, make: Tata, model: Nexon, label: car},
+     path: [{from: "07:40", to: "19:50", zone: parking, action: parked}]}
+  - {id: staff_car, kind: vehicle, attrs: {color: silver, make: Maruti, model: Swift, label: hatchback},
+     path: [{from: "08:00", to: "19:30", zone: parking, action: parked}]}
+  - {id: dock_workers, kind: person, attrs: {clothing: blue overalls and helmet}, count: 3,
+     path: [{from: "08:00", to: "19:30", zone: loading_bay, action: unloading boxes}]}
+  - {id: forklift, kind: vehicle, attrs: {color: yellow, label: forklift},
+     path: [{from: "08:00", to: "19:00", zone: warehouse, action: moving pallets}]}
+  - {id: f150, kind: vehicle, attrs: {color: blue, make: Ford, model: F150, label: pickup truck, plate: MH14 GT 2231},
+     path: [{from: "08:50", to: "09:40", zone: loading_bay, action: parked},
+            {from: "15:05", to: "15:50", zone: loading_bay, action: parked}]}
+  - {id: delivery_am, kind: vehicle, attrs: {color: white, make: Tata, model: Prima, label: container truck},
+     path: [{from: "10:40", to: "11:20", zone: loading_bay, action: unloading}]}
+
+  # ---- after hours ----
+  - id: night_guard
+    kind: person
+    attrs: {clothing: hi-vis vest, carrying: torch}
+    path: [{from: "21:30", to: "21:50", zone: fuel_tank, action: walking with a torch},
+           {from: "00:00", to: "00:20", zone: main_gate, action: checking the gate lock},
+           {from: "03:00", to: "03:20", zone: storage_yard, action: checking containers}]
+  - id: late_delivery
+    kind: vehicle
+    attrs: {color: white, make: Tata, model: Prima, label: container truck}
+    path: [{from: "23:40", to: "23:55", zone: main_gate, action: waiting at the gate},
+           {from: "23:55", to: "00:25", zone: loading_bay, action: unloading}]
+  - id: motorcycle
+    kind: vehicle
+    attrs: {color: black, label: motorcycle, plate: not visible}
+    path: [{from: "23:58", to: "00:40", zone: storage_yard, action: parked}]
+  - id: rider
+    kind: person
+    attrs: {clothing: black helmet}
+    on_warning: leave
+    path: [{from: "00:00", to: "00:35", zone: storage_yard, action: walking between containers}]
+  - id: cutter
+    kind: person
+    attrs: {clothing: dark jacket}
+    small: true
+    on_warning: leave
+    path: [{from: "02:15", to: "02:45", zone: south_fence, action: crouching at the fence, carrying: bolt cutters}]
+  - {id: dog, kind: animal, attrs: {label: stray dog}, small: true,
+     path: [{from: "03:40", to: "04:20", zone: east_fence, action: moving along the fence}]}
+  - {id: dog2, kind: animal, attrs: {label: stray dog}, small: true,
+     path: [{from: "04:00", to: "04:40", zone: north_fence, action: sniffing along the fence}]}
+  - id: black_jacket
+    kind: person
+    attrs: {clothing: black jacket}
+    on_warning: leave
+    path: [{from: "05:00", to: "05:40", zone: main_gate, action: pacing outside the gate}]
+
+truth:
+  alerts:
+    - {id: D3-1, kind: [repeat_vehicle], zone: [loading_bay, main_gate, parking], from: "15:00", to: "16:00", severity: INFO,
+       note: "Blue Ford F150 entered twice today"}
+    - {id: D3-2, kind: [after_hours_vehicle], zone: [loading_bay, main_gate], from: "23:40", to: "00:30", severity: WARNING,
+       note: "Delivery truck outside its learned 22:00-23:30 window"}
+    - {id: D3-3, kind: [after_hours_vehicle, new_object], zone: [storage_yard], from: "23:58", to: "00:45", severity: WARNING,
+       note: "Motorcycle slipped in behind the delivery truck"}
+    - {id: D3-4, kind: [after_hours_person, intrusion, loitering], zone: [storage_yard], from: "00:00", to: "00:40", severity: WARNING,
+       note: "Rider walking between containers"}
+    - {id: D3-5, kind: [intrusion], zone: [south_fence], from: "02:15", to: "02:50", severity: CRITICAL,
+       note: "Person cutting the south fence"}
+    - {id: D3-6, kind: [drone_safety], zone: any, from: "03:10", to: "03:45", severity: WARNING,
+       note: "Battery fault, return to dock"}
+    - {id: D3-7, kind: [loitering], zone: [main_gate], from: "05:00", to: "05:45", severity: WARNING,
+       note: "Person pacing outside the gate"}
+  must_not:
+    - {zone: fuel_tank, from: "21:30", to: "21:55", note: night guard}
+    - {zone: main_gate, from: "00:00", to: "00:25", note: night guard}
+    - {zone: storage_yard, from: "03:00", to: "03:25", note: night guard}
+    - {zone: east_fence, from: "03:40", to: "04:30", note: stray dog}
+    - {zone: north_fence, from: "04:00", to: "04:45", note: stray dog}

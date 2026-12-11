@@ -1,0 +1,98 @@
+{
+ "size": [
+  612,
+  459
+ ],
+ "zones": {
+  "warehouse": [
+   450,
+   268
+  ],
+  "loading_bay": [
+   212,
+   338
+  ],
+  "parking": [
+   262,
+   392
+  ],
+  "main_gate": [
+   34,
+   342
+  ],
+  "office": [
+   500,
+   392
+  ],
+  "storage_yard": [
+   150,
+   232
+  ],
+  "fuel_tank": [
+   437,
+   326
+  ],
+  "north_fence": [
+   318,
+   196
+  ],
+  "east_fence": [
+   596,
+   276
+  ],
+  "south_fence": [
+   180,
+   440
+  ],
+  "west_fence": [
+   22,
+   292
+  ],
+  "dock": [
+   528,
+   246
+  ]
+ },
+ "fence": [
+  [
+   85.0,
+   190.0
+  ],
+  [
+   300.0,
+   192.0
+  ],
+  [
+   470.0,
+   203.0
+  ],
+  [
+   596.0,
+   232.0
+  ],
+  [
+   608.0,
+   300.0
+  ]
+ ],
+ "west_fence": [
+  [
+   85.0,
+   190.0
+  ],
+  [
+   40.0,
+   250.0
+  ],
+  [
+   18.0,
+   312.0
+  ]
+ ],
+ "focus": [
+  306,
+  330
+ ],
+ "credit": "Aerial photo: Getty Images (preview). Replace with a licensed or free photo before public use; then update zone points here.",
+ "note": "Zone points are pixel positions in the 612 x 459 source photo. The image file is 3x that size."
+}

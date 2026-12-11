@@ -1,0 +1,3053 @@
+1
+00:00:00,033 --> 00:00:00,066
+<font size="28">FrameCnt: 1, DiffTime: 33ms
+2026-12-09 06:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736424] [longitude: 73.796826] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+2
+00:00:00,066 --> 00:00:00,099
+<font size="28">FrameCnt: 2, DiffTime: 33ms
+2026-12-09 06:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739227] [longitude: 73.797775] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+3
+00:00:00,099 --> 00:00:00,132
+<font size="28">FrameCnt: 3, DiffTime: 33ms
+2026-12-09 06:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738272] [longitude: 73.797619] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+4
+00:00:00,132 --> 00:00:00,165
+<font size="28">FrameCnt: 4, DiffTime: 33ms
+2026-12-09 06:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736560] [longitude: 73.798409] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+5
+00:00:00,165 --> 00:00:00,198
+<font size="28">FrameCnt: 5, DiffTime: 33ms
+2026-12-09 06:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737655] [longitude: 73.798206] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+6
+00:00:00,198 --> 00:00:00,231
+<font size="28">FrameCnt: 6, DiffTime: 33ms
+2026-12-09 06:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735731] [longitude: 73.799205] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+7
+00:00:00,231 --> 00:00:00,264
+<font size="28">FrameCnt: 7, DiffTime: 33ms
+2026-12-09 06:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736544] [longitude: 73.797396] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+8
+00:00:00,264 --> 00:00:00,297
+<font size="28">FrameCnt: 8, DiffTime: 33ms
+2026-12-09 06:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740077] [longitude: 73.797963] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+9
+00:00:00,297 --> 00:00:00,330
+<font size="28">FrameCnt: 9, DiffTime: 33ms
+2026-12-09 06:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737572] [longitude: 73.799326] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+10
+00:00:00,330 --> 00:00:00,363
+<font size="28">FrameCnt: 10, DiffTime: 33ms
+2026-12-09 06:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735488] [longitude: 73.799997] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+11
+00:00:00,363 --> 00:00:00,396
+<font size="28">FrameCnt: 11, DiffTime: 33ms
+2026-12-09 06:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737965] [longitude: 73.796273] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+12
+00:00:00,396 --> 00:00:00,429
+<font size="28">FrameCnt: 12, DiffTime: 33ms
+2026-12-09 06:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736390] [longitude: 73.796798] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+13
+00:00:00,429 --> 00:00:00,462
+<font size="28">FrameCnt: 13, DiffTime: 33ms
+2026-12-09 06:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739271] [longitude: 73.797793] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+14
+00:00:00,462 --> 00:00:00,495
+<font size="28">FrameCnt: 14, DiffTime: 33ms
+2026-12-09 06:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738263] [longitude: 73.797602] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+15
+00:00:00,495 --> 00:00:00,528
+<font size="28">FrameCnt: 15, DiffTime: 33ms
+2026-12-09 06:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736544] [longitude: 73.798385] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+16
+00:00:00,528 --> 00:00:00,561
+<font size="28">FrameCnt: 16, DiffTime: 33ms
+2026-12-09 06:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737630] [longitude: 73.798190] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+17
+00:00:00,561 --> 00:00:00,594
+<font size="28">FrameCnt: 17, DiffTime: 33ms
+2026-12-09 06:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735777] [longitude: 73.799201] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+18
+00:00:00,594 --> 00:00:00,627
+<font size="28">FrameCnt: 18, DiffTime: 33ms
+2026-12-09 06:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736533] [longitude: 73.797410] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+19
+00:00:00,627 --> 00:00:00,660
+<font size="28">FrameCnt: 19, DiffTime: 33ms
+2026-12-09 06:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740066] [longitude: 73.797973] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+20
+00:00:00,660 --> 00:00:00,693
+<font size="28">FrameCnt: 20, DiffTime: 33ms
+2026-12-09 06:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737592] [longitude: 73.799313] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+21
+00:00:00,693 --> 00:00:00,726
+<font size="28">FrameCnt: 21, DiffTime: 33ms
+2026-12-09 06:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735516] [longitude: 73.800015] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+22
+00:00:00,726 --> 00:00:00,759
+<font size="28">FrameCnt: 22, DiffTime: 33ms
+2026-12-09 06:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738016] [longitude: 73.796291] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+23
+00:00:00,759 --> 00:00:00,792
+<font size="28">FrameCnt: 23, DiffTime: 33ms
+2026-12-09 07:00:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736382] [longitude: 73.796827] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+24
+00:00:00,792 --> 00:00:00,825
+<font size="28">FrameCnt: 24, DiffTime: 33ms
+2026-12-09 07:01:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739261] [longitude: 73.797815] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+25
+00:00:00,825 --> 00:00:00,858
+<font size="28">FrameCnt: 25, DiffTime: 33ms
+2026-12-09 07:01:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738261] [longitude: 73.797598] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+26
+00:00:00,858 --> 00:00:00,891
+<font size="28">FrameCnt: 26, DiffTime: 33ms
+2026-12-09 07:02:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736593] [longitude: 73.798399] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+27
+00:00:00,891 --> 00:00:00,924
+<font size="28">FrameCnt: 27, DiffTime: 33ms
+2026-12-09 07:02:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737668] [longitude: 73.798200] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+28
+00:00:00,924 --> 00:00:00,957
+<font size="28">FrameCnt: 28, DiffTime: 33ms
+2026-12-09 07:03:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735770] [longitude: 73.799192] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+29
+00:00:00,957 --> 00:00:00,990
+<font size="28">FrameCnt: 29, DiffTime: 33ms
+2026-12-09 07:03:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736548] [longitude: 73.797423] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+30
+00:00:00,990 --> 00:00:01,023
+<font size="28">FrameCnt: 30, DiffTime: 33ms
+2026-12-09 07:04:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740073] [longitude: 73.797954] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+31
+00:00:01,023 --> 00:00:01,056
+<font size="28">FrameCnt: 31, DiffTime: 33ms
+2026-12-09 07:04:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737569] [longitude: 73.799313] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+32
+00:00:01,056 --> 00:00:01,089
+<font size="28">FrameCnt: 32, DiffTime: 33ms
+2026-12-09 07:05:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735491] [longitude: 73.799984] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+33
+00:00:01,089 --> 00:00:01,122
+<font size="28">FrameCnt: 33, DiffTime: 33ms
+2026-12-09 07:05:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737972] [longitude: 73.796311] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+34
+00:00:01,122 --> 00:00:01,155
+<font size="28">FrameCnt: 34, DiffTime: 33ms
+2026-12-09 07:30:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736388] [longitude: 73.796824] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+35
+00:00:01,155 --> 00:00:01,188
+<font size="28">FrameCnt: 35, DiffTime: 33ms
+2026-12-09 07:31:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739239] [longitude: 73.797824] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+36
+00:00:01,188 --> 00:00:01,221
+<font size="28">FrameCnt: 36, DiffTime: 33ms
+2026-12-09 07:31:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738271] [longitude: 73.797626] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+37
+00:00:01,221 --> 00:00:01,254
+<font size="28">FrameCnt: 37, DiffTime: 33ms
+2026-12-09 07:32:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736571] [longitude: 73.798400] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+38
+00:00:01,254 --> 00:00:01,287
+<font size="28">FrameCnt: 38, DiffTime: 33ms
+2026-12-09 07:32:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737654] [longitude: 73.798208] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+39
+00:00:01,287 --> 00:00:01,320
+<font size="28">FrameCnt: 39, DiffTime: 33ms
+2026-12-09 07:33:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735734] [longitude: 73.799190] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+40
+00:00:01,320 --> 00:00:01,353
+<font size="28">FrameCnt: 40, DiffTime: 33ms
+2026-12-09 07:33:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736574] [longitude: 73.797401] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+41
+00:00:01,353 --> 00:00:01,386
+<font size="28">FrameCnt: 41, DiffTime: 33ms
+2026-12-09 07:34:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740027] [longitude: 73.797957] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+42
+00:00:01,386 --> 00:00:01,419
+<font size="28">FrameCnt: 42, DiffTime: 33ms
+2026-12-09 07:34:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737582] [longitude: 73.799318] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+43
+00:00:01,419 --> 00:00:01,452
+<font size="28">FrameCnt: 43, DiffTime: 33ms
+2026-12-09 07:35:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735483] [longitude: 73.800023] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+44
+00:00:01,452 --> 00:00:01,485
+<font size="28">FrameCnt: 44, DiffTime: 33ms
+2026-12-09 07:35:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737966] [longitude: 73.796314] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+45
+00:00:01,485 --> 00:00:01,518
+<font size="28">FrameCnt: 45, DiffTime: 33ms
+2026-12-09 08:00:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736388] [longitude: 73.796809] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+46
+00:00:01,518 --> 00:00:01,551
+<font size="28">FrameCnt: 46, DiffTime: 33ms
+2026-12-09 08:01:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739270] [longitude: 73.797785] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+47
+00:00:01,551 --> 00:00:01,584
+<font size="28">FrameCnt: 47, DiffTime: 33ms
+2026-12-09 08:01:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738261] [longitude: 73.797578] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+48
+00:00:01,584 --> 00:00:01,617
+<font size="28">FrameCnt: 48, DiffTime: 33ms
+2026-12-09 08:02:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736556] [longitude: 73.798420] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+49
+00:00:01,617 --> 00:00:01,650
+<font size="28">FrameCnt: 49, DiffTime: 33ms
+2026-12-09 08:02:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737670] [longitude: 73.798183] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+50
+00:00:01,650 --> 00:00:01,683
+<font size="28">FrameCnt: 50, DiffTime: 33ms
+2026-12-09 08:03:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735761] [longitude: 73.799196] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+51
+00:00:01,683 --> 00:00:01,716
+<font size="28">FrameCnt: 51, DiffTime: 33ms
+2026-12-09 08:03:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736543] [longitude: 73.797373] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+52
+00:00:01,716 --> 00:00:01,749
+<font size="28">FrameCnt: 52, DiffTime: 33ms
+2026-12-09 08:04:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740059] [longitude: 73.797931] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+53
+00:00:01,749 --> 00:00:01,782
+<font size="28">FrameCnt: 53, DiffTime: 33ms
+2026-12-09 08:04:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737594] [longitude: 73.799276] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+54
+00:00:01,782 --> 00:00:01,815
+<font size="28">FrameCnt: 54, DiffTime: 33ms
+2026-12-09 08:05:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735512] [longitude: 73.799973] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+55
+00:00:01,815 --> 00:00:01,848
+<font size="28">FrameCnt: 55, DiffTime: 33ms
+2026-12-09 08:05:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737977] [longitude: 73.796272] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+56
+00:00:01,848 --> 00:00:01,881
+<font size="28">FrameCnt: 56, DiffTime: 33ms
+2026-12-09 08:30:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736382] [longitude: 73.796818] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+57
+00:00:01,881 --> 00:00:01,914
+<font size="28">FrameCnt: 57, DiffTime: 33ms
+2026-12-09 08:31:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739260] [longitude: 73.797782] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+58
+00:00:01,914 --> 00:00:01,947
+<font size="28">FrameCnt: 58, DiffTime: 33ms
+2026-12-09 08:31:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738235] [longitude: 73.797594] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+59
+00:00:01,947 --> 00:00:01,980
+<font size="28">FrameCnt: 59, DiffTime: 33ms
+2026-12-09 08:32:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736551] [longitude: 73.798428] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+60
+00:00:01,980 --> 00:00:02,013
+<font size="28">FrameCnt: 60, DiffTime: 33ms
+2026-12-09 08:32:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737641] [longitude: 73.798173] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+61
+00:00:02,013 --> 00:00:02,046
+<font size="28">FrameCnt: 61, DiffTime: 33ms
+2026-12-09 08:33:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735763] [longitude: 73.799207] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+62
+00:00:02,046 --> 00:00:02,079
+<font size="28">FrameCnt: 62, DiffTime: 33ms
+2026-12-09 08:33:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736541] [longitude: 73.797378] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+63
+00:00:02,079 --> 00:00:02,112
+<font size="28">FrameCnt: 63, DiffTime: 33ms
+2026-12-09 08:34:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740047] [longitude: 73.797923] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+64
+00:00:02,112 --> 00:00:02,145
+<font size="28">FrameCnt: 64, DiffTime: 33ms
+2026-12-09 08:34:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737583] [longitude: 73.799315] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+65
+00:00:02,145 --> 00:00:02,178
+<font size="28">FrameCnt: 65, DiffTime: 33ms
+2026-12-09 08:35:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735514] [longitude: 73.800023] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+66
+00:00:02,178 --> 00:00:02,211
+<font size="28">FrameCnt: 66, DiffTime: 33ms
+2026-12-09 08:35:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738001] [longitude: 73.796320] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+67
+00:00:02,211 --> 00:00:02,244
+<font size="28">FrameCnt: 67, DiffTime: 33ms
+2026-12-09 09:00:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736385] [longitude: 73.796799] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+68
+00:00:02,244 --> 00:00:02,277
+<font size="28">FrameCnt: 68, DiffTime: 33ms
+2026-12-09 09:01:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739240] [longitude: 73.797809] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+69
+00:00:02,277 --> 00:00:02,310
+<font size="28">FrameCnt: 69, DiffTime: 33ms
+2026-12-09 09:01:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738257] [longitude: 73.797577] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+70
+00:00:02,310 --> 00:00:02,343
+<font size="28">FrameCnt: 70, DiffTime: 33ms
+2026-12-09 09:02:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736550] [longitude: 73.798421] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+71
+00:00:02,343 --> 00:00:02,376
+<font size="28">FrameCnt: 71, DiffTime: 33ms
+2026-12-09 09:02:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737644] [longitude: 73.798204] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+72
+00:00:02,376 --> 00:00:02,409
+<font size="28">FrameCnt: 72, DiffTime: 33ms
+2026-12-09 09:03:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735731] [longitude: 73.799201] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+73
+00:00:02,409 --> 00:00:02,442
+<font size="28">FrameCnt: 73, DiffTime: 33ms
+2026-12-09 09:03:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736537] [longitude: 73.797426] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+74
+00:00:02,442 --> 00:00:02,475
+<font size="28">FrameCnt: 74, DiffTime: 33ms
+2026-12-09 09:04:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740046] [longitude: 73.797956] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+75
+00:00:02,475 --> 00:00:02,508
+<font size="28">FrameCnt: 75, DiffTime: 33ms
+2026-12-09 09:04:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737573] [longitude: 73.799273] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+76
+00:00:02,508 --> 00:00:02,541
+<font size="28">FrameCnt: 76, DiffTime: 33ms
+2026-12-09 09:05:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735476] [longitude: 73.799980] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+77
+00:00:02,541 --> 00:00:02,574
+<font size="28">FrameCnt: 77, DiffTime: 33ms
+2026-12-09 09:05:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737972] [longitude: 73.796273] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+78
+00:00:02,574 --> 00:00:02,607
+<font size="28">FrameCnt: 78, DiffTime: 33ms
+2026-12-09 09:30:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736407] [longitude: 73.796777] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+79
+00:00:02,607 --> 00:00:02,640
+<font size="28">FrameCnt: 79, DiffTime: 33ms
+2026-12-09 09:31:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739276] [longitude: 73.797801] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+80
+00:00:02,640 --> 00:00:02,673
+<font size="28">FrameCnt: 80, DiffTime: 33ms
+2026-12-09 09:31:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738286] [longitude: 73.797625] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+81
+00:00:02,673 --> 00:00:02,706
+<font size="28">FrameCnt: 81, DiffTime: 33ms
+2026-12-09 09:32:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736567] [longitude: 73.798385] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+82
+00:00:02,706 --> 00:00:02,739
+<font size="28">FrameCnt: 82, DiffTime: 33ms
+2026-12-09 09:32:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737655] [longitude: 73.798185] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+83
+00:00:02,739 --> 00:00:02,772
+<font size="28">FrameCnt: 83, DiffTime: 33ms
+2026-12-09 09:33:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735766] [longitude: 73.799207] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+84
+00:00:02,772 --> 00:00:02,805
+<font size="28">FrameCnt: 84, DiffTime: 33ms
+2026-12-09 09:33:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736537] [longitude: 73.797412] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+85
+00:00:02,805 --> 00:00:02,838
+<font size="28">FrameCnt: 85, DiffTime: 33ms
+2026-12-09 09:34:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740051] [longitude: 73.797946] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+86
+00:00:02,838 --> 00:00:02,871
+<font size="28">FrameCnt: 86, DiffTime: 33ms
+2026-12-09 09:34:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737545] [longitude: 73.799272] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+87
+00:00:02,871 --> 00:00:02,904
+<font size="28">FrameCnt: 87, DiffTime: 33ms
+2026-12-09 09:35:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735479] [longitude: 73.799995] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+88
+00:00:02,904 --> 00:00:02,937
+<font size="28">FrameCnt: 88, DiffTime: 33ms
+2026-12-09 09:35:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737976] [longitude: 73.796312] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+89
+00:00:02,937 --> 00:00:02,970
+<font size="28">FrameCnt: 89, DiffTime: 33ms
+2026-12-09 10:00:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736383] [longitude: 73.796778] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+90
+00:00:02,970 --> 00:00:03,003
+<font size="28">FrameCnt: 90, DiffTime: 33ms
+2026-12-09 10:01:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739234] [longitude: 73.797785] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+91
+00:00:03,003 --> 00:00:03,036
+<font size="28">FrameCnt: 91, DiffTime: 33ms
+2026-12-09 10:01:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738258] [longitude: 73.797601] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+92
+00:00:03,036 --> 00:00:03,069
+<font size="28">FrameCnt: 92, DiffTime: 33ms
+2026-12-09 10:02:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736578] [longitude: 73.798389] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+93
+00:00:03,069 --> 00:00:03,102
+<font size="28">FrameCnt: 93, DiffTime: 33ms
+2026-12-09 10:02:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737672] [longitude: 73.798183] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+94
+00:00:03,102 --> 00:00:03,135
+<font size="28">FrameCnt: 94, DiffTime: 33ms
+2026-12-09 10:03:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735762] [longitude: 73.799227] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+95
+00:00:03,135 --> 00:00:03,168
+<font size="28">FrameCnt: 95, DiffTime: 33ms
+2026-12-09 10:03:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736551] [longitude: 73.797396] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+96
+00:00:03,168 --> 00:00:03,201
+<font size="28">FrameCnt: 96, DiffTime: 33ms
+2026-12-09 10:04:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740026] [longitude: 73.797955] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+97
+00:00:03,201 --> 00:00:03,234
+<font size="28">FrameCnt: 97, DiffTime: 33ms
+2026-12-09 10:04:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737571] [longitude: 73.799295] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+98
+00:00:03,234 --> 00:00:03,267
+<font size="28">FrameCnt: 98, DiffTime: 33ms
+2026-12-09 10:05:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735478] [longitude: 73.799982] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+99
+00:00:03,267 --> 00:00:03,300
+<font size="28">FrameCnt: 99, DiffTime: 33ms
+2026-12-09 10:05:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737983] [longitude: 73.796317] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+100
+00:00:03,300 --> 00:00:03,333
+<font size="28">FrameCnt: 100, DiffTime: 33ms
+2026-12-09 10:30:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736423] [longitude: 73.796802] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+101
+00:00:03,333 --> 00:00:03,366
+<font size="28">FrameCnt: 101, DiffTime: 33ms
+2026-12-09 10:31:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739238] [longitude: 73.797807] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+102
+00:00:03,366 --> 00:00:03,399
+<font size="28">FrameCnt: 102, DiffTime: 33ms
+2026-12-09 10:31:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738253] [longitude: 73.797628] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+103
+00:00:03,399 --> 00:00:03,432
+<font size="28">FrameCnt: 103, DiffTime: 33ms
+2026-12-09 10:32:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736580] [longitude: 73.798372] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+104
+00:00:03,432 --> 00:00:03,465
+<font size="28">FrameCnt: 104, DiffTime: 33ms
+2026-12-09 10:32:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737639] [longitude: 73.798177] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+105
+00:00:03,465 --> 00:00:03,498
+<font size="28">FrameCnt: 105, DiffTime: 33ms
+2026-12-09 10:33:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735759] [longitude: 73.799220] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+106
+00:00:03,498 --> 00:00:03,531
+<font size="28">FrameCnt: 106, DiffTime: 33ms
+2026-12-09 10:33:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736548] [longitude: 73.797372] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+107
+00:00:03,531 --> 00:00:03,564
+<font size="28">FrameCnt: 107, DiffTime: 33ms
+2026-12-09 10:34:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740049] [longitude: 73.797945] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+108
+00:00:03,564 --> 00:00:03,597
+<font size="28">FrameCnt: 108, DiffTime: 33ms
+2026-12-09 10:34:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737575] [longitude: 73.799283] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+109
+00:00:03,597 --> 00:00:03,630
+<font size="28">FrameCnt: 109, DiffTime: 33ms
+2026-12-09 10:35:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735488] [longitude: 73.799976] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+110
+00:00:03,630 --> 00:00:03,663
+<font size="28">FrameCnt: 110, DiffTime: 33ms
+2026-12-09 10:35:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738014] [longitude: 73.796292] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+111
+00:00:03,663 --> 00:00:03,696
+<font size="28">FrameCnt: 111, DiffTime: 33ms
+2026-12-09 11:00:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736414] [longitude: 73.796776] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+112
+00:00:03,696 --> 00:00:03,729
+<font size="28">FrameCnt: 112, DiffTime: 33ms
+2026-12-09 11:01:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739253] [longitude: 73.797783] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+113
+00:00:03,729 --> 00:00:03,762
+<font size="28">FrameCnt: 113, DiffTime: 33ms
+2026-12-09 11:01:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738258] [longitude: 73.797594] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+114
+00:00:03,762 --> 00:00:03,795
+<font size="28">FrameCnt: 114, DiffTime: 33ms
+2026-12-09 11:02:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736564] [longitude: 73.798414] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+115
+00:00:03,795 --> 00:00:03,828
+<font size="28">FrameCnt: 115, DiffTime: 33ms
+2026-12-09 11:02:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737629] [longitude: 73.798178] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+116
+00:00:03,828 --> 00:00:03,861
+<font size="28">FrameCnt: 116, DiffTime: 33ms
+2026-12-09 11:03:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735769] [longitude: 73.799176] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+117
+00:00:03,861 --> 00:00:03,894
+<font size="28">FrameCnt: 117, DiffTime: 33ms
+2026-12-09 11:03:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736575] [longitude: 73.797408] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+118
+00:00:03,894 --> 00:00:03,927
+<font size="28">FrameCnt: 118, DiffTime: 33ms
+2026-12-09 11:04:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740024] [longitude: 73.797961] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+119
+00:00:03,927 --> 00:00:03,960
+<font size="28">FrameCnt: 119, DiffTime: 33ms
+2026-12-09 11:04:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737585] [longitude: 73.799309] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+120
+00:00:03,960 --> 00:00:03,993
+<font size="28">FrameCnt: 120, DiffTime: 33ms
+2026-12-09 11:05:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735500] [longitude: 73.800013] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+121
+00:00:03,993 --> 00:00:04,026
+<font size="28">FrameCnt: 121, DiffTime: 33ms
+2026-12-09 11:05:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737988] [longitude: 73.796291] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+122
+00:00:04,026 --> 00:00:04,059
+<font size="28">FrameCnt: 122, DiffTime: 33ms
+2026-12-09 11:30:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736388] [longitude: 73.796817] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+123
+00:00:04,059 --> 00:00:04,092
+<font size="28">FrameCnt: 123, DiffTime: 33ms
+2026-12-09 11:31:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739248] [longitude: 73.797802] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+124
+00:00:04,092 --> 00:00:04,125
+<font size="28">FrameCnt: 124, DiffTime: 33ms
+2026-12-09 11:31:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738276] [longitude: 73.797626] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+125
+00:00:04,125 --> 00:00:04,158
+<font size="28">FrameCnt: 125, DiffTime: 33ms
+2026-12-09 11:32:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736588] [longitude: 73.798424] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+126
+00:00:04,158 --> 00:00:04,191
+<font size="28">FrameCnt: 126, DiffTime: 33ms
+2026-12-09 11:32:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737635] [longitude: 73.798188] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+127
+00:00:04,191 --> 00:00:04,224
+<font size="28">FrameCnt: 127, DiffTime: 33ms
+2026-12-09 11:33:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735737] [longitude: 73.799200] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+128
+00:00:04,224 --> 00:00:04,257
+<font size="28">FrameCnt: 128, DiffTime: 33ms
+2026-12-09 11:33:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736560] [longitude: 73.797396] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+129
+00:00:04,257 --> 00:00:04,290
+<font size="28">FrameCnt: 129, DiffTime: 33ms
+2026-12-09 11:34:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740055] [longitude: 73.797974] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+130
+00:00:04,290 --> 00:00:04,323
+<font size="28">FrameCnt: 130, DiffTime: 33ms
+2026-12-09 11:34:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737548] [longitude: 73.799318] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+131
+00:00:04,323 --> 00:00:04,356
+<font size="28">FrameCnt: 131, DiffTime: 33ms
+2026-12-09 11:35:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735527] [longitude: 73.799992] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+132
+00:00:04,356 --> 00:00:04,389
+<font size="28">FrameCnt: 132, DiffTime: 33ms
+2026-12-09 11:35:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737986] [longitude: 73.796279] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+133
+00:00:04,389 --> 00:00:04,422
+<font size="28">FrameCnt: 133, DiffTime: 33ms
+2026-12-09 12:00:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736378] [longitude: 73.796776] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+134
+00:00:04,422 --> 00:00:04,455
+<font size="28">FrameCnt: 134, DiffTime: 33ms
+2026-12-09 12:01:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739276] [longitude: 73.797823] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+135
+00:00:04,455 --> 00:00:04,488
+<font size="28">FrameCnt: 135, DiffTime: 33ms
+2026-12-09 12:01:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738240] [longitude: 73.797609] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+136
+00:00:04,488 --> 00:00:04,521
+<font size="28">FrameCnt: 136, DiffTime: 33ms
+2026-12-09 12:02:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736555] [longitude: 73.798388] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+137
+00:00:04,521 --> 00:00:04,554
+<font size="28">FrameCnt: 137, DiffTime: 33ms
+2026-12-09 12:02:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737659] [longitude: 73.798209] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+138
+00:00:04,554 --> 00:00:04,587
+<font size="28">FrameCnt: 138, DiffTime: 33ms
+2026-12-09 12:03:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735751] [longitude: 73.799197] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+139
+00:00:04,587 --> 00:00:04,620
+<font size="28">FrameCnt: 139, DiffTime: 33ms
+2026-12-09 12:03:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736552] [longitude: 73.797378] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+140
+00:00:04,620 --> 00:00:04,653
+<font size="28">FrameCnt: 140, DiffTime: 33ms
+2026-12-09 12:04:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740064] [longitude: 73.797976] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+141
+00:00:04,653 --> 00:00:04,686
+<font size="28">FrameCnt: 141, DiffTime: 33ms
+2026-12-09 12:04:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737571] [longitude: 73.799277] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+142
+00:00:04,686 --> 00:00:04,719
+<font size="28">FrameCnt: 142, DiffTime: 33ms
+2026-12-09 12:05:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735487] [longitude: 73.800012] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+143
+00:00:04,719 --> 00:00:04,752
+<font size="28">FrameCnt: 143, DiffTime: 33ms
+2026-12-09 12:05:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737988] [longitude: 73.796322] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+144
+00:00:04,752 --> 00:00:04,785
+<font size="28">FrameCnt: 144, DiffTime: 33ms
+2026-12-09 12:30:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736395] [longitude: 73.796812] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+145
+00:00:04,785 --> 00:00:04,818
+<font size="28">FrameCnt: 145, DiffTime: 33ms
+2026-12-09 12:31:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739265] [longitude: 73.797828] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+146
+00:00:04,818 --> 00:00:04,851
+<font size="28">FrameCnt: 146, DiffTime: 33ms
+2026-12-09 12:31:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738241] [longitude: 73.797604] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+147
+00:00:04,851 --> 00:00:04,884
+<font size="28">FrameCnt: 147, DiffTime: 33ms
+2026-12-09 12:32:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736545] [longitude: 73.798396] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+148
+00:00:04,884 --> 00:00:04,917
+<font size="28">FrameCnt: 148, DiffTime: 33ms
+2026-12-09 12:32:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737670] [longitude: 73.798205] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+149
+00:00:04,917 --> 00:00:04,950
+<font size="28">FrameCnt: 149, DiffTime: 33ms
+2026-12-09 12:33:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735750] [longitude: 73.799182] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+150
+00:00:04,950 --> 00:00:04,983
+<font size="28">FrameCnt: 150, DiffTime: 33ms
+2026-12-09 12:33:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736545] [longitude: 73.797399] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+151
+00:00:04,983 --> 00:00:05,016
+<font size="28">FrameCnt: 151, DiffTime: 33ms
+2026-12-09 12:34:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740074] [longitude: 73.797962] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+152
+00:00:05,016 --> 00:00:05,049
+<font size="28">FrameCnt: 152, DiffTime: 33ms
+2026-12-09 12:34:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737568] [longitude: 73.799312] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+153
+00:00:05,049 --> 00:00:05,082
+<font size="28">FrameCnt: 153, DiffTime: 33ms
+2026-12-09 12:35:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735491] [longitude: 73.800026] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+154
+00:00:05,082 --> 00:00:05,115
+<font size="28">FrameCnt: 154, DiffTime: 33ms
+2026-12-09 12:35:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737999] [longitude: 73.796314] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+155
+00:00:05,115 --> 00:00:05,148
+<font size="28">FrameCnt: 155, DiffTime: 33ms
+2026-12-09 13:00:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736419] [longitude: 73.796815] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+156
+00:00:05,148 --> 00:00:05,181
+<font size="28">FrameCnt: 156, DiffTime: 33ms
+2026-12-09 13:01:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739256] [longitude: 73.797785] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+157
+00:00:05,181 --> 00:00:05,214
+<font size="28">FrameCnt: 157, DiffTime: 33ms
+2026-12-09 13:01:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738269] [longitude: 73.797595] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+158
+00:00:05,214 --> 00:00:05,247
+<font size="28">FrameCnt: 158, DiffTime: 33ms
+2026-12-09 13:02:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736577] [longitude: 73.798427] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+159
+00:00:05,247 --> 00:00:05,280
+<font size="28">FrameCnt: 159, DiffTime: 33ms
+2026-12-09 13:02:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737648] [longitude: 73.798172] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+160
+00:00:05,280 --> 00:00:05,313
+<font size="28">FrameCnt: 160, DiffTime: 33ms
+2026-12-09 13:03:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735770] [longitude: 73.799212] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+161
+00:00:05,313 --> 00:00:05,346
+<font size="28">FrameCnt: 161, DiffTime: 33ms
+2026-12-09 13:03:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736567] [longitude: 73.797408] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+162
+00:00:05,346 --> 00:00:05,379
+<font size="28">FrameCnt: 162, DiffTime: 33ms
+2026-12-09 13:04:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740074] [longitude: 73.797923] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+163
+00:00:05,379 --> 00:00:05,412
+<font size="28">FrameCnt: 163, DiffTime: 33ms
+2026-12-09 13:04:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737576] [longitude: 73.799313] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+164
+00:00:05,412 --> 00:00:05,445
+<font size="28">FrameCnt: 164, DiffTime: 33ms
+2026-12-09 13:05:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735521] [longitude: 73.800023] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+165
+00:00:05,445 --> 00:00:05,478
+<font size="28">FrameCnt: 165, DiffTime: 33ms
+2026-12-09 13:05:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738007] [longitude: 73.796277] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+166
+00:00:05,478 --> 00:00:05,511
+<font size="28">FrameCnt: 166, DiffTime: 33ms
+2026-12-09 13:30:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736384] [longitude: 73.796816] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 4.0] </font>
+
+167
+00:00:05,511 --> 00:00:05,544
+<font size="28">FrameCnt: 167, DiffTime: 33ms
+2026-12-09 13:31:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739254] [longitude: 73.797814] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 4.0] </font>
+
+168
+00:00:05,544 --> 00:00:05,577
+<font size="28">FrameCnt: 168, DiffTime: 33ms
+2026-12-09 13:31:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738276] [longitude: 73.797583] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 4.0] </font>
+
+169
+00:00:05,577 --> 00:00:05,610
+<font size="28">FrameCnt: 169, DiffTime: 33ms
+2026-12-09 13:32:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736576] [longitude: 73.798379] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 4.0] </font>
+
+170
+00:00:05,610 --> 00:00:05,643
+<font size="28">FrameCnt: 170, DiffTime: 33ms
+2026-12-09 13:32:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737636] [longitude: 73.798196] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 4.0] </font>
+
+171
+00:00:05,643 --> 00:00:05,676
+<font size="28">FrameCnt: 171, DiffTime: 33ms
+2026-12-09 13:33:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735748] [longitude: 73.799204] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 4.0] </font>
+
+172
+00:00:05,676 --> 00:00:05,709
+<font size="28">FrameCnt: 172, DiffTime: 33ms
+2026-12-09 13:33:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736575] [longitude: 73.797383] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 4.0] </font>
+
+173
+00:00:05,709 --> 00:00:05,742
+<font size="28">FrameCnt: 173, DiffTime: 33ms
+2026-12-09 13:34:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740023] [longitude: 73.797926] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 4.0] </font>
+
+174
+00:00:05,742 --> 00:00:05,775
+<font size="28">FrameCnt: 174, DiffTime: 33ms
+2026-12-09 13:34:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737588] [longitude: 73.799299] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 4.0] </font>
+
+175
+00:00:05,775 --> 00:00:05,808
+<font size="28">FrameCnt: 175, DiffTime: 33ms
+2026-12-09 13:35:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735514] [longitude: 73.800009] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 4.0] </font>
+
+176
+00:00:05,808 --> 00:00:05,841
+<font size="28">FrameCnt: 176, DiffTime: 33ms
+2026-12-09 13:35:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738000] [longitude: 73.796299] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 4.0] </font>
+
+177
+00:00:05,841 --> 00:00:05,874
+<font size="28">FrameCnt: 177, DiffTime: 33ms
+2026-12-09 15:00:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736388] [longitude: 73.796791] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+178
+00:00:05,874 --> 00:00:05,907
+<font size="28">FrameCnt: 178, DiffTime: 33ms
+2026-12-09 15:01:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739224] [longitude: 73.797800] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+179
+00:00:05,907 --> 00:00:05,940
+<font size="28">FrameCnt: 179, DiffTime: 33ms
+2026-12-09 15:01:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738273] [longitude: 73.797576] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+180
+00:00:05,940 --> 00:00:05,973
+<font size="28">FrameCnt: 180, DiffTime: 33ms
+2026-12-09 15:02:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736583] [longitude: 73.798381] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+181
+00:00:05,973 --> 00:00:06,006
+<font size="28">FrameCnt: 181, DiffTime: 33ms
+2026-12-09 15:02:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737645] [longitude: 73.798216] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+182
+00:00:06,006 --> 00:00:06,039
+<font size="28">FrameCnt: 182, DiffTime: 33ms
+2026-12-09 15:03:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735765] [longitude: 73.799210] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+183
+00:00:06,039 --> 00:00:06,072
+<font size="28">FrameCnt: 183, DiffTime: 33ms
+2026-12-09 15:03:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736531] [longitude: 73.797421] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+184
+00:00:06,072 --> 00:00:06,105
+<font size="28">FrameCnt: 184, DiffTime: 33ms
+2026-12-09 15:04:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740044] [longitude: 73.797931] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+185
+00:00:06,105 --> 00:00:06,138
+<font size="28">FrameCnt: 185, DiffTime: 33ms
+2026-12-09 15:04:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737559] [longitude: 73.799298] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+186
+00:00:06,138 --> 00:00:06,171
+<font size="28">FrameCnt: 186, DiffTime: 33ms
+2026-12-09 15:05:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735503] [longitude: 73.799972] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+187
+00:00:06,171 --> 00:00:06,204
+<font size="28">FrameCnt: 187, DiffTime: 33ms
+2026-12-09 15:05:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737983] [longitude: 73.796326] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+188
+00:00:06,204 --> 00:00:06,237
+<font size="28">FrameCnt: 188, DiffTime: 33ms
+2026-12-09 15:30:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736394] [longitude: 73.796803] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+189
+00:00:06,237 --> 00:00:06,270
+<font size="28">FrameCnt: 189, DiffTime: 33ms
+2026-12-09 15:31:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739270] [longitude: 73.797797] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+190
+00:00:06,270 --> 00:00:06,303
+<font size="28">FrameCnt: 190, DiffTime: 33ms
+2026-12-09 15:31:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738268] [longitude: 73.797589] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+191
+00:00:06,303 --> 00:00:06,336
+<font size="28">FrameCnt: 191, DiffTime: 33ms
+2026-12-09 15:32:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736572] [longitude: 73.798399] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+192
+00:00:06,336 --> 00:00:06,369
+<font size="28">FrameCnt: 192, DiffTime: 33ms
+2026-12-09 15:32:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737627] [longitude: 73.798223] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+193
+00:00:06,369 --> 00:00:06,402
+<font size="28">FrameCnt: 193, DiffTime: 33ms
+2026-12-09 15:33:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735739] [longitude: 73.799219] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+194
+00:00:06,402 --> 00:00:06,435
+<font size="28">FrameCnt: 194, DiffTime: 33ms
+2026-12-09 15:33:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736566] [longitude: 73.797408] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+195
+00:00:06,435 --> 00:00:06,468
+<font size="28">FrameCnt: 195, DiffTime: 33ms
+2026-12-09 15:34:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740044] [longitude: 73.797959] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+196
+00:00:06,468 --> 00:00:06,501
+<font size="28">FrameCnt: 196, DiffTime: 33ms
+2026-12-09 15:34:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737548] [longitude: 73.799319] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+197
+00:00:06,501 --> 00:00:06,534
+<font size="28">FrameCnt: 197, DiffTime: 33ms
+2026-12-09 15:35:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735494] [longitude: 73.800008] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+198
+00:00:06,534 --> 00:00:06,567
+<font size="28">FrameCnt: 198, DiffTime: 33ms
+2026-12-09 15:35:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738009] [longitude: 73.796301] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+199
+00:00:06,567 --> 00:00:06,600
+<font size="28">FrameCnt: 199, DiffTime: 33ms
+2026-12-09 16:00:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736407] [longitude: 73.796817] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+200
+00:00:06,600 --> 00:00:06,633
+<font size="28">FrameCnt: 200, DiffTime: 33ms
+2026-12-09 16:01:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739235] [longitude: 73.797789] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+201
+00:00:06,633 --> 00:00:06,666
+<font size="28">FrameCnt: 201, DiffTime: 33ms
+2026-12-09 16:01:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738245] [longitude: 73.797598] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+202
+00:00:06,666 --> 00:00:06,699
+<font size="28">FrameCnt: 202, DiffTime: 33ms
+2026-12-09 16:02:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736595] [longitude: 73.798387] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+203
+00:00:06,699 --> 00:00:06,732
+<font size="28">FrameCnt: 203, DiffTime: 33ms
+2026-12-09 16:02:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737667] [longitude: 73.798178] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+204
+00:00:06,732 --> 00:00:06,765
+<font size="28">FrameCnt: 204, DiffTime: 33ms
+2026-12-09 16:03:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735743] [longitude: 73.799193] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+205
+00:00:06,765 --> 00:00:06,798
+<font size="28">FrameCnt: 205, DiffTime: 33ms
+2026-12-09 16:03:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736527] [longitude: 73.797390] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+206
+00:00:06,798 --> 00:00:06,831
+<font size="28">FrameCnt: 206, DiffTime: 33ms
+2026-12-09 16:04:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740032] [longitude: 73.797948] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+207
+00:00:06,831 --> 00:00:06,864
+<font size="28">FrameCnt: 207, DiffTime: 33ms
+2026-12-09 16:04:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737559] [longitude: 73.799297] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+208
+00:00:06,864 --> 00:00:06,897
+<font size="28">FrameCnt: 208, DiffTime: 33ms
+2026-12-09 16:05:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735523] [longitude: 73.800022] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+209
+00:00:06,897 --> 00:00:06,930
+<font size="28">FrameCnt: 209, DiffTime: 33ms
+2026-12-09 16:05:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737998] [longitude: 73.796296] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+210
+00:00:06,930 --> 00:00:06,963
+<font size="28">FrameCnt: 210, DiffTime: 33ms
+2026-12-09 16:30:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736391] [longitude: 73.796825] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+211
+00:00:06,963 --> 00:00:06,996
+<font size="28">FrameCnt: 211, DiffTime: 33ms
+2026-12-09 16:31:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739235] [longitude: 73.797777] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+212
+00:00:06,996 --> 00:00:07,029
+<font size="28">FrameCnt: 212, DiffTime: 33ms
+2026-12-09 16:31:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738269] [longitude: 73.797582] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+213
+00:00:07,029 --> 00:00:07,062
+<font size="28">FrameCnt: 213, DiffTime: 33ms
+2026-12-09 16:32:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736562] [longitude: 73.798393] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+214
+00:00:07,062 --> 00:00:07,095
+<font size="28">FrameCnt: 214, DiffTime: 33ms
+2026-12-09 16:32:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737635] [longitude: 73.798216] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+215
+00:00:07,095 --> 00:00:07,128
+<font size="28">FrameCnt: 215, DiffTime: 33ms
+2026-12-09 16:33:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735757] [longitude: 73.799218] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+216
+00:00:07,128 --> 00:00:07,161
+<font size="28">FrameCnt: 216, DiffTime: 33ms
+2026-12-09 16:33:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736568] [longitude: 73.797394] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+217
+00:00:07,161 --> 00:00:07,194
+<font size="28">FrameCnt: 217, DiffTime: 33ms
+2026-12-09 16:34:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740070] [longitude: 73.797941] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+218
+00:00:07,194 --> 00:00:07,227
+<font size="28">FrameCnt: 218, DiffTime: 33ms
+2026-12-09 16:34:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737570] [longitude: 73.799324] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+219
+00:00:07,227 --> 00:00:07,260
+<font size="28">FrameCnt: 219, DiffTime: 33ms
+2026-12-09 16:35:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735524] [longitude: 73.800011] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+220
+00:00:07,260 --> 00:00:07,293
+<font size="28">FrameCnt: 220, DiffTime: 33ms
+2026-12-09 16:35:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738004] [longitude: 73.796313] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+221
+00:00:07,293 --> 00:00:07,326
+<font size="28">FrameCnt: 221, DiffTime: 33ms
+2026-12-09 16:37:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736574] [longitude: 73.797421] [rel_alt: 18.000 abs_alt: 638.000] [battery: 82] [wind: 5.0] </font>
+
+222
+00:00:07,326 --> 00:00:07,359
+<font size="28">FrameCnt: 222, DiffTime: 33ms
+2026-12-09 17:00:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736426] [longitude: 73.796815] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+223
+00:00:07,359 --> 00:00:07,392
+<font size="28">FrameCnt: 223, DiffTime: 33ms
+2026-12-09 17:01:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739256] [longitude: 73.797788] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+224
+00:00:07,392 --> 00:00:07,425
+<font size="28">FrameCnt: 224, DiffTime: 33ms
+2026-12-09 17:01:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738253] [longitude: 73.797610] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+225
+00:00:07,425 --> 00:00:07,458
+<font size="28">FrameCnt: 225, DiffTime: 33ms
+2026-12-09 17:02:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736552] [longitude: 73.798394] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+226
+00:00:07,458 --> 00:00:07,491
+<font size="28">FrameCnt: 226, DiffTime: 33ms
+2026-12-09 17:02:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737642] [longitude: 73.798226] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+227
+00:00:07,491 --> 00:00:07,524
+<font size="28">FrameCnt: 227, DiffTime: 33ms
+2026-12-09 17:03:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735771] [longitude: 73.799199] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+228
+00:00:07,524 --> 00:00:07,557
+<font size="28">FrameCnt: 228, DiffTime: 33ms
+2026-12-09 17:03:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736575] [longitude: 73.797382] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+229
+00:00:07,557 --> 00:00:07,590
+<font size="28">FrameCnt: 229, DiffTime: 33ms
+2026-12-09 17:04:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740025] [longitude: 73.797929] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+230
+00:00:07,590 --> 00:00:07,623
+<font size="28">FrameCnt: 230, DiffTime: 33ms
+2026-12-09 17:04:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737562] [longitude: 73.799291] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+231
+00:00:07,623 --> 00:00:07,656
+<font size="28">FrameCnt: 231, DiffTime: 33ms
+2026-12-09 17:05:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735521] [longitude: 73.800024] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+232
+00:00:07,656 --> 00:00:07,689
+<font size="28">FrameCnt: 232, DiffTime: 33ms
+2026-12-09 17:05:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737987] [longitude: 73.796314] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+233
+00:00:07,689 --> 00:00:07,722
+<font size="28">FrameCnt: 233, DiffTime: 33ms
+2026-12-09 17:30:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736386] [longitude: 73.796803] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+234
+00:00:07,722 --> 00:00:07,755
+<font size="28">FrameCnt: 234, DiffTime: 33ms
+2026-12-09 17:31:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739244] [longitude: 73.797819] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+235
+00:00:07,755 --> 00:00:07,788
+<font size="28">FrameCnt: 235, DiffTime: 33ms
+2026-12-09 17:31:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738267] [longitude: 73.797588] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+236
+00:00:07,788 --> 00:00:07,821
+<font size="28">FrameCnt: 236, DiffTime: 33ms
+2026-12-09 17:32:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736560] [longitude: 73.798380] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+237
+00:00:07,821 --> 00:00:07,854
+<font size="28">FrameCnt: 237, DiffTime: 33ms
+2026-12-09 17:32:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737628] [longitude: 73.798224] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+238
+00:00:07,854 --> 00:00:07,887
+<font size="28">FrameCnt: 238, DiffTime: 33ms
+2026-12-09 17:33:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735734] [longitude: 73.799180] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+239
+00:00:07,887 --> 00:00:07,920
+<font size="28">FrameCnt: 239, DiffTime: 33ms
+2026-12-09 17:33:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736546] [longitude: 73.797386] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+240
+00:00:07,920 --> 00:00:07,953
+<font size="28">FrameCnt: 240, DiffTime: 33ms
+2026-12-09 17:34:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740042] [longitude: 73.797936] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+241
+00:00:07,953 --> 00:00:07,986
+<font size="28">FrameCnt: 241, DiffTime: 33ms
+2026-12-09 17:34:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737556] [longitude: 73.799286] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+242
+00:00:07,986 --> 00:00:08,019
+<font size="28">FrameCnt: 242, DiffTime: 33ms
+2026-12-09 17:35:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735491] [longitude: 73.800006] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+243
+00:00:08,019 --> 00:00:08,052
+<font size="28">FrameCnt: 243, DiffTime: 33ms
+2026-12-09 17:35:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738005] [longitude: 73.796292] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+244
+00:00:08,052 --> 00:00:08,085
+<font size="28">FrameCnt: 244, DiffTime: 33ms
+2026-12-09 18:00:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736381] [longitude: 73.796775] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+245
+00:00:08,085 --> 00:00:08,118
+<font size="28">FrameCnt: 245, DiffTime: 33ms
+2026-12-09 18:01:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739246] [longitude: 73.797820] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+246
+00:00:08,118 --> 00:00:08,151
+<font size="28">FrameCnt: 246, DiffTime: 33ms
+2026-12-09 18:01:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738240] [longitude: 73.797616] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+247
+00:00:08,151 --> 00:00:08,184
+<font size="28">FrameCnt: 247, DiffTime: 33ms
+2026-12-09 18:02:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736589] [longitude: 73.798401] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+248
+00:00:08,184 --> 00:00:08,217
+<font size="28">FrameCnt: 248, DiffTime: 33ms
+2026-12-09 18:02:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737664] [longitude: 73.798190] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+249
+00:00:08,217 --> 00:00:08,250
+<font size="28">FrameCnt: 249, DiffTime: 33ms
+2026-12-09 18:03:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735744] [longitude: 73.799207] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+250
+00:00:08,250 --> 00:00:08,283
+<font size="28">FrameCnt: 250, DiffTime: 33ms
+2026-12-09 18:03:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736544] [longitude: 73.797428] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+251
+00:00:08,283 --> 00:00:08,316
+<font size="28">FrameCnt: 251, DiffTime: 33ms
+2026-12-09 18:04:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740056] [longitude: 73.797949] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+252
+00:00:08,316 --> 00:00:08,349
+<font size="28">FrameCnt: 252, DiffTime: 33ms
+2026-12-09 18:04:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737588] [longitude: 73.799290] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+253
+00:00:08,349 --> 00:00:08,382
+<font size="28">FrameCnt: 253, DiffTime: 33ms
+2026-12-09 18:05:00.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735505] [longitude: 73.800006] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+254
+00:00:08,382 --> 00:00:08,415
+<font size="28">FrameCnt: 254, DiffTime: 33ms
+2026-12-09 18:05:30.000
+[iso: 100] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738016] [longitude: 73.796302] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+255
+00:00:08,415 --> 00:00:08,448
+<font size="28">FrameCnt: 255, DiffTime: 33ms
+2026-12-09 18:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736419] [longitude: 73.796828] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+256
+00:00:08,448 --> 00:00:08,481
+<font size="28">FrameCnt: 256, DiffTime: 33ms
+2026-12-09 18:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739245] [longitude: 73.797798] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+257
+00:00:08,481 --> 00:00:08,514
+<font size="28">FrameCnt: 257, DiffTime: 33ms
+2026-12-09 18:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738235] [longitude: 73.797602] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+258
+00:00:08,514 --> 00:00:08,547
+<font size="28">FrameCnt: 258, DiffTime: 33ms
+2026-12-09 18:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736597] [longitude: 73.798377] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+259
+00:00:08,547 --> 00:00:08,580
+<font size="28">FrameCnt: 259, DiffTime: 33ms
+2026-12-09 18:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737673] [longitude: 73.798178] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+260
+00:00:08,580 --> 00:00:08,613
+<font size="28">FrameCnt: 260, DiffTime: 33ms
+2026-12-09 18:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735772] [longitude: 73.799211] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+261
+00:00:08,613 --> 00:00:08,646
+<font size="28">FrameCnt: 261, DiffTime: 33ms
+2026-12-09 18:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736540] [longitude: 73.797376] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+262
+00:00:08,646 --> 00:00:08,679
+<font size="28">FrameCnt: 262, DiffTime: 33ms
+2026-12-09 18:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740024] [longitude: 73.797967] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+263
+00:00:08,679 --> 00:00:08,712
+<font size="28">FrameCnt: 263, DiffTime: 33ms
+2026-12-09 18:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737562] [longitude: 73.799278] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+264
+00:00:08,712 --> 00:00:08,745
+<font size="28">FrameCnt: 264, DiffTime: 33ms
+2026-12-09 18:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735481] [longitude: 73.799981] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+265
+00:00:08,745 --> 00:00:08,778
+<font size="28">FrameCnt: 265, DiffTime: 33ms
+2026-12-09 18:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737968] [longitude: 73.796309] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+266
+00:00:08,778 --> 00:00:08,811
+<font size="28">FrameCnt: 266, DiffTime: 33ms
+2026-12-09 19:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736408] [longitude: 73.796827] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+267
+00:00:08,811 --> 00:00:08,844
+<font size="28">FrameCnt: 267, DiffTime: 33ms
+2026-12-09 19:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739271] [longitude: 73.797775] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+268
+00:00:08,844 --> 00:00:08,877
+<font size="28">FrameCnt: 268, DiffTime: 33ms
+2026-12-09 19:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738259] [longitude: 73.797585] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+269
+00:00:08,877 --> 00:00:08,910
+<font size="28">FrameCnt: 269, DiffTime: 33ms
+2026-12-09 19:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736550] [longitude: 73.798403] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+270
+00:00:08,910 --> 00:00:08,943
+<font size="28">FrameCnt: 270, DiffTime: 33ms
+2026-12-09 19:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737626] [longitude: 73.798200] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+271
+00:00:08,943 --> 00:00:08,976
+<font size="28">FrameCnt: 271, DiffTime: 33ms
+2026-12-09 19:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735772] [longitude: 73.799183] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+272
+00:00:08,976 --> 00:00:09,009
+<font size="28">FrameCnt: 272, DiffTime: 33ms
+2026-12-09 19:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736551] [longitude: 73.797418] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+273
+00:00:09,009 --> 00:00:09,042
+<font size="28">FrameCnt: 273, DiffTime: 33ms
+2026-12-09 19:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740070] [longitude: 73.797960] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+274
+00:00:09,042 --> 00:00:09,075
+<font size="28">FrameCnt: 274, DiffTime: 33ms
+2026-12-09 19:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737569] [longitude: 73.799279] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+275
+00:00:09,075 --> 00:00:09,108
+<font size="28">FrameCnt: 275, DiffTime: 33ms
+2026-12-09 19:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735479] [longitude: 73.799979] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+276
+00:00:09,108 --> 00:00:09,141
+<font size="28">FrameCnt: 276, DiffTime: 33ms
+2026-12-09 19:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737975] [longitude: 73.796277] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+277
+00:00:09,141 --> 00:00:09,174
+<font size="28">FrameCnt: 277, DiffTime: 33ms
+2026-12-09 19:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736385] [longitude: 73.796775] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+278
+00:00:09,174 --> 00:00:09,207
+<font size="28">FrameCnt: 278, DiffTime: 33ms
+2026-12-09 19:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739256] [longitude: 73.797793] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+279
+00:00:09,207 --> 00:00:09,240
+<font size="28">FrameCnt: 279, DiffTime: 33ms
+2026-12-09 19:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738281] [longitude: 73.797621] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+280
+00:00:09,240 --> 00:00:09,273
+<font size="28">FrameCnt: 280, DiffTime: 33ms
+2026-12-09 19:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736570] [longitude: 73.798412] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+281
+00:00:09,273 --> 00:00:09,306
+<font size="28">FrameCnt: 281, DiffTime: 33ms
+2026-12-09 19:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737632] [longitude: 73.798223] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+282
+00:00:09,306 --> 00:00:09,339
+<font size="28">FrameCnt: 282, DiffTime: 33ms
+2026-12-09 19:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735767] [longitude: 73.799178] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+283
+00:00:09,339 --> 00:00:09,372
+<font size="28">FrameCnt: 283, DiffTime: 33ms
+2026-12-09 19:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736535] [longitude: 73.797407] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+284
+00:00:09,372 --> 00:00:09,405
+<font size="28">FrameCnt: 284, DiffTime: 33ms
+2026-12-09 19:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740039] [longitude: 73.797943] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+285
+00:00:09,405 --> 00:00:09,438
+<font size="28">FrameCnt: 285, DiffTime: 33ms
+2026-12-09 19:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737566] [longitude: 73.799296] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+286
+00:00:09,438 --> 00:00:09,471
+<font size="28">FrameCnt: 286, DiffTime: 33ms
+2026-12-09 19:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735516] [longitude: 73.799994] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+287
+00:00:09,471 --> 00:00:09,504
+<font size="28">FrameCnt: 287, DiffTime: 33ms
+2026-12-09 19:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737994] [longitude: 73.796317] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+288
+00:00:09,504 --> 00:00:09,537
+<font size="28">FrameCnt: 288, DiffTime: 33ms
+2026-12-09 20:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736389] [longitude: 73.796799] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+289
+00:00:09,537 --> 00:00:09,570
+<font size="28">FrameCnt: 289, DiffTime: 33ms
+2026-12-09 20:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739276] [longitude: 73.797815] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+290
+00:00:09,570 --> 00:00:09,603
+<font size="28">FrameCnt: 290, DiffTime: 33ms
+2026-12-09 20:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738271] [longitude: 73.797585] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+291
+00:00:09,603 --> 00:00:09,636
+<font size="28">FrameCnt: 291, DiffTime: 33ms
+2026-12-09 20:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736578] [longitude: 73.798411] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+292
+00:00:09,636 --> 00:00:09,669
+<font size="28">FrameCnt: 292, DiffTime: 33ms
+2026-12-09 20:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737653] [longitude: 73.798173] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+293
+00:00:09,669 --> 00:00:09,702
+<font size="28">FrameCnt: 293, DiffTime: 33ms
+2026-12-09 20:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735733] [longitude: 73.799183] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+294
+00:00:09,702 --> 00:00:09,735
+<font size="28">FrameCnt: 294, DiffTime: 33ms
+2026-12-09 20:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736558] [longitude: 73.797404] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+295
+00:00:09,735 --> 00:00:09,768
+<font size="28">FrameCnt: 295, DiffTime: 33ms
+2026-12-09 20:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740063] [longitude: 73.797957] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+296
+00:00:09,768 --> 00:00:09,801
+<font size="28">FrameCnt: 296, DiffTime: 33ms
+2026-12-09 20:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737568] [longitude: 73.799311] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+297
+00:00:09,801 --> 00:00:09,834
+<font size="28">FrameCnt: 297, DiffTime: 33ms
+2026-12-09 20:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735515] [longitude: 73.799974] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+298
+00:00:09,834 --> 00:00:09,867
+<font size="28">FrameCnt: 298, DiffTime: 33ms
+2026-12-09 20:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738008] [longitude: 73.796318] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+299
+00:00:09,867 --> 00:00:09,900
+<font size="28">FrameCnt: 299, DiffTime: 33ms
+2026-12-09 20:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736375] [longitude: 73.796806] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+300
+00:00:09,900 --> 00:00:09,933
+<font size="28">FrameCnt: 300, DiffTime: 33ms
+2026-12-09 20:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739229] [longitude: 73.797783] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+301
+00:00:09,933 --> 00:00:09,966
+<font size="28">FrameCnt: 301, DiffTime: 33ms
+2026-12-09 20:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738262] [longitude: 73.797608] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+302
+00:00:09,966 --> 00:00:09,999
+<font size="28">FrameCnt: 302, DiffTime: 33ms
+2026-12-09 20:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736595] [longitude: 73.798382] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+303
+00:00:09,999 --> 00:00:10,032
+<font size="28">FrameCnt: 303, DiffTime: 33ms
+2026-12-09 20:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737671] [longitude: 73.798227] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+304
+00:00:10,032 --> 00:00:10,065
+<font size="28">FrameCnt: 304, DiffTime: 33ms
+2026-12-09 20:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735739] [longitude: 73.799198] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+305
+00:00:10,065 --> 00:00:10,098
+<font size="28">FrameCnt: 305, DiffTime: 33ms
+2026-12-09 20:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736568] [longitude: 73.797383] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+306
+00:00:10,098 --> 00:00:10,131
+<font size="28">FrameCnt: 306, DiffTime: 33ms
+2026-12-09 20:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740038] [longitude: 73.797962] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+307
+00:00:10,131 --> 00:00:10,164
+<font size="28">FrameCnt: 307, DiffTime: 33ms
+2026-12-09 20:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737573] [longitude: 73.799323] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+308
+00:00:10,164 --> 00:00:10,197
+<font size="28">FrameCnt: 308, DiffTime: 33ms
+2026-12-09 20:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735496] [longitude: 73.799995] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+309
+00:00:10,197 --> 00:00:10,230
+<font size="28">FrameCnt: 309, DiffTime: 33ms
+2026-12-09 20:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737988] [longitude: 73.796312] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+310
+00:00:10,230 --> 00:00:10,263
+<font size="28">FrameCnt: 310, DiffTime: 33ms
+2026-12-09 21:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736380] [longitude: 73.796810] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+311
+00:00:10,263 --> 00:00:10,296
+<font size="28">FrameCnt: 311, DiffTime: 33ms
+2026-12-09 21:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739237] [longitude: 73.797812] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+312
+00:00:10,296 --> 00:00:10,329
+<font size="28">FrameCnt: 312, DiffTime: 33ms
+2026-12-09 21:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738244] [longitude: 73.797623] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+313
+00:00:10,329 --> 00:00:10,362
+<font size="28">FrameCnt: 313, DiffTime: 33ms
+2026-12-09 21:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736572] [longitude: 73.798390] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+314
+00:00:10,362 --> 00:00:10,395
+<font size="28">FrameCnt: 314, DiffTime: 33ms
+2026-12-09 21:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737651] [longitude: 73.798193] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+315
+00:00:10,395 --> 00:00:10,428
+<font size="28">FrameCnt: 315, DiffTime: 33ms
+2026-12-09 21:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735734] [longitude: 73.799224] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+316
+00:00:10,428 --> 00:00:10,461
+<font size="28">FrameCnt: 316, DiffTime: 33ms
+2026-12-09 21:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736561] [longitude: 73.797415] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+317
+00:00:10,461 --> 00:00:10,494
+<font size="28">FrameCnt: 317, DiffTime: 33ms
+2026-12-09 21:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740047] [longitude: 73.797966] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+318
+00:00:10,494 --> 00:00:10,527
+<font size="28">FrameCnt: 318, DiffTime: 33ms
+2026-12-09 21:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737561] [longitude: 73.799297] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+319
+00:00:10,527 --> 00:00:10,560
+<font size="28">FrameCnt: 319, DiffTime: 33ms
+2026-12-09 21:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735487] [longitude: 73.799998] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+320
+00:00:10,560 --> 00:00:10,593
+<font size="28">FrameCnt: 320, DiffTime: 33ms
+2026-12-09 21:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737989] [longitude: 73.796282] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+321
+00:00:10,593 --> 00:00:10,626
+<font size="28">FrameCnt: 321, DiffTime: 33ms
+2026-12-09 21:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736399] [longitude: 73.796783] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+322
+00:00:10,626 --> 00:00:10,659
+<font size="28">FrameCnt: 322, DiffTime: 33ms
+2026-12-09 21:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739239] [longitude: 73.797804] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+323
+00:00:10,659 --> 00:00:10,692
+<font size="28">FrameCnt: 323, DiffTime: 33ms
+2026-12-09 21:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738265] [longitude: 73.797581] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+324
+00:00:10,692 --> 00:00:10,725
+<font size="28">FrameCnt: 324, DiffTime: 33ms
+2026-12-09 21:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736555] [longitude: 73.798420] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+325
+00:00:10,725 --> 00:00:10,758
+<font size="28">FrameCnt: 325, DiffTime: 33ms
+2026-12-09 21:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737658] [longitude: 73.798206] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+326
+00:00:10,758 --> 00:00:10,791
+<font size="28">FrameCnt: 326, DiffTime: 33ms
+2026-12-09 21:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735760] [longitude: 73.799222] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+327
+00:00:10,791 --> 00:00:10,824
+<font size="28">FrameCnt: 327, DiffTime: 33ms
+2026-12-09 21:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736534] [longitude: 73.797389] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+328
+00:00:10,824 --> 00:00:10,857
+<font size="28">FrameCnt: 328, DiffTime: 33ms
+2026-12-09 21:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740039] [longitude: 73.797969] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+329
+00:00:10,857 --> 00:00:10,890
+<font size="28">FrameCnt: 329, DiffTime: 33ms
+2026-12-09 21:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737590] [longitude: 73.799272] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+330
+00:00:10,890 --> 00:00:10,923
+<font size="28">FrameCnt: 330, DiffTime: 33ms
+2026-12-09 21:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735490] [longitude: 73.799983] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+331
+00:00:10,923 --> 00:00:10,956
+<font size="28">FrameCnt: 331, DiffTime: 33ms
+2026-12-09 21:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737977] [longitude: 73.796289] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+332
+00:00:10,956 --> 00:00:10,989
+<font size="28">FrameCnt: 332, DiffTime: 33ms
+2026-12-09 22:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736392] [longitude: 73.796813] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+333
+00:00:10,989 --> 00:00:11,022
+<font size="28">FrameCnt: 333, DiffTime: 33ms
+2026-12-09 22:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739245] [longitude: 73.797797] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+334
+00:00:11,022 --> 00:00:11,055
+<font size="28">FrameCnt: 334, DiffTime: 33ms
+2026-12-09 22:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738234] [longitude: 73.797619] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+335
+00:00:11,055 --> 00:00:11,088
+<font size="28">FrameCnt: 335, DiffTime: 33ms
+2026-12-09 22:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736550] [longitude: 73.798404] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+336
+00:00:11,088 --> 00:00:11,121
+<font size="28">FrameCnt: 336, DiffTime: 33ms
+2026-12-09 22:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737655] [longitude: 73.798180] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+337
+00:00:11,121 --> 00:00:11,154
+<font size="28">FrameCnt: 337, DiffTime: 33ms
+2026-12-09 22:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735726] [longitude: 73.799193] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+338
+00:00:11,154 --> 00:00:11,187
+<font size="28">FrameCnt: 338, DiffTime: 33ms
+2026-12-09 22:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736573] [longitude: 73.797405] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+339
+00:00:11,187 --> 00:00:11,220
+<font size="28">FrameCnt: 339, DiffTime: 33ms
+2026-12-09 22:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740050] [longitude: 73.797958] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+340
+00:00:11,220 --> 00:00:11,253
+<font size="28">FrameCnt: 340, DiffTime: 33ms
+2026-12-09 22:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737592] [longitude: 73.799317] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+341
+00:00:11,253 --> 00:00:11,286
+<font size="28">FrameCnt: 341, DiffTime: 33ms
+2026-12-09 22:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735489] [longitude: 73.799980] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+342
+00:00:11,286 --> 00:00:11,319
+<font size="28">FrameCnt: 342, DiffTime: 33ms
+2026-12-09 22:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738013] [longitude: 73.796326] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+343
+00:00:11,319 --> 00:00:11,352
+<font size="28">FrameCnt: 343, DiffTime: 33ms
+2026-12-09 22:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736411] [longitude: 73.796784] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+344
+00:00:11,352 --> 00:00:11,385
+<font size="28">FrameCnt: 344, DiffTime: 33ms
+2026-12-09 22:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739255] [longitude: 73.797822] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+345
+00:00:11,385 --> 00:00:11,418
+<font size="28">FrameCnt: 345, DiffTime: 33ms
+2026-12-09 22:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738261] [longitude: 73.797612] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+346
+00:00:11,418 --> 00:00:11,451
+<font size="28">FrameCnt: 346, DiffTime: 33ms
+2026-12-09 22:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736554] [longitude: 73.798385] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+347
+00:00:11,451 --> 00:00:11,484
+<font size="28">FrameCnt: 347, DiffTime: 33ms
+2026-12-09 22:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737659] [longitude: 73.798175] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+348
+00:00:11,484 --> 00:00:11,517
+<font size="28">FrameCnt: 348, DiffTime: 33ms
+2026-12-09 22:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735756] [longitude: 73.799180] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+349
+00:00:11,517 --> 00:00:11,550
+<font size="28">FrameCnt: 349, DiffTime: 33ms
+2026-12-09 22:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736547] [longitude: 73.797394] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+350
+00:00:11,550 --> 00:00:11,583
+<font size="28">FrameCnt: 350, DiffTime: 33ms
+2026-12-09 22:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740044] [longitude: 73.797977] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+351
+00:00:11,583 --> 00:00:11,616
+<font size="28">FrameCnt: 351, DiffTime: 33ms
+2026-12-09 22:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737563] [longitude: 73.799299] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+352
+00:00:11,616 --> 00:00:11,649
+<font size="28">FrameCnt: 352, DiffTime: 33ms
+2026-12-09 22:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735485] [longitude: 73.799984] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+353
+00:00:11,649 --> 00:00:11,682
+<font size="28">FrameCnt: 353, DiffTime: 33ms
+2026-12-09 22:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738007] [longitude: 73.796301] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+354
+00:00:11,682 --> 00:00:11,715
+<font size="28">FrameCnt: 354, DiffTime: 33ms
+2026-12-09 23:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736424] [longitude: 73.796777] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+355
+00:00:11,715 --> 00:00:11,748
+<font size="28">FrameCnt: 355, DiffTime: 33ms
+2026-12-09 23:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739226] [longitude: 73.797810] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+356
+00:00:11,748 --> 00:00:11,781
+<font size="28">FrameCnt: 356, DiffTime: 33ms
+2026-12-09 23:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738254] [longitude: 73.797612] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+357
+00:00:11,781 --> 00:00:11,814
+<font size="28">FrameCnt: 357, DiffTime: 33ms
+2026-12-09 23:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736548] [longitude: 73.798401] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+358
+00:00:11,814 --> 00:00:11,847
+<font size="28">FrameCnt: 358, DiffTime: 33ms
+2026-12-09 23:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737651] [longitude: 73.798200] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+359
+00:00:11,847 --> 00:00:11,880
+<font size="28">FrameCnt: 359, DiffTime: 33ms
+2026-12-09 23:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735754] [longitude: 73.799216] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+360
+00:00:11,880 --> 00:00:11,913
+<font size="28">FrameCnt: 360, DiffTime: 33ms
+2026-12-09 23:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736563] [longitude: 73.797412] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+361
+00:00:11,913 --> 00:00:11,946
+<font size="28">FrameCnt: 361, DiffTime: 33ms
+2026-12-09 23:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740024] [longitude: 73.797934] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+362
+00:00:11,946 --> 00:00:11,979
+<font size="28">FrameCnt: 362, DiffTime: 33ms
+2026-12-09 23:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737550] [longitude: 73.799299] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+363
+00:00:11,979 --> 00:00:12,012
+<font size="28">FrameCnt: 363, DiffTime: 33ms
+2026-12-09 23:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735490] [longitude: 73.799980] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+364
+00:00:12,012 --> 00:00:12,045
+<font size="28">FrameCnt: 364, DiffTime: 33ms
+2026-12-09 23:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737996] [longitude: 73.796302] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+365
+00:00:12,045 --> 00:00:12,078
+<font size="28">FrameCnt: 365, DiffTime: 33ms
+2026-12-09 23:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736424] [longitude: 73.796809] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+366
+00:00:12,078 --> 00:00:12,111
+<font size="28">FrameCnt: 366, DiffTime: 33ms
+2026-12-09 23:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739253] [longitude: 73.797778] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+367
+00:00:12,111 --> 00:00:12,144
+<font size="28">FrameCnt: 367, DiffTime: 33ms
+2026-12-09 23:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738269] [longitude: 73.797577] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+368
+00:00:12,144 --> 00:00:12,177
+<font size="28">FrameCnt: 368, DiffTime: 33ms
+2026-12-09 23:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736551] [longitude: 73.798396] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+369
+00:00:12,177 --> 00:00:12,210
+<font size="28">FrameCnt: 369, DiffTime: 33ms
+2026-12-09 23:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737658] [longitude: 73.798189] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+370
+00:00:12,210 --> 00:00:12,243
+<font size="28">FrameCnt: 370, DiffTime: 33ms
+2026-12-09 23:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735774] [longitude: 73.799199] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+371
+00:00:12,243 --> 00:00:12,276
+<font size="28">FrameCnt: 371, DiffTime: 33ms
+2026-12-09 23:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736542] [longitude: 73.797392] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+372
+00:00:12,276 --> 00:00:12,309
+<font size="28">FrameCnt: 372, DiffTime: 33ms
+2026-12-09 23:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740056] [longitude: 73.797974] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+373
+00:00:12,309 --> 00:00:12,342
+<font size="28">FrameCnt: 373, DiffTime: 33ms
+2026-12-09 23:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737585] [longitude: 73.799278] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+374
+00:00:12,342 --> 00:00:12,375
+<font size="28">FrameCnt: 374, DiffTime: 33ms
+2026-12-09 23:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735524] [longitude: 73.799992] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+375
+00:00:12,375 --> 00:00:12,408
+<font size="28">FrameCnt: 375, DiffTime: 33ms
+2026-12-09 23:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738007] [longitude: 73.796307] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+376
+00:00:12,408 --> 00:00:12,441
+<font size="28">FrameCnt: 376, DiffTime: 33ms
+2026-12-10 00:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736401] [longitude: 73.796823] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+377
+00:00:12,441 --> 00:00:12,474
+<font size="28">FrameCnt: 377, DiffTime: 33ms
+2026-12-10 00:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739224] [longitude: 73.797827] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+378
+00:00:12,474 --> 00:00:12,507
+<font size="28">FrameCnt: 378, DiffTime: 33ms
+2026-12-10 00:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738278] [longitude: 73.797591] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+379
+00:00:12,507 --> 00:00:12,540
+<font size="28">FrameCnt: 379, DiffTime: 33ms
+2026-12-10 00:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736579] [longitude: 73.798372] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+380
+00:00:12,540 --> 00:00:12,573
+<font size="28">FrameCnt: 380, DiffTime: 33ms
+2026-12-10 00:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737661] [longitude: 73.798228] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+381
+00:00:12,573 --> 00:00:12,606
+<font size="28">FrameCnt: 381, DiffTime: 33ms
+2026-12-10 00:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735727] [longitude: 73.799221] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+382
+00:00:12,606 --> 00:00:12,639
+<font size="28">FrameCnt: 382, DiffTime: 33ms
+2026-12-10 00:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736556] [longitude: 73.797402] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+383
+00:00:12,639 --> 00:00:12,672
+<font size="28">FrameCnt: 383, DiffTime: 33ms
+2026-12-10 00:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740046] [longitude: 73.797946] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+384
+00:00:12,672 --> 00:00:12,705
+<font size="28">FrameCnt: 384, DiffTime: 33ms
+2026-12-10 00:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737552] [longitude: 73.799316] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+385
+00:00:12,705 --> 00:00:12,738
+<font size="28">FrameCnt: 385, DiffTime: 33ms
+2026-12-10 00:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735505] [longitude: 73.799974] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+386
+00:00:12,738 --> 00:00:12,771
+<font size="28">FrameCnt: 386, DiffTime: 33ms
+2026-12-10 00:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738008] [longitude: 73.796326] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+387
+00:00:12,771 --> 00:00:12,804
+<font size="28">FrameCnt: 387, DiffTime: 33ms
+2026-12-10 00:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736389] [longitude: 73.796810] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+388
+00:00:12,804 --> 00:00:12,837
+<font size="28">FrameCnt: 388, DiffTime: 33ms
+2026-12-10 00:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739225] [longitude: 73.797823] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+389
+00:00:12,837 --> 00:00:12,870
+<font size="28">FrameCnt: 389, DiffTime: 33ms
+2026-12-10 00:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738275] [longitude: 73.797586] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+390
+00:00:12,870 --> 00:00:12,903
+<font size="28">FrameCnt: 390, DiffTime: 33ms
+2026-12-10 00:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736565] [longitude: 73.798422] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+391
+00:00:12,903 --> 00:00:12,936
+<font size="28">FrameCnt: 391, DiffTime: 33ms
+2026-12-10 00:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737629] [longitude: 73.798223] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+392
+00:00:12,936 --> 00:00:12,969
+<font size="28">FrameCnt: 392, DiffTime: 33ms
+2026-12-10 00:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735726] [longitude: 73.799206] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+393
+00:00:12,969 --> 00:00:13,002
+<font size="28">FrameCnt: 393, DiffTime: 33ms
+2026-12-10 00:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736533] [longitude: 73.797385] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+394
+00:00:13,002 --> 00:00:13,035
+<font size="28">FrameCnt: 394, DiffTime: 33ms
+2026-12-10 00:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740045] [longitude: 73.797922] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+395
+00:00:13,035 --> 00:00:13,068
+<font size="28">FrameCnt: 395, DiffTime: 33ms
+2026-12-10 00:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737558] [longitude: 73.799300] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+396
+00:00:13,068 --> 00:00:13,101
+<font size="28">FrameCnt: 396, DiffTime: 33ms
+2026-12-10 00:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735476] [longitude: 73.800009] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+397
+00:00:13,101 --> 00:00:13,134
+<font size="28">FrameCnt: 397, DiffTime: 33ms
+2026-12-10 00:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737992] [longitude: 73.796301] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+398
+00:00:13,134 --> 00:00:13,167
+<font size="28">FrameCnt: 398, DiffTime: 33ms
+2026-12-10 01:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736423] [longitude: 73.796795] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+399
+00:00:13,167 --> 00:00:13,200
+<font size="28">FrameCnt: 399, DiffTime: 33ms
+2026-12-10 01:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739246] [longitude: 73.797779] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+400
+00:00:13,200 --> 00:00:13,233
+<font size="28">FrameCnt: 400, DiffTime: 33ms
+2026-12-10 01:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738253] [longitude: 73.797598] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+401
+00:00:13,233 --> 00:00:13,266
+<font size="28">FrameCnt: 401, DiffTime: 33ms
+2026-12-10 01:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736574] [longitude: 73.798427] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+402
+00:00:13,266 --> 00:00:13,299
+<font size="28">FrameCnt: 402, DiffTime: 33ms
+2026-12-10 01:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737646] [longitude: 73.798201] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+403
+00:00:13,299 --> 00:00:13,332
+<font size="28">FrameCnt: 403, DiffTime: 33ms
+2026-12-10 01:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735774] [longitude: 73.799197] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+404
+00:00:13,332 --> 00:00:13,365
+<font size="28">FrameCnt: 404, DiffTime: 33ms
+2026-12-10 01:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736558] [longitude: 73.797417] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+405
+00:00:13,365 --> 00:00:13,398
+<font size="28">FrameCnt: 405, DiffTime: 33ms
+2026-12-10 01:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740055] [longitude: 73.797931] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+406
+00:00:13,398 --> 00:00:13,431
+<font size="28">FrameCnt: 406, DiffTime: 33ms
+2026-12-10 01:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737562] [longitude: 73.799279] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+407
+00:00:13,431 --> 00:00:13,464
+<font size="28">FrameCnt: 407, DiffTime: 33ms
+2026-12-10 01:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735511] [longitude: 73.799973] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+408
+00:00:13,464 --> 00:00:13,497
+<font size="28">FrameCnt: 408, DiffTime: 33ms
+2026-12-10 01:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737998] [longitude: 73.796327] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+409
+00:00:13,497 --> 00:00:13,530
+<font size="28">FrameCnt: 409, DiffTime: 33ms
+2026-12-10 01:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736387] [longitude: 73.796804] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+410
+00:00:13,530 --> 00:00:13,563
+<font size="28">FrameCnt: 410, DiffTime: 33ms
+2026-12-10 01:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739248] [longitude: 73.797797] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+411
+00:00:13,563 --> 00:00:13,596
+<font size="28">FrameCnt: 411, DiffTime: 33ms
+2026-12-10 01:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738247] [longitude: 73.797596] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+412
+00:00:13,596 --> 00:00:13,629
+<font size="28">FrameCnt: 412, DiffTime: 33ms
+2026-12-10 01:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736583] [longitude: 73.798384] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+413
+00:00:13,629 --> 00:00:13,662
+<font size="28">FrameCnt: 413, DiffTime: 33ms
+2026-12-10 01:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737667] [longitude: 73.798225] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+414
+00:00:13,662 --> 00:00:13,695
+<font size="28">FrameCnt: 414, DiffTime: 33ms
+2026-12-10 01:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735724] [longitude: 73.799207] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+415
+00:00:13,695 --> 00:00:13,728
+<font size="28">FrameCnt: 415, DiffTime: 33ms
+2026-12-10 01:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736569] [longitude: 73.797389] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+416
+00:00:13,728 --> 00:00:13,761
+<font size="28">FrameCnt: 416, DiffTime: 33ms
+2026-12-10 01:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740053] [longitude: 73.797977] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+417
+00:00:13,761 --> 00:00:13,794
+<font size="28">FrameCnt: 417, DiffTime: 33ms
+2026-12-10 01:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737580] [longitude: 73.799304] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+418
+00:00:13,794 --> 00:00:13,827
+<font size="28">FrameCnt: 418, DiffTime: 33ms
+2026-12-10 01:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735512] [longitude: 73.799986] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+419
+00:00:13,827 --> 00:00:13,860
+<font size="28">FrameCnt: 419, DiffTime: 33ms
+2026-12-10 01:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738009] [longitude: 73.796292] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+420
+00:00:13,860 --> 00:00:13,893
+<font size="28">FrameCnt: 420, DiffTime: 33ms
+2026-12-10 02:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736409] [longitude: 73.796798] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+421
+00:00:13,893 --> 00:00:13,926
+<font size="28">FrameCnt: 421, DiffTime: 33ms
+2026-12-10 02:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739251] [longitude: 73.797803] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+422
+00:00:13,926 --> 00:00:13,959
+<font size="28">FrameCnt: 422, DiffTime: 33ms
+2026-12-10 02:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738284] [longitude: 73.797598] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+423
+00:00:13,959 --> 00:00:13,992
+<font size="28">FrameCnt: 423, DiffTime: 33ms
+2026-12-10 02:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736566] [longitude: 73.798414] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+424
+00:00:13,992 --> 00:00:14,025
+<font size="28">FrameCnt: 424, DiffTime: 33ms
+2026-12-10 02:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737671] [longitude: 73.798200] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+425
+00:00:14,025 --> 00:00:14,058
+<font size="28">FrameCnt: 425, DiffTime: 33ms
+2026-12-10 02:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735758] [longitude: 73.799214] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+426
+00:00:14,058 --> 00:00:14,091
+<font size="28">FrameCnt: 426, DiffTime: 33ms
+2026-12-10 02:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736530] [longitude: 73.797426] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+427
+00:00:14,091 --> 00:00:14,124
+<font size="28">FrameCnt: 427, DiffTime: 33ms
+2026-12-10 02:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740057] [longitude: 73.797956] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+428
+00:00:14,124 --> 00:00:14,157
+<font size="28">FrameCnt: 428, DiffTime: 33ms
+2026-12-10 02:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737595] [longitude: 73.799297] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+429
+00:00:14,157 --> 00:00:14,190
+<font size="28">FrameCnt: 429, DiffTime: 33ms
+2026-12-10 02:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735494] [longitude: 73.800027] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+430
+00:00:14,190 --> 00:00:14,223
+<font size="28">FrameCnt: 430, DiffTime: 33ms
+2026-12-10 02:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738005] [longitude: 73.796306] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+431
+00:00:14,223 --> 00:00:14,256
+<font size="28">FrameCnt: 431, DiffTime: 33ms
+2026-12-10 02:06:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735742] [longitude: 73.799212] [rel_alt: 18.000 abs_alt: 638.000] [battery: 82] [wind: 5.0] </font>
+
+432
+00:00:14,256 --> 00:00:14,289
+<font size="28">FrameCnt: 432, DiffTime: 33ms
+2026-12-10 02:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736392] [longitude: 73.796817] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+433
+00:00:14,289 --> 00:00:14,322
+<font size="28">FrameCnt: 433, DiffTime: 33ms
+2026-12-10 02:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739258] [longitude: 73.797780] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+434
+00:00:14,322 --> 00:00:14,355
+<font size="28">FrameCnt: 434, DiffTime: 33ms
+2026-12-10 02:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738255] [longitude: 73.797609] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+435
+00:00:14,355 --> 00:00:14,388
+<font size="28">FrameCnt: 435, DiffTime: 33ms
+2026-12-10 02:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736596] [longitude: 73.798400] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+436
+00:00:14,388 --> 00:00:14,421
+<font size="28">FrameCnt: 436, DiffTime: 33ms
+2026-12-10 02:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737645] [longitude: 73.798217] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+437
+00:00:14,421 --> 00:00:14,454
+<font size="28">FrameCnt: 437, DiffTime: 33ms
+2026-12-10 02:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735754] [longitude: 73.799224] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+438
+00:00:14,454 --> 00:00:14,487
+<font size="28">FrameCnt: 438, DiffTime: 33ms
+2026-12-10 02:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736558] [longitude: 73.797395] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+439
+00:00:14,487 --> 00:00:14,520
+<font size="28">FrameCnt: 439, DiffTime: 33ms
+2026-12-10 02:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740071] [longitude: 73.797966] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+440
+00:00:14,520 --> 00:00:14,553
+<font size="28">FrameCnt: 440, DiffTime: 33ms
+2026-12-10 02:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737579] [longitude: 73.799310] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+441
+00:00:14,553 --> 00:00:14,586
+<font size="28">FrameCnt: 441, DiffTime: 33ms
+2026-12-10 02:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735475] [longitude: 73.799994] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+442
+00:00:14,586 --> 00:00:14,619
+<font size="28">FrameCnt: 442, DiffTime: 33ms
+2026-12-10 02:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737969] [longitude: 73.796297] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+443
+00:00:14,619 --> 00:00:14,652
+<font size="28">FrameCnt: 443, DiffTime: 33ms
+2026-12-10 03:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736393] [longitude: 73.796826] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+444
+00:00:14,652 --> 00:00:14,685
+<font size="28">FrameCnt: 444, DiffTime: 33ms
+2026-12-10 03:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739262] [longitude: 73.797806] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+445
+00:00:14,685 --> 00:00:14,718
+<font size="28">FrameCnt: 445, DiffTime: 33ms
+2026-12-10 03:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738278] [longitude: 73.797582] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+446
+00:00:14,718 --> 00:00:14,751
+<font size="28">FrameCnt: 446, DiffTime: 33ms
+2026-12-10 03:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736547] [longitude: 73.798390] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+447
+00:00:14,751 --> 00:00:14,784
+<font size="28">FrameCnt: 447, DiffTime: 33ms
+2026-12-10 03:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737644] [longitude: 73.798205] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+448
+00:00:14,784 --> 00:00:14,817
+<font size="28">FrameCnt: 448, DiffTime: 33ms
+2026-12-10 03:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735747] [longitude: 73.799224] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+449
+00:00:14,817 --> 00:00:14,850
+<font size="28">FrameCnt: 449, DiffTime: 33ms
+2026-12-10 03:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736524] [longitude: 73.797377] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+450
+00:00:14,850 --> 00:00:14,883
+<font size="28">FrameCnt: 450, DiffTime: 33ms
+2026-12-10 03:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740050] [longitude: 73.797923] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+451
+00:00:14,883 --> 00:00:14,916
+<font size="28">FrameCnt: 451, DiffTime: 33ms
+2026-12-10 03:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737546] [longitude: 73.799312] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+452
+00:00:14,916 --> 00:00:14,949
+<font size="28">FrameCnt: 452, DiffTime: 33ms
+2026-12-10 03:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735499] [longitude: 73.799990] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+453
+00:00:14,949 --> 00:00:14,982
+<font size="28">FrameCnt: 453, DiffTime: 33ms
+2026-12-10 03:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738016] [longitude: 73.796322] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+454
+00:00:14,982 --> 00:00:15,015
+<font size="28">FrameCnt: 454, DiffTime: 33ms
+2026-12-10 03:07:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737577] [longitude: 73.799321] [rel_alt: 18.000 abs_alt: 638.000] [battery: 82] [wind: 5.0] </font>
+
+455
+00:00:15,015 --> 00:00:15,048
+<font size="28">FrameCnt: 455, DiffTime: 33ms
+2026-12-10 03:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736385] [longitude: 73.796805] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+456
+00:00:15,048 --> 00:00:15,081
+<font size="28">FrameCnt: 456, DiffTime: 33ms
+2026-12-10 03:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739232] [longitude: 73.797807] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+457
+00:00:15,081 --> 00:00:15,114
+<font size="28">FrameCnt: 457, DiffTime: 33ms
+2026-12-10 03:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738277] [longitude: 73.797589] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+458
+00:00:15,114 --> 00:00:15,147
+<font size="28">FrameCnt: 458, DiffTime: 33ms
+2026-12-10 03:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736582] [longitude: 73.798404] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+459
+00:00:15,147 --> 00:00:15,180
+<font size="28">FrameCnt: 459, DiffTime: 33ms
+2026-12-10 03:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737638] [longitude: 73.798198] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+460
+00:00:15,180 --> 00:00:15,213
+<font size="28">FrameCnt: 460, DiffTime: 33ms
+2026-12-10 03:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735754] [longitude: 73.799201] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+461
+00:00:15,213 --> 00:00:15,246
+<font size="28">FrameCnt: 461, DiffTime: 33ms
+2026-12-10 03:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736569] [longitude: 73.797385] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+462
+00:00:15,246 --> 00:00:15,279
+<font size="28">FrameCnt: 462, DiffTime: 33ms
+2026-12-10 03:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740033] [longitude: 73.797978] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+463
+00:00:15,279 --> 00:00:15,312
+<font size="28">FrameCnt: 463, DiffTime: 33ms
+2026-12-10 03:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737587] [longitude: 73.799285] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+464
+00:00:15,312 --> 00:00:15,345
+<font size="28">FrameCnt: 464, DiffTime: 33ms
+2026-12-10 03:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735485] [longitude: 73.800013] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+465
+00:00:15,345 --> 00:00:15,378
+<font size="28">FrameCnt: 465, DiffTime: 33ms
+2026-12-10 03:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737976] [longitude: 73.796304] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+466
+00:00:15,378 --> 00:00:15,411
+<font size="28">FrameCnt: 466, DiffTime: 33ms
+2026-12-10 04:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736405] [longitude: 73.796821] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+467
+00:00:15,411 --> 00:00:15,444
+<font size="28">FrameCnt: 467, DiffTime: 33ms
+2026-12-10 04:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739231] [longitude: 73.797801] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+468
+00:00:15,444 --> 00:00:15,477
+<font size="28">FrameCnt: 468, DiffTime: 33ms
+2026-12-10 04:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738258] [longitude: 73.797595] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+469
+00:00:15,477 --> 00:00:15,510
+<font size="28">FrameCnt: 469, DiffTime: 33ms
+2026-12-10 04:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736553] [longitude: 73.798392] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+470
+00:00:15,510 --> 00:00:15,543
+<font size="28">FrameCnt: 470, DiffTime: 33ms
+2026-12-10 04:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737661] [longitude: 73.798182] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+471
+00:00:15,543 --> 00:00:15,576
+<font size="28">FrameCnt: 471, DiffTime: 33ms
+2026-12-10 04:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735768] [longitude: 73.799225] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+472
+00:00:15,576 --> 00:00:15,609
+<font size="28">FrameCnt: 472, DiffTime: 33ms
+2026-12-10 04:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736566] [longitude: 73.797407] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+473
+00:00:15,609 --> 00:00:15,642
+<font size="28">FrameCnt: 473, DiffTime: 33ms
+2026-12-10 04:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740034] [longitude: 73.797929] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+474
+00:00:15,642 --> 00:00:15,675
+<font size="28">FrameCnt: 474, DiffTime: 33ms
+2026-12-10 04:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737543] [longitude: 73.799312] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+475
+00:00:15,675 --> 00:00:15,708
+<font size="28">FrameCnt: 475, DiffTime: 33ms
+2026-12-10 04:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735515] [longitude: 73.799976] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+476
+00:00:15,708 --> 00:00:15,741
+<font size="28">FrameCnt: 476, DiffTime: 33ms
+2026-12-10 04:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737973] [longitude: 73.796282] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+477
+00:00:15,741 --> 00:00:15,774
+<font size="28">FrameCnt: 477, DiffTime: 33ms
+2026-12-10 04:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736418] [longitude: 73.796794] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+478
+00:00:15,774 --> 00:00:15,807
+<font size="28">FrameCnt: 478, DiffTime: 33ms
+2026-12-10 04:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739270] [longitude: 73.797772] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+479
+00:00:15,807 --> 00:00:15,840
+<font size="28">FrameCnt: 479, DiffTime: 33ms
+2026-12-10 04:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738264] [longitude: 73.797589] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+480
+00:00:15,840 --> 00:00:15,873
+<font size="28">FrameCnt: 480, DiffTime: 33ms
+2026-12-10 04:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736550] [longitude: 73.798398] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+481
+00:00:15,873 --> 00:00:15,906
+<font size="28">FrameCnt: 481, DiffTime: 33ms
+2026-12-10 04:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737632] [longitude: 73.798226] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+482
+00:00:15,906 --> 00:00:15,939
+<font size="28">FrameCnt: 482, DiffTime: 33ms
+2026-12-10 04:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735770] [longitude: 73.799218] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+483
+00:00:15,939 --> 00:00:15,972
+<font size="28">FrameCnt: 483, DiffTime: 33ms
+2026-12-10 04:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736575] [longitude: 73.797397] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+484
+00:00:15,972 --> 00:00:16,005
+<font size="28">FrameCnt: 484, DiffTime: 33ms
+2026-12-10 04:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740031] [longitude: 73.797925] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+485
+00:00:16,005 --> 00:00:16,038
+<font size="28">FrameCnt: 485, DiffTime: 33ms
+2026-12-10 04:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737547] [longitude: 73.799299] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+486
+00:00:16,038 --> 00:00:16,071
+<font size="28">FrameCnt: 486, DiffTime: 33ms
+2026-12-10 04:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735502] [longitude: 73.800018] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+487
+00:00:16,071 --> 00:00:16,104
+<font size="28">FrameCnt: 487, DiffTime: 33ms
+2026-12-10 04:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737979] [longitude: 73.796317] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+488
+00:00:16,104 --> 00:00:16,137
+<font size="28">FrameCnt: 488, DiffTime: 33ms
+2026-12-10 05:00:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736421] [longitude: 73.796774] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+489
+00:00:16,137 --> 00:00:16,170
+<font size="28">FrameCnt: 489, DiffTime: 33ms
+2026-12-10 05:01:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739245] [longitude: 73.797784] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+490
+00:00:16,170 --> 00:00:16,203
+<font size="28">FrameCnt: 490, DiffTime: 33ms
+2026-12-10 05:01:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738264] [longitude: 73.797579] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+491
+00:00:16,203 --> 00:00:16,236
+<font size="28">FrameCnt: 491, DiffTime: 33ms
+2026-12-10 05:02:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736554] [longitude: 73.798398] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+492
+00:00:16,236 --> 00:00:16,269
+<font size="28">FrameCnt: 492, DiffTime: 33ms
+2026-12-10 05:02:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737641] [longitude: 73.798173] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+493
+00:00:16,269 --> 00:00:16,302
+<font size="28">FrameCnt: 493, DiffTime: 33ms
+2026-12-10 05:03:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735731] [longitude: 73.799216] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+494
+00:00:16,302 --> 00:00:16,335
+<font size="28">FrameCnt: 494, DiffTime: 33ms
+2026-12-10 05:03:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736557] [longitude: 73.797384] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+495
+00:00:16,335 --> 00:00:16,368
+<font size="28">FrameCnt: 495, DiffTime: 33ms
+2026-12-10 05:04:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740066] [longitude: 73.797958] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+496
+00:00:16,368 --> 00:00:16,401
+<font size="28">FrameCnt: 496, DiffTime: 33ms
+2026-12-10 05:04:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737589] [longitude: 73.799308] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+497
+00:00:16,401 --> 00:00:16,434
+<font size="28">FrameCnt: 497, DiffTime: 33ms
+2026-12-10 05:05:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735523] [longitude: 73.799980] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+498
+00:00:16,434 --> 00:00:16,467
+<font size="28">FrameCnt: 498, DiffTime: 33ms
+2026-12-10 05:05:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737970] [longitude: 73.796273] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>
+
+499
+00:00:16,467 --> 00:00:16,500
+<font size="28">FrameCnt: 499, DiffTime: 33ms
+2026-12-10 05:30:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736415] [longitude: 73.796778] [rel_alt: 40.000 abs_alt: 660.000] [battery: 98] [wind: 5.0] </font>
+
+500
+00:00:16,500 --> 00:00:16,533
+<font size="28">FrameCnt: 500, DiffTime: 33ms
+2026-12-10 05:31:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.739272] [longitude: 73.797801] [rel_alt: 40.000 abs_alt: 660.000] [battery: 97] [wind: 5.0] </font>
+
+501
+00:00:16,533 --> 00:00:16,566
+<font size="28">FrameCnt: 501, DiffTime: 33ms
+2026-12-10 05:31:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738284] [longitude: 73.797627] [rel_alt: 40.000 abs_alt: 660.000] [battery: 96] [wind: 5.0] </font>
+
+502
+00:00:16,566 --> 00:00:16,599
+<font size="28">FrameCnt: 502, DiffTime: 33ms
+2026-12-10 05:32:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736562] [longitude: 73.798406] [rel_alt: 40.000 abs_alt: 660.000] [battery: 94] [wind: 5.0] </font>
+
+503
+00:00:16,599 --> 00:00:16,632
+<font size="28">FrameCnt: 503, DiffTime: 33ms
+2026-12-10 05:32:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737662] [longitude: 73.798226] [rel_alt: 40.000 abs_alt: 660.000] [battery: 92] [wind: 5.0] </font>
+
+504
+00:00:16,632 --> 00:00:16,665
+<font size="28">FrameCnt: 504, DiffTime: 33ms
+2026-12-10 05:33:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735753] [longitude: 73.799183] [rel_alt: 40.000 abs_alt: 660.000] [battery: 91] [wind: 5.0] </font>
+
+505
+00:00:16,665 --> 00:00:16,698
+<font size="28">FrameCnt: 505, DiffTime: 33ms
+2026-12-10 05:33:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.736524] [longitude: 73.797373] [rel_alt: 40.000 abs_alt: 660.000] [battery: 90] [wind: 5.0] </font>
+
+506
+00:00:16,698 --> 00:00:16,731
+<font size="28">FrameCnt: 506, DiffTime: 33ms
+2026-12-10 05:34:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.740062] [longitude: 73.797958] [rel_alt: 40.000 abs_alt: 660.000] [battery: 88] [wind: 5.0] </font>
+
+507
+00:00:16,731 --> 00:00:16,764
+<font size="28">FrameCnt: 507, DiffTime: 33ms
+2026-12-10 05:34:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.737583] [longitude: 73.799321] [rel_alt: 40.000 abs_alt: 660.000] [battery: 86] [wind: 5.0] </font>
+
+508
+00:00:16,764 --> 00:00:16,797
+<font size="28">FrameCnt: 508, DiffTime: 33ms
+2026-12-10 05:35:00.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.735513] [longitude: 73.799979] [rel_alt: 40.000 abs_alt: 660.000] [battery: 85] [wind: 5.0] </font>
+
+509
+00:00:16,797 --> 00:00:16,830
+<font size="28">FrameCnt: 509, DiffTime: 33ms
+2026-12-10 05:35:30.000
+[iso: 3200] [shutter: 1/60.0] [fnum: 2.8] [ev: 0] [focal_len: 24.00] [latitude: 18.738000] [longitude: 73.796327] [rel_alt: 40.000 abs_alt: 660.000] [battery: 84] [wind: 5.0] </font>

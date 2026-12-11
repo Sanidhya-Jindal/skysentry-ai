@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": { "app.py": { "maxDuration": 30, "includeFiles": "{data,scenarios,web}/**" } },
+  "rewrites": [{ "source": "/(.*)", "destination": "/app.py" }]
+}

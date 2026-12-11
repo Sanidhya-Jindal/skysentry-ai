@@ -1,0 +1,22 @@
+E1 What each part adds (3 days):
+  Full agent                     found 16/16  false alarms  5  avg minutes to alert 14.4  | per day FA [5, 0, 0]
+  No second looks                found 15/16  false alarms  9  avg minutes to alert 18.1  | per day FA [4, 1, 4]
+  No memory (each frame alone)   found 13/16  false alarms 31  avg minutes to alert 12.3  | per day FA [5, 20, 6]
+  No operator feedback           found 16/16  false alarms 12  avg minutes to alert 14.4  | per day FA [5, 4, 3]
+E2 When to alert (12 nights, 632 visitors, 142 real loiterers):
+  second looks off       loiter>= 0m: false alarms/night  3.33  caught 126/142  median min to alert 14.5  looks/night 528
+  second looks off       loiter>= 5m: false alarms/night   0.0  caught 57/142  median min to alert 38.5  looks/night 528
+  second looks off       loiter>=10m: false alarms/night   0.0  caught 57/142  median min to alert 38.5  looks/night 528
+  second looks off       loiter>=20m: false alarms/night   0.0  caught 57/142  median min to alert 38.5  looks/night 528
+  second looks after 5m  loiter>= 0m: false alarms/night   3.5  caught 126/142  median min to alert 14.5  looks/night 542
+  second looks after 5m  loiter>= 3m: false alarms/night  0.75  caught 114/142  median min to alert 19.5  looks/night 550
+  second looks after 5m  loiter>= 5m: false alarms/night  0.75  caught 114/142  median min to alert 19.5  looks/night 550
+  second looks after 5m  loiter>=10m: false alarms/night  0.08  caught 57/142  median min to alert 38.0  looks/night 545
+  second looks after 5m  loiter>=15m: false alarms/night   0.0  caught 57/142  median min to alert 38.5  looks/night 545
+  second looks after 8m  loiter>= 8m: false alarms/night  0.17  caught 110/142  median min to alert 22.0  looks/night 550
+  second looks after 10m loiter>=10m: false alarms/night  0.08  caught 105/142  median min to alert 23.5  looks/night 549
+  second looks after 15m loiter>=15m: false alarms/night   0.0  caught 91/142  median min to alert 27.0  looks/night 548
+E3 1574 frames in 0.56s = 0.358 ms/frame (~2796 frames/s on one core)
+  Patrol keyframes only (what this prototype does)           22 frames/h  $0.0042/h  $3.04/month
+  Video at 1 frame/s, only frames that changed (~15%)       540 frames/h  $0.104/h  $74.84/month
+  Video at 1 frame/s, every frame                          3600 frames/h  $0.693/h  $498.96/month

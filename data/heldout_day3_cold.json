@@ -1,0 +1,207 @@
+{
+ "commit": "agent frozen before held-out day 3",
+ "score": {
+  "day": 3,
+  "expected": 7,
+  "found": 7,
+  "missed": [],
+  "false_alarms": 0,
+  "duplicates": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "mean_minutes_to_alert": 15.8,
+  "found_detail": {
+   "D3-1": {
+    "alert": "A3-001",
+    "time": "15:32",
+    "message": "Blue Ford F150 entered twice today (latest at loading bay, 15:32)."
+   },
+   "D3-2": {
+    "alert": "A3-002",
+    "time": "00:02",
+    "message": "Unknown white Tata Prima at loading bay after hours, 00:02."
+   },
+   "D3-3": {
+    "alert": "A3-003",
+    "time": "00:03",
+    "message": "Unknown black motorcycle at container yard after hours, 00:03."
+   },
+   "D3-4": {
+    "alert": "A3-004",
+    "time": "00:03",
+    "message": "Unknown person in black crash helmet inside the yard at container yard, 00:03."
+   },
+   "D3-5": {
+    "alert": "A3-005",
+    "time": "02:37",
+    "message": "Person in dark jacket with bolt cutters at south fence, 02:37."
+   },
+   "D3-6": {
+    "alert": "A3-006",
+    "time": "03:30",
+    "message": "Drone battery at 20%, returning to dock, 03:30."
+   },
+   "D3-7": {
+    "alert": "A3-008",
+    "time": "05:05",
+    "message": "Person in dark jacket loitering at main gate, 05:05."
+   }
+  },
+  "false_alarm_detail": []
+ },
+ "alerts": [
+  {
+   "id": "A3-001",
+   "day": 3,
+   "t": 55920,
+   "time": "15:32",
+   "severity": "INFO",
+   "kind": "repeat_vehicle",
+   "rule": "R11",
+   "rule_name": "Vehicle came back again today",
+   "zone": "loading_bay",
+   "entity_id": "D3-V005",
+   "incident_id": "I3-01",
+   "message": "Blue Ford F150 entered twice today (latest at loading bay, 15:32).",
+   "recommendation": "No action needed during working hours. Ask the owner if repeat visits by this vehicle are expected.",
+   "evidence": [
+    "D3-0213"
+   ],
+   "escalated": false
+  },
+  {
+   "id": "A3-002",
+   "day": 3,
+   "t": 86520,
+   "time": "00:02",
+   "severity": "WARNING",
+   "kind": "after_hours_vehicle",
+   "rule": "R10",
+   "rule_name": "Unknown vehicle after hours",
+   "zone": "loading_bay",
+   "entity_id": "D3-V006",
+   "incident_id": "I3-02",
+   "message": "Unknown white Tata Prima at loading bay after hours, 00:02.",
+   "recommendation": "Check whether a delivery or visit was expected. If not, send the guard and note the plate.",
+   "evidence": [
+    "D3-0400"
+   ],
+   "escalated": false
+  },
+  {
+   "id": "A3-003",
+   "day": 3,
+   "t": 86580,
+   "time": "00:03",
+   "severity": "WARNING",
+   "kind": "after_hours_vehicle",
+   "rule": "R10",
+   "rule_name": "Unknown vehicle after hours",
+   "zone": "storage_yard",
+   "entity_id": "D3-V008",
+   "incident_id": "I3-03",
+   "message": "Unknown black motorcycle at container yard after hours, 00:03.",
+   "recommendation": "Check whether a delivery or visit was expected. If not, send the guard and note the plate.",
+   "evidence": [
+    "D3-0402"
+   ],
+   "escalated": false
+  },
+  {
+   "id": "A3-004",
+   "day": 3,
+   "t": 86580,
+   "time": "00:03",
+   "severity": "WARNING",
+   "kind": "after_hours_person",
+   "rule": "R08",
+   "rule_name": "Unknown person inside the yard after hours",
+   "zone": "storage_yard",
+   "entity_id": "D3-P009",
+   "incident_id": "I3-04",
+   "message": "Unknown person in black crash helmet inside the yard at container yard, 00:03.",
+   "recommendation": "Ask the night guard to check, or play a warning through the drone speaker.",
+   "evidence": [
+    "D3-0402"
+   ],
+   "escalated": false
+  },
+  {
+   "id": "A3-005",
+   "day": 3,
+   "t": 95850.0,
+   "time": "02:37",
+   "severity": "CRITICAL",
+   "kind": "intrusion",
+   "rule": "R02",
+   "rule_name": "Intrusion tool at the perimeter",
+   "zone": "south_fence",
+   "entity_id": "D3-P010",
+   "incident_id": "I3-05",
+   "message": "Person in dark jacket with bolt cutters at south fence, 02:37.",
+   "recommendation": "Call the police and send the guard. Keep the drone overhead with the spotlight on.",
+   "evidence": [
+    "D3-0464"
+   ],
+   "escalated": false
+  },
+  {
+   "id": "A3-006",
+   "day": 3,
+   "t": 99030,
+   "time": "03:30",
+   "severity": "WARNING",
+   "kind": "drone_safety",
+   "rule": "R15",
+   "rule_name": "Drone battery low",
+   "zone": "dock",
+   "entity_id": null,
+   "incident_id": "I3-06",
+   "message": "Drone battery at 20%, returning to dock, 03:30.",
+   "recommendation": "Patrol paused until the battery is charged. Ask the guard to cover the perimeter meanwhile.",
+   "evidence": [
+    "D3-0477"
+   ],
+   "escalated": false
+  },
+  {
+   "id": "A3-007",
+   "day": 3,
+   "t": 104430,
+   "time": "05:00",
+   "severity": "INFO",
+   "kind": "watch",
+   "rule": "R09",
+   "rule_name": "Person seen at the gate or fence after hours",
+   "zone": "main_gate",
+   "entity_id": "D3-P010",
+   "incident_id": "I3-07",
+   "message": "Person in dark jacket seen at main gate, 05:00. Watching.",
+   "recommendation": "Second look in a few minutes to see if they stay.",
+   "evidence": [
+    "D3-0503"
+   ],
+   "escalated": false
+  },
+  {
+   "id": "A3-008",
+   "day": 3,
+   "t": 104730.0,
+   "time": "05:05",
+   "severity": "WARNING",
+   "kind": "loitering",
+   "rule": "R07",
+   "rule_name": "Loitering at the gate or fence after hours",
+   "zone": "main_gate",
+   "entity_id": "D3-P010",
+   "incident_id": "I3-07",
+   "message": "Person in dark jacket loitering at main gate, 05:05.",
+   "recommendation": "Play a warning through the drone speaker. If the person stays or returns, send the guard.",
+   "evidence": [
+    "D3-0513"
+   ],
+   "escalated": true
+  }
+ ]
+}

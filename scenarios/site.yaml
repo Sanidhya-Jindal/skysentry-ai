@@ -1,0 +1,37 @@
+# The property the drone protects. Fictional yard on a real warehouse park layout.
+name: Kestrel Logistics Yard
+note: Simulated yard laid over a real warehouse park (layout from OpenStreetMap). The name, people and events are invented.
+origin: {lat: 18.73740, lon: 73.79810, ground_alt_m: 620}   # drone dock. Real warehouse park in Chakan, Pune (OSM); yard name and events are fictional
+hours: {open: "06:00", close: "20:00"}        # outside these hours the yard should be empty except the night guard
+sunset: "18:15"
+sunrise: "06:45"
+
+patrol:
+  every_min: 30
+  altitude_m: 40           # normal patrol height
+  recheck_altitude_m: 18   # second-look height, spotlight on at night
+  seconds_per_waypoint: 30
+  route: [main_gate, parking, office, loading_bay, warehouse, storage_yard, fuel_tank,
+          north_fence, east_fence, south_fence, west_fence]
+
+# x = metres east of the dock, y = metres north of the dock
+zones:
+  dock:         {name: drone dock,        x: 0.0, y: 0.0,    kind: internal}
+  main_gate:    {name: main gate,         x: -137.0, y: -111.3, kind: entry}
+  parking:      {name: staff parking,     x: -31.6, y: 205.9,  kind: internal}
+  office:       {name: office entrance,   x: -52.7, y: 95.7,  kind: internal}
+  loading_bay:  {name: loading bay,       x: 31.6, y: -92.4,  kind: internal}
+  warehouse:    {name: warehouse door,    x: 10.5, y: 27.8,   kind: internal}
+  storage_yard: {name: container yard,    x: 116.0, y: -183.7,   kind: storage}
+  fuel_tank:    {name: diesel tank,       x: -73.8, y: -94.6,   kind: restricted}
+  north_fence:  {name: north fence,       x: -15.8, y: 295.0,  kind: perimeter}
+  east_fence:   {name: east fence,        x: 126.5, y: 18.9,    kind: perimeter}
+  south_fence:  {name: south fence,       x: 200.3, y: -211.5, kind: perimeter}
+  west_fence:   {name: west fence,        x: -189.8, y: 65.7,    kind: perimeter}
+
+# What the owner told us on day 0. Everything else is learned from operator feedback.
+known:
+  vehicles:
+    - {label: car, color: white, make: Tata, model: Nexon, role: site manager's car}
+  people: []
+  schedules: []

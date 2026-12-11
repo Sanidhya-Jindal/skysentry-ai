@@ -1,0 +1,181 @@
+# Alert rules. Each rule: what it applies to, when it fires, how serious it is, what to recommend.
+# suppressible: false  -> operator feedback (known people, schedules) can never silence it.
+# group: subject       -> repeated hits on the same person/vehicle fold into one incident that escalates.
+# group: zone          -> hits in the same zone fold into one incident.
+# Fields usable in `when`: kind, label, zone_kind, after_hours, after_close_grace, night, action, carrying,
+#   dwell_min, known, scheduled, new_visit, visits_today, state, unclear, wind, battery.
+severity_order: [INFO, WARNING, CRITICAL, EMERGENCY]
+
+rules:
+  - id: R01
+    name: Fence climbed or cut
+    kind: intrusion
+    group: zone
+    when: {kind: person, action_in: [climbing, cutting]}
+    severity: CRITICAL
+    suppressible: false
+    message: "{who} {doing} at {zone_name}, {time}."
+    recommend: "Call the police and send the guard. Keep the drone overhead with the spotlight on and keep recording."
+
+  - id: R02
+    name: Intrusion tool at the perimeter
+    kind: intrusion
+    group: zone
+    when: {kind: person, after_hours: true, zone_kind_in: [perimeter], carrying_in: [ladder, bolt cutters, crowbar]}
+    severity: CRITICAL
+    suppressible: false
+    message: "{who} with {carrying} at {zone_name}, {time}."
+    recommend: "Call the police and send the guard. Keep the drone overhead with the spotlight on."
+
+  - id: R03
+    name: Container being opened after hours
+    kind: theft
+    group: zone
+    when: {kind: person, after_hours: true, action_in: [opening]}
+    severity: CRITICAL
+    suppressible: false
+    message: "{who} opening a container at {zone_name}, {time}."
+    recommend: "Possible theft in progress. Call the police, play a warning through the drone speaker, and follow any vehicle that leaves."
+
+  - id: R04
+    name: Break-in evidence left at the perimeter
+    kind: intrusion
+    group: zone
+    when: {kind: object, after_hours: true, zone_kind_in: [perimeter], label_in: [ladder, fence cut]}
+    severity: WARNING
+    suppressible: false
+    message: "{who} at {zone_name}, {time}."
+    recommend: "Send the guard to secure the fence and check the area inside it."
+
+  - id: R05
+    name: Smoke or fire
+    kind: fire_smoke
+    group: zone
+    when: {kind: hazard, label_in: [smoke, fire]}
+    severity: EMERGENCY
+    suppressible: false
+    message: "{who} at {zone_name}, {time}."
+    recommend: "Call the fire brigade, alert everyone on site, keep people away from the diesel tank. Drone stays upwind and keeps recording."
+
+  - id: R06
+    name: Spill or leak
+    kind: spill
+    group: zone
+    when: {kind: hazard, label_in: [spill, leak]}
+    severity: CRITICAL
+    suppressible: false
+    message: "{who} at {zone_name}, {time}."
+    recommend: "Send maintenance to isolate the leak; keep ignition sources away."
+
+  - id: R07
+    name: Loitering at the gate or fence after hours
+    kind: loitering
+    group: subject
+    when: {kind: person, after_hours: true, known: false, zone_kind_in: [entry, perimeter],
+           action_in: [lingering, crouching, moving, checking], dwell_min_gte: LOITER_MIN}
+    severity: WARNING
+    suppressible: true
+    message: "{who} loitering at {zone_name}, {time}."
+    recommend: "Play a warning through the drone speaker. If the person stays or returns, send the guard."
+
+  - id: R08
+    name: Unknown person inside the yard after hours
+    kind: after_hours_person
+    group: subject
+    when: {kind: person, after_hours: true, known: false, zone_kind_in: [internal, storage, restricted]}
+    severity: WARNING
+    suppressible: true
+    message: "Unknown {who_lower} inside the yard at {zone_name}, {time}."
+    recommend: "Ask the night guard to check, or play a warning through the drone speaker."
+
+  - id: R09
+    name: Person seen at the gate or fence after hours
+    kind: watch
+    group: subject
+    when: {kind: person, after_hours: true, known: false, zone_kind_in: [entry, perimeter]}
+    severity: INFO
+    suppressible: true
+    message: "{who} seen at {zone_name}, {time}. Watching."
+    recommend: "Second look in a few minutes to see if they stay."
+
+  - id: R10
+    name: Unknown vehicle after hours
+    kind: after_hours_vehicle
+    group: subject
+    when: {kind: vehicle, after_hours: true, known: false, scheduled: false, action_not_in: [leaving]}
+    severity: WARNING
+    suppressible: true
+    message: "Unknown {who_lower} at {zone_name} after hours, {time}."
+    recommend: "Check whether a delivery or visit was expected. If not, send the guard and note the plate."
+
+  - id: R11
+    name: Vehicle came back again today
+    kind: repeat_vehicle
+    group: subject
+    when: {kind: vehicle, new_visit: true, visits_today_gte: 2, known: false}
+    severity: INFO
+    suppressible: true
+    message: "{who} entered {visits_text} today (latest at {zone_name}, {time})."
+    recommend: "No action needed during working hours. Ask the owner if repeat visits by this vehicle are expected."
+
+  - id: R12
+    name: Main gate open after closing
+    kind: gate_open
+    group: zone
+    when: {kind: fixture, label_has: gate, state: open, after_close_grace: true}
+    severity: WARNING
+    suppressible: false
+    message: "Main gate open after hours, {time}."
+    recommend: "Ask the night guard to close and lock the gate, then check the yard for anything that came in."
+
+  - id: R13
+    name: Container door open after hours
+    kind: door_open
+    group: zone
+    when: {kind: fixture, label_has: door, state: open, after_hours: true}
+    severity: WARNING
+    suppressible: false
+    message: "{who_cap} open at {zone_name} after hours, {time}."
+    recommend: "Send the guard to check the container and its seal."
+
+  - id: R14
+    name: Unidentified movement at the perimeter
+    kind: unidentified
+    group: zone
+    when: {kind: unclear, night: true, zone_kind_in: [perimeter, entry]}
+    severity: WARNING
+    suppressible: false
+    needs_verification: true
+    message: "Unidentified movement at {zone_name}, {time}."
+    recommend: "Take a closer look with the spotlight before sending anyone."
+
+  - id: R15
+    name: Drone battery low
+    kind: drone_safety
+    group: zone
+    when: {kind: telemetry, battery_lt: 25}
+    severity: WARNING
+    suppressible: false
+    message: "Drone battery at {battery}%, returning to dock, {time}."
+    recommend: "Patrol paused until the battery is charged. Ask the guard to cover the perimeter meanwhile."
+
+  - id: R16
+    name: Wind too strong to fly
+    kind: drone_safety
+    group: zone
+    when: {kind: telemetry, wind_gt: 12}
+    severity: WARNING
+    suppressible: false
+    message: "Wind {wind} m/s, patrol aborted and drone held in dock, {time}."
+    recommend: "Patrols resume when the wind drops below 12 m/s. Ask the guard to cover the perimeter meanwhile."
+
+  # Added after the held-out run, found while testing typed frames. No scenario day contains tampering.
+  - id: R17
+    name: Attempted entry
+    kind: intrusion
+    group: zone
+    when: {kind: person, after_hours: true, action_in: [tampering]}
+    severity: CRITICAL
+    suppressible: false
+    message: "{who} trying to get in at {zone_name}, {time}."
+    recommend: "Play a warning through the drone speaker now and send the guard. Call the police if they don't leave."

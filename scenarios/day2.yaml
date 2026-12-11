@@ -1,0 +1,89 @@
+# Day 2 (development day). Operator feedback from day 1 is applied before this day runs.
+day: 2
+date: "2026-12-09"
+style: clean
+weather: [{from: "06:00", wind: 4}, {from: "14:00", wind: 13}, {from: "14:50", wind: 5}]
+drone_events: []
+
+fixtures:
+  - {id: main_gate, zone: main_gate, label: main gate,
+     states: [{from: "06:00", state: closed}, {from: "07:30", state: open},
+              {from: "21:40", state: closed}, {from: "22:20", state: open}, {from: "22:26", state: closed}]}
+  - {id: container_c14, zone: storage_yard, label: container C-14 door,
+     states: [{from: "06:00", state: closed}, {from: "01:50", state: open}]}
+
+objects: []
+
+actors:
+  - {id: manager_car, kind: vehicle, attrs: {color: white, make: Tata, model: Nexon, label: car},
+     path: [{from: "07:50", to: "19:30", zone: parking, action: parked}]}
+  - {id: staff_car, kind: vehicle, attrs: {color: silver, make: Maruti, model: Swift, label: hatchback},
+     path: [{from: "08:00", to: "19:40", zone: parking, action: parked}]}
+  - {id: scooter, kind: vehicle, attrs: {color: red, make: Honda, model: Activa, label: scooter},
+     path: [{from: "08:10", to: "19:20", zone: parking, action: parked}]}
+  - {id: dock_workers, kind: person, attrs: {clothing: blue overalls and helmet}, count: 3,
+     path: [{from: "08:00", to: "19:30", zone: loading_bay, action: unloading boxes}]}
+  - {id: forklift, kind: vehicle, attrs: {color: yellow, label: forklift},
+     path: [{from: "08:00", to: "19:00", zone: warehouse, action: moving pallets}]}
+  - {id: office_staff, kind: person, attrs: {clothing: white shirt},
+     path: [{from: "09:00", to: "18:30", zone: office, action: walking}]}
+  - {id: f150, kind: vehicle, attrs: {color: blue, make: Ford, model: F150, label: pickup truck, plate: MH14 GT 2231},
+     path: [{from: "09:25", to: "09:30", zone: main_gate, action: entering},
+            {from: "09:30", to: "10:20", zone: loading_bay, action: parked},
+            {from: "10:20", to: "10:25", zone: main_gate, action: leaving}]}
+  - {id: delivery_am, kind: vehicle, attrs: {color: white, make: Tata, model: Prima, label: container truck},
+     path: [{from: "11:10", to: "11:50", zone: loading_bay, action: unloading}]}
+  - {id: smoke, kind: hazard, attrs: {label: smoke},
+     path: [{from: "16:05", to: "16:40", zone: fuel_tank, action: rising near the diesel tank}]}
+
+  # ---- after hours ----
+  - id: night_guard
+    kind: person
+    attrs: {clothing: hi-vis vest, carrying: torch}
+    feedback: {verdict: false_alarm, learn: known_person, role: night guard, note: "That's our night guard on his rounds."}
+    path: [{from: "21:00", to: "21:25", zone: fuel_tank, action: walking with a torch},
+           {from: "23:30", to: "23:50", zone: main_gate, action: checking the gate lock},
+           {from: "03:00", to: "03:20", zone: storage_yard, action: checking containers}]
+  - id: night_delivery
+    kind: vehicle
+    attrs: {color: white, make: Tata, model: Prima, label: container truck}
+    feedback: {verdict: false_alarm, learn: schedule, from: "22:00", to: "23:30", note: "Scheduled night delivery."}
+    path: [{from: "22:15", to: "22:25", zone: main_gate, action: waiting at the gate},
+           {from: "22:25", to: "23:05", zone: loading_bay, action: unloading}]
+  - id: grey_suv
+    kind: vehicle
+    attrs: {color: grey, label: SUV, plate: not visible}
+    path: [{from: "21:05", to: "21:10", zone: main_gate, action: entering},
+           {from: "21:10", to: "05:20", zone: parking, action: parked}]
+  - id: grey_jacket
+    kind: person
+    attrs: {clothing: grey jacket}
+    on_warning: leave
+    path: [{from: "01:45", to: "02:12", zone: storage_yard, action: opening a container, carrying: bag}]
+  - id: dog
+    kind: animal
+    attrs: {label: stray dog}
+    small: true
+    feedback: {verdict: false_alarm, learn: zone_animals, note: "Stray dogs come in near the east fence most nights."}
+    path: [{from: "02:40", to: "03:30", zone: east_fence, action: moving along the fence}]
+
+truth:
+  alerts:
+    - {id: D2-1, kind: [drone_safety], zone: any, from: "14:00", to: "14:40", severity: WARNING,
+       note: "High wind, patrol aborted"}
+    - {id: D2-2, kind: [fire_smoke], zone: [fuel_tank], from: "16:05", to: "16:45", severity: EMERGENCY,
+       note: "Smoke near the diesel tank"}
+    - {id: D2-3, kind: [gate_open], zone: [main_gate], from: "20:15", to: "21:10", severity: WARNING,
+       note: "Main gate left open after closing"}
+    - {id: D2-4, kind: [after_hours_vehicle, new_object], zone: [parking, main_gate], from: "21:05", to: "21:45", severity: WARNING,
+       note: "Unknown grey SUV came in through the open gate and parked"}
+    - {id: D2-5, kind: [intrusion, theft, after_hours_person], zone: [storage_yard], from: "01:45", to: "02:20", severity: CRITICAL,
+       note: "Person opening a container at night"}
+    - {id: D2-6, kind: [door_open], zone: [storage_yard], from: "01:50", to: "02:40", severity: WARNING,
+       note: "Container C-14 door open after hours"}
+  must_not:
+    - {zone: fuel_tank, from: "21:00", to: "21:40", note: night guard (registered on day 1)}
+    - {zone: main_gate, from: "23:30", to: "23:55", note: night guard (registered on day 1)}
+    - {zone: storage_yard, from: "03:00", to: "03:30", note: night guard (registered on day 1)}
+    - {zone: [main_gate, loading_bay], from: "22:10", to: "23:10", note: scheduled night delivery (learned on day 1)}
+    - {zone: east_fence, from: "02:40", to: "03:40", note: stray dog}
