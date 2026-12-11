@@ -36,6 +36,8 @@ th { text-align: left; font-weight: 600; color: var(--text3); padding: 8px 10px;
 td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 pre { font: 12px/1.5 var(--mono); background: #F9FAFB; border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow: auto; }
 img.ir, .media.ir .frame, .crop.ir { filter: url(#ir); }
+img.gray, .media.gray .frame { filter: grayscale(1) brightness(.62) contrast(1.3); }
+.instr img.gray { filter: grayscale(1) blur(18px) brightness(.4); }
 
 /* ---------- shell ---------- */
 .app { display: grid; grid-template-columns: 80px minmax(0, 1fr); height: 100vh; }

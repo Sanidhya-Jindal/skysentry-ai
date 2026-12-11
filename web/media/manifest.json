@@ -6997,25 +6997,29 @@
    "clip": null,
    "default": "fence_clear",
    "person": "fence",
-   "vehicle": "fence_clear"
+   "vehicle": "fence_clear",
+   "day": "yard_empty"
   },
   "east_fence": {
    "clip": null,
    "default": "fence_clear",
    "person": "fence",
-   "vehicle": "fence_clear"
+   "vehicle": "fence_clear",
+   "day": "yard_empty"
   },
   "south_fence": {
    "clip": null,
    "default": "fence_clear",
    "person": "fence",
-   "vehicle": "fence_clear"
+   "vehicle": "fence_clear",
+   "day": "yard_empty"
   },
   "west_fence": {
    "clip": null,
    "default": "fence_clear",
    "person": "fence",
-   "vehicle": "fence_clear"
+   "vehicle": "fence_clear",
+   "day": "yard_empty"
   },
   "dock": {
    "clip": null,
@@ -7062,12 +7066,6 @@
    "used": "resized to 1600 px"
   },
   {
-   "what": "Satellite imagery",
-   "source": "MapTiler Satellite (© MapTiler © OpenStreetMap contributors)",
-   "licence": "MapTiler terms; attribution shown on the map",
-   "used": "map tiles, loaded in the browser"
-  },
-  {
    "what": "Site outline, warehouse footprints, access road",
    "source": "OpenStreetMap contributors",
    "licence": "ODbL",
@@ -7080,10 +7078,10 @@
    "used": "run offline to make the boxes; not shipped"
   },
   {
-   "what": "Aerial site photo (Live, Incident, Search and Report maps)",
-   "source": "Supplied by the project author: Getty Images preview, gettyimages-2155866641",
-   "licence": "Preview only, not licensed. Replace with a licensed or free photo before public use",
-   "used": "upscaled 3x; zone pins hand-placed in web/media/aerial.json"
+   "what": "Aerial and top-down site photos (Aerial and Satellite map views)",
+   "source": "Supplied by the project author; original source not recorded",
+   "licence": "Unverified: confirm the licence before any public or commercial use",
+   "used": "resized; zone pins placed by hand (illustrative)"
   },
   {
    "what": "Blue gradient (agent panels, menu logo)",

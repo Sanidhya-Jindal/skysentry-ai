@@ -201,3 +201,27 @@ def test_offline_qa_cites_frames(tmp_path, days):
     assert "[D1-" in r["answer"] and "Ladder" in r["answer"]
     r = a.ask("show all truck events on day 1")
     assert "F150" in r["answer"]
+
+
+def test_offline_qa_handles_chat_and_context(tmp_path, days, monkeypatch):
+    monkeypatch.setattr("skysentry.llm.available", lambda: False)
+    ix = FrameIndex(str(tmp_path / "ix.db"))
+    for d in days.values():
+        ix.add_day(d)
+    a = Analyst(ix, load_site(), [days[k] for k in sorted(days)])
+    assert "SkySentry" in a.ask("hi (night 1, now 01:34)")["answer"]          # small talk is not a frame search
+    assert "Night 2" in a.ask("what happened tonight (night 2)")["answer"]     # "night N" picks the night
+    r = a.ask("what should I do now (night 1, now 01:36)")["answer"]           # the open alert at that moment
+    assert "north fence" in r and "police" in r.lower()
+    r = a.ask("why was this raised? (about incident I1-06, night 1)")["answer"]
+    assert "R01" in r and "Morning verdict: real" in r
+
+
+def test_operator_look_flies_through_the_agent():
+    from fastapi.testclient import TestClient
+    from api.main import app
+    c = TestClient(app)
+    r = c.post("/api/command", json={"day": 1, "time": "00:06:00", "zone": "main_gate", "command": "hold"}).json()
+    texts = [f["text"] for f in r["frames"]]
+    assert len(texts) == 3 and "hoodie" in texts[0] and "hoodie" not in texts[-1]   # the warning at 00:05 made him leave
+    assert all(f["id"].endswith("-OP") for f in r["frames"]) and any(m["from"] == "watcher" for m in r["trace"])

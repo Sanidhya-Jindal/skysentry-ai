@@ -61,12 +61,9 @@ if not os.access(DATA, os.W_OK):            # serverless hosts have a read-only 
     _db = "/tmp/index.db"
     os.environ.setdefault("LLM_CACHE", "/tmp/llm_cache.json")
 IX = FrameIndex(_db)
-ANALYST = Analyst(IX, SITE)
+ANALYST = Analyst(IX, SITE, [DAYS[d] for d in sorted(DAYS)])
 
 app = FastAPI(title="SkySentry AI", version="1.0")
-# Browser key for MapTiler satellite tiles. It is public by design (it appears in every tile URL), so it is
-# safe to ship; lock it to your deployed domain under Allowed HTTP origins in the MapTiler dashboard.
-DEFAULT_MAPTILER_KEY = "Uve1KHyEhY3ClT3KaeSJ"
 _hits = defaultdict(list)
 
 
@@ -86,14 +83,6 @@ def overview():
     return {"site": SITE, "config": RESULTS["config"], "days": days, "recommendations": RESULTS["recommendations"],
             "site_memory": RESULTS["site_memory"], "experiments": EXPERIMENTS, "llm": llm.available(),
             "model": llm.MODEL if llm.available() else None, "real_clip": REAL_CLIP is not None, "geo": GEO}
-
-
-@app.get("/api/config")
-def config():
-    """Browser-side settings. The MapTiler key is a public client key (it ends up in tile URLs anyway);
-    restrict it to your domains in the MapTiler dashboard. MAPTILER_API_KEY overrides the bundled default."""
-    return {"maptiler_key": os.environ.get("MAPTILER_API_KEY") or DEFAULT_MAPTILER_KEY,
-            "map_style": os.environ.get("MAPTILER_STYLE", "satellite-v4")}
 
 
 @app.get("/api/day/{d}")
@@ -212,6 +201,59 @@ def try_frame(x: TryFrame, request: Request):
     return {"frame": {k: v for k, v in fr.items() if k != "srt"}, "after_hours": is_after_hours(t),
             "replayed_frames": len(stored), "alerts": new_alerts, "trace": run.trace[n_trace:],
             "perceiver": "Gemini" if run.cfg.perceiver == "gemini" else "offline parser"}
+
+
+class Command(BaseModel):
+    day: int = 1
+    time: str = "01:35"
+    zone: str = "north_fence"
+    command: str = "look"   # look | hold | dock
+
+
+@app.post("/api/command")
+def command(x: Command, request: Request):
+    """The operator tells the drone what to do at a moment of the replay. The agent replays the night up to that
+    moment (memory, warnings already played), then the drone really flies the look: the simulated world says what
+    the camera sees, and the Watcher, Analyst and Dispatcher handle it like any other frame."""
+    _limit(request, 30)
+    if x.day not in DAYS or x.zone not in SITE["zones"] or x.command not in ("look", "hold", "dock"):
+        raise HTTPException(400, "Unknown day, zone or command")
+    t = parse_hhmm(x.time) + (int(x.time.split(":")[2]) if x.time.count(":") == 2 else 0)
+    D = DAYS[x.day]
+    mb = D["site_memory_before"]
+    mem = SiteMemory(SITE)
+    mem.known_people, mem.schedules, mem.zone_notes = list(mb["known_people"]), list(mb["schedules"]), dict(mb["zone_notes"])
+    run = DayRun(load_day(x.day), SITE, load_rules(os.path.join(SCEN, "rules.yaml")), mem, Config(verification=False))
+    stored = [IX.frame(f["id"]) for f in D["frames"] if f["t"] < t]
+    for f in stored:
+        f["night"], f["spotlight"] = bool(f["night"]), bool(f["spotlight"])
+    run.replay(stored, t)
+    for a in D["actions"]:                    # warnings already played change who is still there
+        if a["kind"] == "talk_down" and a["t"] < t:
+            run.world.talk_down(a["zone"], a["t"])
+    n_alerts, n_trace, n_frames = len(run.inc.alerts), len(run.trace), len(run.frames)
+    zn = SITE["zones"][x.zone]["name"]
+    run.battery = float(next((f["battery"] for f in reversed(stored)), 100))
+    if x.command == "dock":
+        run._t(t, "operator", "dispatcher", "command", "Return to dock now.")
+        run._t(t, "dispatcher", "drone", "command", f"Return to dock from the {zn}. Next patrol starts on schedule.")
+    else:
+        alt = SITE["patrol"]["recheck_altitude_m"]
+        reason = "operator asked for a second look" if x.command == "look" else "operator asked to hold overhead"
+        run._t(t, "operator", "dispatcher", "command", f"{'Look again at' if x.command == 'look' else 'Hold over'} the {zn}.")
+        run._t(t, "dispatcher", "drone", "command", f"Fly to the {zn}: {alt} m, spotlight on ({reason}).")
+        for k in ([1] if x.command == "look" else [1, 2, 3]):
+            run._look(t + 60 * k, {"zone": x.zone, "alt": alt, "mode": "recheck", "spotlight": True, "reason": reason})
+    new_alerts = run.inc.alerts[n_alerts:]
+    for a in new_alerts:
+        a["briefing"] = briefing(a)
+    out = {"command": x.command, "frames": [{k: v for k, v in f.items() if k not in ("srt", "truth_actors")} | {"mode": "operator"}
+                                            for f in run.frames[n_frames:]],
+           "alerts": new_alerts, "trace": run.trace[n_trace:], "replayed_frames": len(stored)}
+    s = json.dumps(out)
+    for f in run.frames[n_frames:]:          # these frames are not in the stored night: give them their own ids
+        s = s.replace(f'{f["id"]}"', f'{f["id"]}-OP"').replace(f'{f["id"]} ', f'{f["id"]}-OP ')
+    return JSONResponse(json.loads(s))
 
 
 @app.get("/api/real_clip")

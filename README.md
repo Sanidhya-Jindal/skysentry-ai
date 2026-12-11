@@ -10,8 +10,7 @@ A docked drone patrols a logistics yard every 30 minutes. SkySentry AI reads eve
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![SQLite FTS5](https://img.shields.io/badge/SQLite-FTS5%20index-003B57?logo=sqlite&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-optional-8E75B2?logo=googlegemini&logoColor=white)
-![MapLibre](https://img.shields.io/badge/MapLibre%20GL-5-396CB2)
-![Tests](https://img.shields.io/badge/tests-27%20passing-2EA44F)
+![Tests](https://img.shields.io/badge/tests-29%20passing-2EA44F)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 **[Live demo](https://skysentry-twb8.onrender.com)** · [Results](#results) · [Architecture](#architecture) · [Experiments](#experiments) · [Run it](#quick-start) · [API](#api-reference)
@@ -311,12 +310,11 @@ flowchart LR
     B["Browser"] -->|HTTPS| V["Vercel Python function<br/>app.py → FastAPI"]
     V -->|"precomputed"| R["data/results.json<br/>data/experiments.json"]
     V -->|"read-only copy in /tmp"| X[("data/index.db")]
-    V -->|"/static"| S["web/ · media · MapLibre"]
-    B -->|"tiles"| MT["MapTiler satellite"]
+    V -->|"/static"| S["web/ · media · site photos"]
     V -.->|"optional"| G["Gemini API"]
 ```
 
-The build runs offline (`scripts/build.py`). The deployed site serves stored results, and only **Ask** and **Try your own frame** compute live, so a model quota or network failure can never break the demo. Serverless disks are read-only, so the API copies the index to `/tmp` at start-up. Live endpoints are rate-limited per IP.
+The build runs offline (`scripts/build.py`). The deployed site serves stored results, and only **Ask**, **Try your own frame** and the drone commands (**Look again**, **Hold**, **Return to dock**) compute live, so a model quota or network failure can never break the demo. Serverless disks are read-only, so the API copies the index to `/tmp` at start-up. Live endpoints are rate-limited per IP.
 
 ---
 
@@ -491,16 +489,26 @@ Times are seconds since midnight of the watch day, and a watch day runs 06:00 to
 | `site_changes(day, zone)` | What changed since the last look |
 | `what_was_seen(day)` | Counts of every kind of object |
 
-**With a Gemini key**, the model chooses the tools (automatic function calling, up to 6 calls). **Without one**, a small offline router picks them by pattern. Every answer says which path produced it. Real offline answers:
+**With a Gemini key**, the model chooses the tools (automatic function calling, up to 6 calls). **Without one**, an offline router reads the wording and picks the tool. It handles greetings and "who are you", a night summary, false alarms, what the agent learned, drone status, "what should I do now", fire, changes, alerts, a named vehicle or person, an object, a place and a time window ("after midnight", "between 23:30 and 00:30"). The page adds context in brackets, such as the night, the moment of the replay or the incident being viewed, so "why was this raised?" on an incident page explains that incident. Every answer says which path produced it. Real offline answers:
 
 ```text
-Q: What objects were in the video?
-A: Seen: 12 people, 4 dogs, 3 cars, 3 container trucks, 3 forklifts, 3 hatchbacks, 3 pickup trucks,
-   2 scooters, 1 ladder, 1 truck, 1 smoke, 1 SUV, 1 fence cut, 1 motorcycle.
+Q: what should I do now        (asked on Live at 01:36, night 1)
+A: Right now the most serious open alert is 01:34 critical: Person in dark hoodie climbing the fence at
+   north fence, 01:34. Same person as incident I1-05 (loitering at main gate, 00:00). [D1-0442]
+   Do this: Call the police and send the guard. Keep the drone overhead with the spotlight on and keep recording.
 
-Q: When did the blue F150 come in?
-A: Day 1: Blue Ford F150 — 2 visit(s) (09:32-09:32, 13:32-14:02). Day 2: Blue Ford F150 — 1 visit(s)
-   (09:32-10:02). Day 3: Blue Ford F150 — 2 visit(s) (09:02-09:32, 15:32-15:32).
+Q: why was this raised?        (asked on incident I1-06)
+A: I1-06, north fence, from 01:34:
+   • 01:34 critical (rule R01, fence climbed or cut): Person in dark hoodie climbing the fence ... [D1-0442]
+   • 01:34 police and night guard called, approved by the operator at 01:34
+   • 01:34 drone held overhead with the spotlight, done automatically
+   My recommendation: Call the police and send the guard. ...
+   Morning verdict: real.
+
+Q: Did the blue Ford F150 come more than once?
+A: • Night 1: Blue Ford F150, 2 visits (09:32, 13:32-14:02)
+   • Night 2: Blue Ford F150, 1 visit (09:32-10:02)
+   • Night 3: Blue Ford F150, 2 visits (09:02-09:32, 15:32)
 ```
 
 The agent also writes the **one-sentence summary** of each night, short **spoken briefings** for the guard (read aloud in the browser), and **patrol advice** drawn from where and when confirmed incidents happened. One example: *"Add an extra pass over the north fence between 01:00 and 03:00 (intrusion; day 1)"*. It also always recommends randomising patrol start times, so the schedule can't be learned from outside the fence.
@@ -510,6 +518,10 @@ The agent also writes the **one-sentence summary** of each night, short **spoken
 `POST /api/try` replays every stored frame of that night up to the time you give, which rebuilds memory, known people and learned schedules. It then runs your frame through the same code. Type *"person in dark hoodie trying the gate lock"* at 02:14 on night 1, and it raises a CRITICAL attempted-entry alert that **links back to the 01:34 fence climb by the same person**.
 
 <img src="docs/screenshots/try.jpg" alt="Try your own frame: a typed frame raises a critical alert linked to an earlier incident" width="100%">
+
+### Operator commands are real
+
+On the Live page, **Look again**, **Hold** and **Return to dock** call `POST /api/command`. The server replays the night up to that exact second (memory, and the speaker warnings already played, so people who were warned off are gone), then the drone flies the look at 18 m with the spotlight. The simulated world says what the camera sees, and the frame goes through the same Watcher, Analyst and Dispatcher code. Hold over the main gate at 00:06 on night 1: the first frame still shows the man in the dark hoodie, the next two show an empty gate, because the warning at 00:05 made him leave. **Approve** records your decision on the incident and the agent confirms what it is doing.
 
 ---
 
@@ -608,7 +620,7 @@ flowchart LR
 
 ## The dashboard
 
-Plain HTML, CSS and JavaScript with no build step, served by FastAPI. MapLibre GL draws the satellite map (MapTiler).
+Plain HTML, CSS and JavaScript with no build step, served by FastAPI. The site map has two photo views of the same yard with the same pins: an oblique **Aerial** photo and a top-down **Satellite** photo (`web/media/aerial.json` holds the pin positions for each).
 
 | Page | What it shows |
 |---|---|
@@ -644,7 +656,7 @@ pip install -r requirements.txt
 
 python scripts/build.py          # run the 3 days → data/index.db, data/results.json, data/day{1,2,3}.SRT
 python scripts/experiments.py    # E1–E3 → data/experiments.json (~30 s)
-python -m pytest -q              # 27 tests
+python -m pytest -q              # 29 tests
 uvicorn app:app --port 8000      # dashboard at http://localhost:8000
 ```
 
@@ -656,12 +668,10 @@ Keys are read from environment variables. For local development, copy `.env.exam
 
 | Variable | Used for | Without it |
 |---|---|---|
-| `MAPTILER_API_KEY` | Satellite tiles (MapTiler `satellite-v4`) | A default browser key ships in `api/main.py` |
-| `MAPTILER_STYLE` | Another MapTiler map id | `satellite-v4` |
 | `GEMINI_API_KEY` | Gemini for Ask (tool calling), frame parsing (`Config(perceiver="gemini")`), summaries, real-clip captions | Offline router, parser and templates |
 | `GEMINI_MODEL` / `GEMINI_VISION_MODEL` | Model choice | `gemini-3.1-flash-lite` |
 
-The MapTiler key is a public browser key, because it appears in every tile URL. In the MapTiler dashboard, restrict it to `localhost` and your deployed domain. All Gemini calls go through one wrapper (`skysentry/llm.py`) that caches by request hash, uses a strict JSON schema for frame parsing, and returns `None` on any error so callers fall back to offline code.
+All Gemini calls go through one wrapper (`skysentry/llm.py`) that caches by request hash, uses a strict JSON schema for frame parsing, and returns `None` on any error so callers fall back to offline code.
 
 **Agent settings** (`Config` in `skysentry/pipeline.py`): `verification` (second looks), `memory`, `feedback`, `loiter_min=5`, `recheck_min=5`, `unclear_recheck_min=2`, `perceiver="parser" | "gemini"`. **Site settings** (`scenarios/site.yaml`): opening hours, sunset and sunrise, patrol interval, altitudes, route, zone positions and kinds, known vehicles.
 
@@ -683,7 +693,6 @@ The script samples a frame every few seconds and skips frames that barely change
 |---|---|---|
 | GET | `/api/health` | Status, days loaded, whether Gemini is available |
 | GET | `/api/overview` | Site, per-day summaries, scores and stats, recommendations, site memory, experiments, site geometry |
-| GET | `/api/config` | Browser settings (MapTiler key and style) |
 | GET | `/api/day/{d}` | Everything about one day: frames, alerts, incidents, entities, changes, actions, logs, verdicts |
 | GET | `/api/day/{d}/trace?start=&end=&kinds=` | The agent's message trace (Drone → Watcher → Analyst → Dispatcher → Operator) |
 | GET | `/api/frame/{id}` | One frame with its detections |
@@ -692,16 +701,17 @@ The script samples a frame every few seconds and skips frames that barely change
 | GET | `/api/telemetry/{d}.srt` | Raw DJI-format telemetry for a day |
 | POST | `/api/ask` | `{"question": "..."}` → answer, tool calls made, source (Gemini or offline) |
 | POST | `/api/try` | `{"day", "time", "zone", "text", "altitude"}` → the agent's reaction to your frame |
+| POST | `/api/command` | `{"day", "time": "HH:MM:SS", "zone", "command": "look" \| "hold" \| "dock"}` → the frames the drone took, new alerts and the agent trace |
 | GET | `/api/real_clip` | Results of `scripts/real_clip.py`, if it has been run |
 
-Interactive docs at `/docs` (FastAPI's Swagger UI). Live endpoints are limited to 20 requests a minute per IP for Ask and 30 for Try.
+Interactive docs at `/docs` (FastAPI's Swagger UI). Live endpoints are limited to 20 requests a minute per IP for Ask and 30 for Try and drone commands.
 
 ## Deploy
 
 **Vercel**
 
 1. Push this repository to GitHub and import it in Vercel. It detects FastAPI from `app.py`.
-2. Optionally add `GEMINI_API_KEY` (and your own `MAPTILER_API_KEY`) under *Project → Settings → Environment Variables*.
+2. Optionally add `GEMINI_API_KEY` under *Project → Settings → Environment Variables*.
 3. Deploy. `vercel.json` bundles `data/`, `scenarios/` and `web/` with the function. `.vercelignore` leaves out tests and scripts.
 
 Any ASGI host works the same way: `uvicorn app:app --host 0.0.0.0 --port $PORT`.
@@ -710,7 +720,7 @@ Any ASGI host works the same way: `uvicorn app:app --host 0.0.0.0 --port $PORT`.
 
 ## Tests
 
-`python -m pytest -q` runs **27 behaviour tests** in about 2 seconds.
+`python -m pytest -q` runs **29 behaviour tests** in about 2 seconds.
 
 | Area | Tests |
 |---|---|
@@ -730,7 +740,7 @@ Any ASGI host works the same way: `uvicorn app:app --host 0.0.0.0 --port $PORT`.
 skysentry-ai/
 ├── app.py                      # ASGI entry point (uvicorn app:app / Vercel)
 ├── api/
-│   └── main.py                 # FastAPI: read endpoints, /api/ask, /api/try, static dashboard
+│   └── main.py                 # FastAPI: read endpoints, /api/ask, /api/try, /api/command, static dashboard
 ├── skysentry/                  # the agent
 │   ├── world.py                # simulated yard that reacts to the drone (talk-downs, second looks, wind, battery)
 │   ├── telemetry.py            # DJI SRT write + parse, lat/lon ↔ metres, nearest zone
@@ -757,8 +767,8 @@ skysentry-ai/
 │   ├── prepare_media.py        # stock footage → web/media (720p clips, stills, YOLOX boxes)
 │   └── detect.py               # YOLOX-M ONNX detector used by prepare_media
 ├── data/                       # built outputs (index.db, results.json, experiments, SRT telemetry)
-├── tests/test_agent.py         # 27 behaviour tests
-├── web/                        # dashboard: index.html, app.js, style.css, media/, vendor/ (MapLibre)
+├── tests/test_agent.py         # 29 behaviour tests
+├── web/                        # dashboard: index.html, app.js, style.css, media/
 └── docs/screenshots/
 ```
 
@@ -785,7 +795,7 @@ About 2,000 lines of Python for the agent and API, and 1,100 lines of JavaScript
 
 ## What is real and what is simulated
 
-**Real:** all the agent code, rules, memory, index, tests and experiments · the DJI SRT telemetry format and parser · the satellite map (MapTiler) · the warehouse park's outline, buildings and access road in Chakan, Pune (OpenStreetMap) · the drone footage and photos (stock, see credits) · the detection boxes on them (YOLOX-M, run offline) · Gemini integration (tool calling, JSON-schema parsing, vision captions) when a key is set.
+**Real:** all the agent code, rules, memory, index, tests and experiments · the DJI SRT telemetry format and parser · the warehouse park's outline, buildings and access road in Chakan, Pune (OpenStreetMap) · the drone footage and photos (stock, see credits) · the detection boxes on them (YOLOX-M, run offline) · Gemini integration (tool calling, JSON-schema parsing, vision captions) when a key is set.
 
 **Simulated:** the yard's name, its people and events · the drone's flights and telemetry values · the frame descriptions the agent reads (the brief asks for text descriptions) · the operator's approvals and verdicts. The thermal view of RGB footage is a false-colour filter, and the dashboard labels it as one. Stock footage is chosen to match each frame: a frame about a person always shows real people, and a frame about a vehicle shows real vehicles.
 
@@ -802,9 +812,9 @@ About 2,000 lines of Python for the agent and API, and 1,100 lines of JavaScript
 ## Credits and license
 
 - **Footage:** Pexels videos [13450403](https://www.pexels.com/video/13450403/), [20654633](https://www.pexels.com/video/20654633/), [14294644](https://www.pexels.com/video/14294644/); photos by Marcin Jozwiak ([2804929](https://www.pexels.com/photo/2804929/)) and [35501715](https://www.pexels.com/photo/35501715/). Pexels License.
-- **Map:** © MapTiler © OpenStreetMap contributors. Yard outline and buildings: OpenStreetMap contributors (ODbL).
-- **Libraries:** MapLibre GL JS (BSD-3-Clause), YOLOX by Megvii (Apache-2.0, used offline, not shipped), FastAPI, PyYAML, google-genai.
-- **Placeholders to replace before commercial use:** the aerial site photo (`web/media/aerial.jpg`, a Getty Images preview) and the thermal fence photos (`web/media/stills/fence*.jpg`, source not recorded) are illustrative stand-ins and are not licensed for redistribution. If you swap the aerial photo, update the zone pixel positions in `web/media/aerial.json`.
+- **Map:** yard outline and buildings used for GPS: OpenStreetMap contributors (ODbL).
+- **Libraries:** YOLOX by Megvii (Apache-2.0, used offline, not shipped), FastAPI, PyYAML, google-genai.
+- **Placeholders to replace before commercial use:** the two site photos (`web/media/aerial.jpg` and `web/media/topdown.jpg`) and the thermal fence photos (`web/media/stills/fence*.jpg`) were supplied without a recorded source, so confirm their licence before any commercial use. If you swap a site photo, update its zone pixel positions in `web/media/aerial.json`.
 - Every media source and licence is also listed in the dashboard under *Under the hood → Media & sources* and in `web/media/manifest.json`.
 
 Code and original assets: [MIT License](LICENSE) © 2026 Sanidhya Jindal.

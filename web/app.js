@@ -2,7 +2,7 @@
    Pages: Live · Incidents · Search · Report · Under the hood. Data comes from the FastAPI backend;
    footage is stock video standing in for the drone camera (see Under the hood › Media & sources). */
 "use strict";
-const S = { ov: null, cfg: null, man: null, days: {}, day: 1, page: null, sub: null, t: {}, ir: "auto", cam: "video", maps: [], cleanup: [], styleUrl: undefined, chat: [], q: { object: "person" }, verdicts: {} };
+const S = { ov: null, man: null, days: {}, day: 1, page: null, sub: null, t: {}, ir: "auto", cam: "video", cleanup: [], chat: [], q: { object: "person" }, verdicts: {} };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -43,7 +43,8 @@ const ICON = {
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 2600); }
 function speak(text) {
   if (!("speechSynthesis" in window)) return toast("This browser can't speak.");
-  speechSynthesis.cancel();
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); return toast("Stopped reading."); }
+  toast("Reading aloud. Press again to stop.");
   const u = new SpeechSynthesisUtterance(text.replace(/\[D\d-\d{4}\]/g, ""));
   u.rate = 1.03; speechSynthesis.speak(u);
 }
@@ -75,6 +76,13 @@ function irOn(f, scene, override) {
   const night = f ? (f.night ?? isNight(f.t)) : false;
   return night && !scene?.night;                 // real night footage stays as it is
 }
+// a thermal-only picture has no colour version: in RGB mode show it as a low-light black-and-white camera would
+const grayOn = (f, scene, override) => !!scene?.ir_native && (override || S.ir) === "rgb";
+function camLabel(f, scene, override) {
+  if (grayOn(f, scene, override)) return "Night RGB (sim.)";
+  if (scene?.ir_native) return "Thermal";
+  return irOn(f, scene, override) ? "Thermal (sim.)" : (f.night ?? isNight(f.t)) ? "Night RGB" : "RGB";
+}
 const thumbFor = (f) => { const { scene } = sceneFor(f); return { src: scene.thumb, ir: irOn(f, scene) }; };
 
 class MediaView {
@@ -85,9 +93,9 @@ class MediaView {
     this.nat = null; this.tracks = null; this.raf = null; this.cur = null;
     this.ro = new ResizeObserver(() => this.layout()); this.ro.observe(el);
   }
-  still(scene, { ir = false, kb = false, focus = false } = {}) {
+  still(scene, { ir = false, gray = false, kb = false, focus = false } = {}) {
     const key = "s:" + scene.src + (focus ? ":f" : "");
-    this.el.classList.toggle("ir", ir);
+    this.el.classList.toggle("ir", ir); this.el.classList.toggle("gray", gray);
     if (this.cur === key) return;
     this.setFocus(focus ? scene.boxes.filter((b) => b.label === "person").map((b) => b.box) : []);
     this.stopClip(); this.cur = key;
@@ -98,7 +106,7 @@ class MediaView {
   }
   clip(id, { ir = false, focus = false } = {}) {
     const c = S.man.clips[id], key = "c:" + id + (focus ? ":f" : "");
-    this.el.classList.toggle("ir", ir);
+    this.el.classList.toggle("ir", ir); this.el.classList.remove("gray");
     if (this.cur === key) return;
     this.setFocus(focus ? c.tracks.filter((t) => t.label === "person").flatMap((t) => t.pts.map((p) => p.slice(1))) : []);
     this.stopClip(); this.cur = key;
@@ -147,93 +155,10 @@ class MediaView {
   destroy() { this.stopClip(); this.ro.disconnect(); }
 }
 function showFrame(mv, f, irMode) {
-  const sc = sceneFor(f); mv.still(sc.scene, { ir: irOn(f, sc.scene, irMode), focus: sc.focus }); return sc;
+  const sc = sceneFor(f); mv.still(sc.scene, { ir: irOn(f, sc.scene, irMode), gray: grayOn(f, sc.scene, irMode), focus: sc.focus }); return sc;
 }
 
-/* ================= map ================= */
-const FALLBACK_STYLE = { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#0c1117" } }] };
-async function styleUrl() {
-  if (S.styleUrl !== undefined) return S.styleUrl;
-  S.styleUrl = null;
-  const k = S.cfg?.maptiler_key;
-  if (!k) return null;
-  for (const id of [...new Set([S.cfg.map_style || "satellite-v4", "satellite", "hybrid"])]) {
-    const u = `https://api.maptiler.com/maps/${id}/style.json?key=${encodeURIComponent(k)}`;
-    try { const r = await fetch(u); if (r.ok) { S.styleUrl = u; break; } } catch (e) { /* offline */ }
-  }
-  return S.styleUrl;
-}
-const LABEL_SIDE = { main_gate: "left", west_fence: "left", office: "left", fuel_tank: "bottom", parking: "right", loading_bay: "right" };
 const zoneLL = (z) => S.ov.geo.zones[z] || S.ov.geo.center;
-function siteBounds() {
-  const c = S.ov.geo.perimeter.geometry.coordinates[0];
-  return [[Math.min(...c.map((p) => p[0])), Math.min(...c.map((p) => p[1]))], [Math.max(...c.map((p) => p[0])), Math.max(...c.map((p) => p[1]))]];
-}
-async function makeMap(el, { compact = false, labels = true, onIncident } = {}) {
-  const geo = S.ov.geo, url = await styleUrl();
-  if (typeof maplibregl === "undefined") { el.innerHTML = '<div class="map-note">Map library failed to load.</div>'; return null; }
-  const map = new maplibregl.Map({ container: el, style: url || FALLBACK_STYLE, bounds: siteBounds(), fitBoundsOptions: { padding: compact ? 18 : 46 },
-    minZoom: 12, maxZoom: 19.4, attributionControl: false, dragRotate: false, pitchWithRotate: false, renderWorldCopies: false });
-  map.touchZoomRotate.disableRotation();
-  map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Yard outline © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · yard, events and drone simulated' }), "bottom-right");
-  if (!compact) map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-  const host = el.parentElement;
-  if (url) host.insertAdjacentHTML("beforeend", `<a class="mt-logo" href="https://www.maptiler.com" target="_blank" rel="noopener"><img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler logo"></a>`);
-  else host.insertAdjacentHTML("beforeend", S.cfg?.maptiler_key ? `<div class="map-note">Satellite imagery could not load.<br><span class="muted">Check the network and the MapTiler key's allowed domains. Overlays still show.</span></div>` : `<div class="map-note">Satellite imagery needs a MapTiler key.<br><span class="muted">Set <span class="mono">MAPTILER_API_KEY</span> (see <span class="mono">.env.example</span>). Overlays still show.</span></div>`);
-  let tileErr = 0;
-  map.on("error", (e) => { if (++tileErr === 6 && url) host.insertAdjacentHTML("beforeend", `<div class="map-note">Satellite tiles are not loading.<br><span class="muted">Check the MapTiler key and its allowed domains.</span></div>`); });
-  map.on("load", () => {
-    const fc = (feats) => ({ type: "FeatureCollection", features: feats });
-    map.addSource("perimeter", { type: "geojson", data: geo.perimeter });
-    map.addSource("buildings", { type: "geojson", data: fc(geo.buildings) });
-    map.addSource("road", { type: "geojson", data: geo.access_road });
-    const route = ["dock", ...S.ov.site.patrol.route, "dock"].map(zoneLL);
-    map.addSource("route", { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: route } } });
-    map.addLayer({ id: "perim-fill", type: "fill", source: "perimeter", paint: { "fill-color": "#60A5FA", "fill-opacity": 0.06 } });
-    map.addLayer({ id: "perim-glow", type: "line", source: "perimeter", paint: { "line-color": "#60A5FA", "line-width": 7, "line-opacity": 0.16, "line-blur": 3 } });
-    map.addLayer({ id: "perim", type: "line", source: "perimeter", paint: { "line-color": "#FFFFFF", "line-width": 2, "line-dasharray": [3, 1.6] } });
-    map.addLayer({ id: "bld", type: "line", source: "buildings", paint: { "line-color": "#ffffff", "line-width": 1.1, "line-opacity": 0.55 } });
-    map.addLayer({ id: "road", type: "line", source: "road", paint: { "line-color": "#f6b544", "line-width": 1.6, "line-opacity": 0.7, "line-dasharray": [2, 2] } });
-    map.addLayer({ id: "route", type: "line", source: "route", paint: { "line-color": "#67E8F9", "line-width": 1.4, "line-opacity": 0.75, "line-dasharray": [1, 2.2] } });
-  });
-  const mk = (html, ll, anchor = "center") => { const d = document.createElement("div"); d.innerHTML = html; const m = new maplibregl.Marker({ element: d.firstElementChild, anchor }).setLngLat(ll).addTo(map); return m; };
-  if (labels) {
-    for (const [z, ll] of Object.entries(geo.zones)) {
-      if (z === "dock") continue;
-      const k = S.ov.site.zones[z]?.kind || "internal", side = LABEL_SIDE[z] || "right";
-      mk(`<div class="zm ${k} ${side}" title="${esc(zname(z))}"><i></i><span>${esc(cap(zname(z)))}</span></div>`, ll, { right: "left", left: "right", top: "bottom", bottom: "top" }[side]);
-    }
-    for (const b of geo.buildings) {
-      const c = b.geometry.coordinates[0].slice(0, -1), ll = [c.reduce((a, p) => a + p[0], 0) / c.length, c.reduce((a, p) => a + p[1], 0) / c.length];
-      mk(`<div class="bm">${esc(b.properties.name)}</div>`, ll);
-    }
-  }
-  const box = map.getContainer();
-  const lbl = () => { const zm = map.getZoom(); box.classList.toggle("nolabels", zm < (compact ? 15.6 : 14.9)); box.classList.toggle("nobld", zm < 16.9); };
-  map.on("zoom", lbl); lbl();
-  const dockM = mk(`<div class="zm entry" title="Drone dock"><i style="background:#0b1f1d;border-color:#60A5FA"></i><span>Dock</span></div>`, zoneLL("dock"), "left");
-  let drone = null, incs = [];
-  const api_ = {
-    map,
-    drone(z, show = true) {
-      if (!show) { if (drone) { drone.remove(); drone = null; } return; }
-      if (!drone) drone = mk(`<div class="dm"><span class="halo"></span><span class="core">${ICON.drone}</span></div>`, zoneLL(z));
-      drone.setLngLat(zoneLL(z));
-    },
-    incidents(list) {
-      incs.forEach((m) => m.remove());
-      incs = list.map((a) => {
-        const m = mk(`<div class="im ${a.severity}${a.old ? " old" : ""}" title="${esc(a.time + " · " + firstSentence(a.message))}"><span class="p"></span><span class="c">!</span></div>`, zoneLL(a.zone));
-        if (onIncident) m.getElement().onclick = (e) => { e.stopPropagation(); onIncident(a); };
-        return m;
-      });
-    },
-    focus(z, zoom = 17.6) { map.easeTo({ center: zoneLL(z), zoom, duration: 700 }); },
-    fit() { map.fitBounds(siteBounds(), { padding: compact ? 18 : 46, duration: 600 }); },
-  };
-  S.maps.push(map);
-  return api_;
-}
 
 Object.assign(ICON, {
   spark: '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
@@ -265,30 +190,14 @@ function listen(onText) {
   const r = new SR(); r.lang = "en-IN"; r.onresult = (e) => onText(e.results[0][0].transcript); r.start(); toast("Listening…");
 }
 
-/* ================= aerial site view (default map) ================= */
+/* ================= site map: oblique aerial photo or top-down photo, same pins on both ================= */
+const VIEW = (v) => S.aer.views[v];
 class Aerial {
   constructor(el, opt = {}) {
-    this.el = el; this.o = { controls: true, labels: true, route: true, fence: true, toggle: true, ...opt };
-    const A = S.aer; this.W = A.size[0]; this.H = A.size[1];
-    this.fx = (opt.focus || A.focus)[0]; this.fy = (opt.focus || A.focus)[1]; this.z = opt.zoom || 1;
-    const pts = (arr) => arr.map((p) => p.join(",")).join(" ");
-    const route = ["dock", ...S.ov.site.patrol.route, "dock"].map((z) => A.zones[z]).filter(Boolean);
+    this.el = el; this.o = { controls: true, labels: true, route: true, fence: true, toggle: true, view: "aerial", ...opt };
+    this.v = this.o.view; this.last = null;
     el.classList.add("aerial");
-    el.innerHTML = `<div class="aer-layer"><img src="/static/media/aerial.jpg" alt="Aerial view of the site" draggable="false"><div class="aer-shade"></div>
-      <svg viewBox="0 0 ${this.W} ${this.H}" preserveAspectRatio="none" aria-hidden="true">
-        ${this.o.fence ? `<polyline class="fence" points="${pts(A.fence)}"/><polyline class="fence" points="${pts(A.west_fence)}"/>` : ""}
-        ${this.o.route ? `<polyline class="route" points="${pts(route)}"/>` : ""}<g class="links"></g></svg>
-      <div class="aer-pins"></div><div class="aer-dyn"></div></div>
-      ${this.o.controls ? `<div class="aer-ctl"><div class="stackbtn"><button data-z="1" aria-label="Zoom in">${ICON.plus}</button><button data-z="-1" aria-label="Zoom out">${ICON.minus}</button></div>
-        <button class="round" aria-label="North up" title="North up"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="none" stroke="#D0D5DD"/><path d="M15 3l4 12h-8z" fill="#D92D20"/><path d="M15 27l4-12h-8z" fill="#667085"/></svg></button>
-        <button class="single" data-fit aria-label="Show the whole site" title="Show the whole site">${ICON.target}</button></div>` : ""}
-      ${this.o.toggle ? `<div class="aer-mode" role="group" aria-label="Map type"><button class="on" data-m="aerial">Aerial</button><button data-m="sat">Satellite</button></div>` : ""}
-      <div class="aer-credit">${esc(A.credit.split(".")[0])}</div>`;
-    this.layer = $(".aer-layer", el); this.pinsEl = $(".aer-pins", el); this.dyn = $(".aer-dyn", el);
-    if (this.o.labels) this.labels(this.o.labels === true ? null : this.o.labels);
     this.ro = new ResizeObserver(() => this.layout()); this.ro.observe(el);
-    $$(".aer-ctl [data-z]", el).forEach((b) => (b.onclick = () => { this.z = Math.max(1, Math.min(2.6, this.z * (+b.dataset.z > 0 ? 1.3 : 1 / 1.3))); this.layout(); }));
-    const fit = $(".aer-ctl [data-fit]", el); if (fit) fit.onclick = () => { this.z = 1; [this.fx, this.fy] = A.focus; this.layout(); };
     // drag to pan, wheel to zoom
     el.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button,.pin,.aer-mode,.inc")) return;
@@ -296,9 +205,32 @@ class Aerial {
       el.onpointermove = (ev) => { this.fx = fx - (ev.clientX - sx) / this.s; this.fy = fy - (ev.clientY - sy) / this.s; this.layout(); };
       el.onpointerup = () => { el.onpointermove = null; el.classList.remove("dragging"); };
     });
-    el.addEventListener("wheel", (e) => { if (!this.o.controls) return; e.preventDefault(); this.z = Math.max(1, Math.min(2.6, this.z * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); this.layout(); }, { passive: false });
+    el.addEventListener("wheel", (e) => { if (!this.o.controls) return; e.preventDefault(); this.z = Math.max(1, Math.min(3, this.z * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); this.layout(); }, { passive: false });
+    this.build();
+  }
+  get A() { return VIEW(this.v); }
+  build() {
+    const A = this.A, el = this.el; this.W = A.size[0]; this.H = A.size[1];
+    const f = this.o.focusZone ? A.zones[this.o.focusZone] : A.focus;
+    [this.fx, this.fy] = f || A.focus; this.z = this.o.zoom || 1;
+    const pts = (arr) => arr.map((p) => p.join(",")).join(" ");
+    const route = ["dock", ...S.ov.site.patrol.route, "dock"].map((z) => A.zones[z]).filter(Boolean);
+    el.innerHTML = `<div class="aer-layer"><img src="${A.src}" alt="${this.v === "top" ? "Top-down" : "Aerial"} photo of the site" draggable="false"><div class="aer-shade"></div>
+      <svg viewBox="0 0 ${this.W} ${this.H}" preserveAspectRatio="none" aria-hidden="true">
+        ${this.o.fence ? `<polyline class="fence" points="${pts(A.fence)}"/>` : ""}
+        ${this.o.route ? `<polyline class="route" points="${pts(route)}"/>` : ""}<g class="links"></g></svg>
+      <div class="aer-pins"></div><div class="aer-dyn"></div></div>
+      ${this.o.controls ? `<div class="aer-ctl"><div class="stackbtn"><button data-z="1" aria-label="Zoom in" title="Zoom in">${ICON.plus}</button><button data-z="-1" aria-label="Zoom out" title="Zoom out">${ICON.minus}</button></div>
+        <button class="single" data-fit aria-label="Show the whole site" title="Show the whole site">${ICON.target}</button></div>` : ""}
+      ${this.o.toggle ? `<div class="aer-mode" role="group" aria-label="Map type"><button class="${this.v === "aerial" ? "on" : ""}" data-m="aerial">Aerial</button><button class="${this.v === "top" ? "on" : ""}" data-m="top">Satellite</button></div>` : ""}
+      <div class="aer-credit">Photo: supplied by the author · pins illustrative</div>`;
+    this.layer = $(".aer-layer", el); this.pinsEl = $(".aer-pins", el); this.dyn = $(".aer-dyn", el);
+    if (this.o.labels) this.labels(this.o.labels === true ? null : this.o.labels);
+    $$(".aer-ctl [data-z]", el).forEach((b) => (b.onclick = () => { this.z = Math.max(1, Math.min(3, this.z * (+b.dataset.z > 0 ? 1.3 : 1 / 1.3))); this.layout(); }));
+    const fit = $(".aer-ctl [data-fit]", el); if (fit) fit.onclick = () => { this.z = 1; [this.fx, this.fy] = A.focus; this.layout(); };
     $$(".aer-mode button", el).forEach((b) => (b.onclick = () => this.mode(b.dataset.m)));
     this.layout();
+    if (this.last) this.render(this.last);
   }
   layout() {
     const W = this.el.clientWidth, H = this.el.clientHeight; if (!W || !H) return;
@@ -308,9 +240,9 @@ class Aerial {
     this.fx = (ox + W / 2) / s; this.fy = (oy + H / 2) / s;
     this.layer.style.cssText = `width:${dw}px;height:${dh}px;transform:translate(${-ox}px,${-oy}px)`;
   }
-  at(z) { const p = S.aer.zones[z]; return p ? `left:${(p[0] / this.W) * 100}%;top:${(p[1] / this.H) * 100}%` : "display:none"; }
+  at(z) { const p = this.A.zones[z]; return p ? `left:${(p[0] / this.W) * 100}%;top:${(p[1] / this.H) * 100}%` : "display:none"; }
   labels(only) {
-    const zs = Object.keys(S.aer.zones).filter((z) => z !== "dock" && (!only || only.includes(z)));
+    const zs = Object.keys(this.A.zones).filter((z) => z !== "dock" && (!only || only.includes(z)));
     this.pinsEl.innerHTML = zs.map((z) => `<div class="pin lbl" data-z="${z}" style="${this.at(z)}"><i></i><span>${esc(cap(zname(z)))}</span></div>`).join("")
       + `<div class="pin dock" style="${this.at("dock")}" title="Drone dock">${ICON.home}</div>`;
   }
@@ -321,26 +253,18 @@ class Aerial {
       const card = a.label ? `<div class="icard ${a.severity}"><b>${esc(a.label)}</b><span>${esc(a.sub || "")}</span></div>` : "";
       h += `<div class="inc ${a.severity}${a.old ? " old" : ""}" style="${this.at(a.zone)}" data-inc="${a.incident_id || ""}" title="${esc(a.title || a.label || "")}"><span class="ring"></span><span class="dot">!</span>${card}</div>`;
     }
-    if (counts) for (const [z, n] of Object.entries(counts)) h += `<button class="count${counts._hot === z ? " hot" : ""}" data-z="${z}" style="${this.at(z)}"><b>${n}</b><span>${esc(cap(zname(z)))}</span></button>`;
+    if (counts) for (const [z, n] of Object.entries(counts)) if (z !== "_hot") h += `<button class="count${counts._hot === z ? " hot" : ""}" data-z="${z}" style="${this.at(z)}"><b>${n}</b><span>${esc(cap(zname(z)))}</span></button>`;
     if (drone) h += `<div class="dronepin" style="${this.at(drone)}"><span class="core">${ICON.drone}</span>${droneLabel ? `<div class="dlabel">${droneLabel}</div>` : ""}</div>`;
     this.dyn.innerHTML = h;
     this.hideLabels([...incidents.map((a) => a.zone), ...(counts ? Object.keys(counts) : [])]);
     const g = $("svg .links", this.layer);
-    if (link) { const [p, q] = [S.aer.zones[link[0]], S.aer.zones[link[1]]]; g.innerHTML = `<path class="link" d="M${p[0]},${p[1]} Q${(p[0] + q[0]) / 2 - 40},${(p[1] + q[1]) / 2 - 30} ${q[0]},${q[1]}"/>`; } else g.innerHTML = "";
+    if (link) { const [p, q] = [this.A.zones[link[0]], this.A.zones[link[1]]]; g.innerHTML = p && q ? `<path class="link" d="M${p[0]},${p[1]} Q${(p[0] + q[0]) / 2 - 60},${(p[1] + q[1]) / 2 - 50} ${q[0]},${q[1]}"/>` : ""; } else g.innerHTML = "";
     if (this.o.onIncident) $$(".inc", this.dyn).forEach((el) => (el.onclick = () => el.dataset.inc && this.o.onIncident(el.dataset.inc)));
     if (this.o.onZone) $$(".count", this.dyn).forEach((el) => (el.onclick = () => this.o.onZone(el.dataset.z)));
   }
-  async mode(m) {
-    $$(".aer-mode button", this.el).forEach((b) => b.classList.toggle("on", b.dataset.m === m));
-    $(".sat-host", this.el)?.remove();
-    if (m !== "sat") return;
-    const host = document.createElement("div"); host.className = "sat-host"; host.innerHTML = '<div class="map"></div>';
-    this.el.insertBefore(host, $(".aer-mode", this.el));
-    this.sat = await makeMap($(".map", host), { onIncident: this.o.onIncident ? (a) => this.o.onIncident(a.incident_id) : null });
-    if (this.sat && this.last) { this.sat.incidents(this.last.incidents || []); if (this.last.drone) this.sat.drone(this.last.drone); }
-  }
-  update(args) { this.last = args; this.render(args); if (this.sat && $(".sat-host", this.el)) { this.sat.incidents(args.incidents || []); if (args.drone) this.sat.drone(args.drone); } }
-  focusZone(z, zoom = 1.6) { const p = S.aer.zones[z]; if (!p) return; [this.fx, this.fy] = p; this.z = zoom; this.layout(); }
+  mode(m) { if (m === this.v || !S.aer.views[m]) return; this.v = m; this.o.focusZone = null; this.build(); }
+  update(args) { this.last = args; this.render(args); }
+  focusZone(z, zoom = 1.6) { const p = this.A.zones[z]; if (!p) return; [this.fx, this.fy] = p; this.z = zoom; this.layout(); }
   destroy() { this.ro.disconnect(); }
 }
 
@@ -349,7 +273,6 @@ const PAGES = { live: pageLive, incidents: pageIncidents, search: pageSearch, re
 const CRUMBS = { live: ["Live"], incidents: ["Incidents"], search: ["Search"], report: ["Reports", "Night report"], hood: ["Under the hood"] };
 function cleanup() {
   S.cleanup.forEach((f) => { try { f(); } catch (e) { /* ignore */ } }); S.cleanup = [];
-  S.maps.forEach((m) => { try { m.remove(); } catch (e) { /* ignore */ } }); S.maps = [];
   if (S.live?.timer) clearInterval(S.live.timer); S.live = null;
   speechSynthesis?.cancel?.();
 }
@@ -391,7 +314,7 @@ function chatHtml(list) {
 async function askAgent(q, ctx = "") {
   const r = await post("/api/ask", { question: q + ctx });
   const ids = [...new Set((r.answer.match(/D\d-\d{4}/g) || []))];
-  return { q, a: r.answer, ids, tools: r.tool_calls, src: r.source, html: esc(r.answer).replace(/\[?(D\d-\d{4})\]?/g, `<a data-f="$1">$1</a>`) };
+  return { q, a: r.answer, ids, tools: r.tool_calls, src: r.source, html: esc(r.answer).replace(/\[?(D\d-\d{4})\]?/g, `<a data-f="$1">$1</a>`).replace(/\n/g, "<br>") };
 }
 const bindFrameLinks = (root) => $$("[data-f]", root).forEach((b) => (b.onclick = (e) => { e.preventDefault(); openFrame(b.dataset.f); }));
 
@@ -490,13 +413,41 @@ async function pageLive() {
   </div>`;
   const L = (S.live = { D, t: t0, timer: null, qKey: null, lastFrame: null, alertsSeen: D.alerts.filter((a) => a.t <= t0).length, chat: S.liveChat || (S.liveChat = []) });
   const mv = new MediaView($("#cam")); S.cleanup.push(() => mv.destroy());
-  const M = new Aerial($("#aer"), { focus: [306, 285], labels: ["warehouse", "loading_bay", "parking", "office", "storage_yard", "fuel_tank", "main_gate", "north_fence"], onIncident: (id) => go(`incidents/${id}`) });
+  const M = new Aerial($("#aer"), { labels: ["warehouse", "loading_bay", "parking", "office", "storage_yard", "fuel_tank", "main_gate", "north_fence"], onIncident: (id) => go(`incidents/${id}`) });
   S.cleanup.push(() => M.destroy());
-  bindSeg("seg-ir", (v) => { S.ir = v; L.lastFrame = null; render(); });
+  bindSeg("seg-ir", (v) => { S.ir = v; L.lastFrame = null; render(); toast(v === "auto" ? "Auto: thermal at night, colour by day." : v === "rgb" ? "RGB camera." : "Thermal camera."); });
   const camBtn = () => { $("#cam-mode").innerHTML = S.cam === "video" ? ICON.pause : ICON.play; $("#cam-mode").title = S.cam === "video" ? "Showing video · switch to keyframe" : "Showing keyframe · switch to video"; };
-  camBtn(); $("#cam-mode").onclick = () => { S.cam = S.cam === "video" ? "frame" : "video"; camBtn(); L.lastFrame = null; render(); };
-  const sim = (what) => toast(`${what}: sent to the Dispatcher (simulated in this replay).`);
-  $("#act-look").onclick = () => sim("Second look"); $("#act-hold").onclick = () => sim("Hold position"); $("#act-dock").onclick = () => sim("Return to dock");
+  camBtn(); $("#cam-mode").onclick = () => { S.cam = S.cam === "video" ? "frame" : "video"; camBtn(); L.lastFrame = null; L.op = null; render(); if (S.cam === "video" && !L.hasClip) toast("No video for this spot. Showing the keyframe; video plays where a clip exists."); };
+  // operator commands: the server replays the night to this moment and really flies the look through the agent
+  L.approved = {}; L.op = null; L.docked = null;
+  const actKey = (x) => x.incident_id + ":" + x.kind;
+  const say = (html) => { L.chat.push({ who: "agent", html }); drawChat(); };
+  async function command(cmd) {
+    if (L.busy) return;
+    stopPlay();
+    const zone = L.target || "main_gate", zn = zname(zone), btn = { look: "#act-look", hold: "#act-hold", dock: "#act-dock" }[cmd];
+    L.busy = true; $$(".cam-actions .btn").forEach((b) => (b.disabled = true)); $(btn).classList.add("busy");
+    try {
+      const r = await post("/api/command", { day: S.day, time: hhmmss(L.t), zone, command: cmd });
+      if (cmd === "dock") {
+        const nextP = frames.find((x) => x.t > L.t + 120 && x.mode !== "recheck");
+        L.op = null; L.docked = { from: L.t, until: nextP ? nextP.t - 30 : DAY_END };
+        say(`Returning to the dock from the ${esc(zn)}. ${nextP ? `The next patrol takes off at ${hhmm(nextP.t)}.` : "No more patrols tonight."}`);
+      } else {
+        L.docked = null; L.op = { cmd, frames: r.frames, k: 0 };
+        const last = r.frames[r.frames.length - 1], open = D.alerts.filter((a) => a.zone === zone && a.t <= L.t && L.t - a.t < 3600 && a.severity !== "INFO").pop();
+        const seen = r.frames.map((f) => `${f.time.slice(0, 5)}: ${esc(f.text.replace(/^[^:]+:[^.]+\.\s*/, "").replace(/\.$/, ""))}`);
+        const verdict = r.alerts.length ? r.alerts.map((a) => `<b>${esc(SEV_LABEL[a.severity] || a.severity)}:</b> ${esc(a.message)} ${esc(a.recommendation)}`).join("<br>")
+          : open ? `No new alert: this is still incident ${open.incident_id} (${esc(kindName(open.kind).toLowerCase())}).` : "Nothing that breaks a rule. No alert.";
+        say(`${cmd === "hold" ? "Held over" : "Second look at"} the ${esc(zn)}, ${last.alt} m with the spotlight${r.frames.length > 1 ? `, ${r.frames.length} frames` : ""}:<br>${seen.join("<br>")}<br>${verdict}`);
+        if (r.frames.length > 1) { clearInterval(L.opTimer); L.opTimer = setInterval(() => { if (!L.op || L.op.k >= L.op.frames.length - 1) return clearInterval(L.opTimer); L.op.k++; render(); }, 1600); }
+      }
+      L.lastFrame = null; render();
+    } catch (e) { toast("The drone could not take that command: " + e.message); }
+    finally { L.busy = false; $$(".cam-actions .btn").forEach((b) => (b.disabled = false)); $(btn).classList.remove("busy"); }
+  }
+  $("#act-look").onclick = () => command("look"); $("#act-hold").onclick = () => command("hold"); $("#act-dock").onclick = () => command("dock");
+  S.cleanup.push(() => clearInterval(L.opTimer));
   const frames = D.frames;
   const at = (t) => { let lo = 0, hi = frames.length - 1, i = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (frames[m].t <= t) { i = m; lo = m + 1; } else hi = m - 1; } return i; };
   const actionsBy = {}; D.actions.forEach((a) => (actionsBy[a.incident_id] ||= []).push(a));
@@ -505,7 +456,7 @@ async function pageLive() {
   $("#chatf").onsubmit = async (e) => {
     e.preventDefault(); const q = $("#chatq").value.trim(); if (!q) return; $("#chatq").value = "";
     L.chat.push({ who: "me", text: q }, { who: "agent", text: "Thinking…" }); drawChat();
-    try { const r = await askAgent(q, ` (night ${S.day})`); L.chat[L.chat.length - 1] = { who: "agent", html: r.html, text: r.a }; } catch (err) { L.chat[L.chat.length - 1] = { who: "agent", text: "Error: " + err.message }; }
+    try { const r = await askAgent(q, ` (night ${S.day}, now ${hhmm(L.t)})`); L.chat[L.chat.length - 1] = { who: "agent", html: r.html, text: r.a }; } catch (err) { L.chat[L.chat.length - 1] = { who: "agent", text: "Error: " + err.message }; }
     drawChat();
   };
   function drawChat() { const c = $("#chat"); if (!c) return; c.innerHTML = `<div class="bubble liveline" id="agent-line">${L.line || ""}</div>` + chatHtml(L.chat.slice(-4)); bindFrameLinks(c); c.scrollTop = c.scrollHeight; }
@@ -513,29 +464,32 @@ async function pageLive() {
 
   function render() {
     const t = L.t; S.t[S.day] = t;
-    const i = at(t), f = i >= 0 ? frames[i] : null, nextF = frames[i + 1];
-    const flying = f && t - f.t < 60;
+    const i = at(t), nextF = frames[i + 1];
+    if (L.docked && (t < L.docked.from || t >= L.docked.until)) L.docked = null;
+    let f = i >= 0 ? frames[i] : null, flying = f && t - f.t < 60;
+    if (L.op) { f = L.op.frames[L.op.k]; flying = true; } else if (L.docked) flying = false;
     $("#tl-time").textContent = hhmmss(t); $("#head-t").textContent = hhmm(t);
     const hx = `calc(60px + (100% - 60px) * ${pct(t) / 100})`; $("#head").style.left = hx; $("#fut").style.left = hx;
     const z = flying ? f.zone : "dock";
     // camera
     $("#rec").classList.toggle("on", !!flying);
-    $("#cam-where").textContent = f ? (flying ? `${f.mode === "recheck" ? "Second look" : "Patrol"} · ${cap(f.zone_name)}` : `Docked · last frame ${hhmm(f.t)}`) : "Not flown yet";
+    $("#cam-where").textContent = f ? (flying ? `${f.mode === "operator" ? (L.op.cmd === "hold" ? "Holding (you)" : "Second look (you)") : f.mode === "recheck" ? "Second look" : "Patrol"} · ${cap(f.zone_name)}` : L.docked ? "Docked · by your command" : `Docked · last frame ${hhmm(f.t)}`) : "Not flown yet";
     const fkey = (f ? f.id : "none") + "|" + flying + "|" + S.ir + "|" + S.cam;
     if (f && fkey !== L.lastFrame) {
       L.lastFrame = fkey;
       const sc = sceneFor(f), ir = irOn(f, sc.scene);
       const usingClip = flying && S.cam === "video" && sc.clip;
-      if (usingClip) mv.clip(sc.clip, { ir: irOn(f, S.man.clips[sc.clip]), focus: sc.focus }); else mv.still(sc.scene, { ir, kb: flying, focus: sc.focus });
+      if (usingClip) mv.clip(sc.clip, { ir: irOn(f, S.man.clips[sc.clip]), focus: sc.focus }); else mv.still(sc.scene, { ir, gray: grayOn(f, sc.scene), kb: flying, focus: sc.focus });
+      L.hasClip = !!(flying && sc.clip);
       $("#cam").style.opacity = flying ? 1 : 0.6;
       const irShown = usingClip ? irOn(f, S.man.clips[sc.clip]) : ir;
       const hdg = headingTo(frames[i - 1], f);
-      mv.hud(`<div class="tl"><span class="chipx rec">${flying ? "● " + f.time.slice(0, 8) : "Idle"}</span><span class="chipx">${sc.scene.ir_native ? "Thermal" : irShown ? "Thermal (sim.)" : f.night ? "Night RGB" : "RGB"}</span>${f.mode === "recheck" ? `<span class="chipx look">Second look${f.spotlight ? " · light" : ""}</span>` : ""}</div>
+      mv.hud(`<div class="tl"><span class="chipx rec">${flying ? "● " + f.time.slice(0, 8) : "Idle"}</span><span class="chipx">${usingClip ? (irShown ? "Thermal (sim.)" : f.night ? "Night RGB" : "RGB") : camLabel(f, sc.scene)}</span>${f.mode === "recheck" || f.mode === "operator" ? `<span class="chipx look">${f.mode === "operator" ? (L.op.cmd === "hold" ? "You: hold" : "You: look again") : "Second look"}${f.spotlight ? " · light" : ""}</span>` : ""}</div>
         <div class="tr"><span class="chipx sim">Simulated feed</span></div>
         <div class="bl cap"><span class="chipx caption">${ICON.spark}<span>${esc(f.text)}</span></span></div>`);
-      const bg = $("#instr-bg"); bg.src = sc.scene.thumb || sc.scene.src; bg.className = irShown ? "ir" : "";
+      const bg = $("#instr-bg"); bg.src = sc.scene.thumb || sc.scene.src; bg.className = irShown ? "ir" : !usingClip && grayOn(f, sc.scene) ? "gray" : "";
       $("#instr-row").innerHTML = readout("Height", Math.round(f.alt), " m") + readout("Wind", f.wind, " m/s") + compass(hdg) + readout("Battery", f.battery, "%") + readout("GPS", `${f.lat.toFixed(4)}`, `, ${f.lon.toFixed(4)}`);
-      $("#cam-open").onclick = () => openFrame(f.id);
+      $("#cam-open").onclick = () => (f.mode === "operator" ? toast("This look was flown just now on your command. It is not part of the stored night, so it has no inspector page.") : openFrame(f.id));
     } else if (!f) { mv.hud(""); $("#instr-row").innerHTML = '<span class="muted-w">The drone has not flown yet tonight.</span>'; }
     // alerts and queue
     const seen = D.alerts.filter((a) => a.t <= t);
@@ -544,7 +498,7 @@ async function pageLive() {
     const latest = {}; seen.forEach((a) => { latest[a.incident_id] = a; });
     const items = Object.values(latest).filter((a) => !dismissed.has(a.incident_id)).filter((a) => a.severity !== "INFO" || t - a.t < 900).map((a) => {
       const acts = (actionsBy[a.incident_id] || []).filter((x) => x.t <= t);
-      const waiting = acts.find((x) => x.needs_approval && apprT(x) > t);
+      const waiting = acts.find((x) => x.needs_approval && apprT(x) > t && !L.approved[actKey(x)]);
       return { a, acts, waiting, old: t - a.t > 3600 };
     }).sort((x, y) => (x.old - y.old) || (!!y.waiting - !!x.waiting) || (SEVS.indexOf(y.a.severity) - SEVS.indexOf(x.a.severity)) || (y.a.t - x.a.t));
     const open = items.filter((x) => !x.old && x.a.severity !== "INFO");
@@ -565,10 +519,17 @@ async function pageLive() {
       $$("#qlist [data-inc]").forEach((el) => (el.onclick = (e) => { if (e.target.closest("button")) return; go(`incidents/${el.dataset.inc}`); }));
       $$("#qlist [data-open]").forEach((b) => (b.onclick = () => go(`incidents/${b.dataset.open}`)));
       $$("#qlist [data-dismiss]").forEach((b) => (b.onclick = () => { dismissed.add(b.dataset.dismiss); L.qKey = null; render(); toast("Dismissed from this view. It stays in the incident log."); }));
-      $$("#qlist [data-approve]").forEach((b) => (b.onclick = () => toast(`Approved. In this replay the operator approved at ${b.dataset.approve}.`)));
+      $$("#qlist [data-approve]").forEach((b) => (b.onclick = () => {
+        const k = b.dataset.approve, act = D.actions.find((x) => actKey(x) === k);
+        L.approved[k] = hhmm(L.t); L.qKey = null;
+        say(`Approved by you at ${hhmm(L.t)}. ${act.kind === "talk_down" ? `Playing the speaker warning at the ${esc(zname(act.zone))}.` : act.kind === "call" ? "Calling the police and the night guard. The drone stays overhead with the spotlight on." : esc(act.text)}`);
+        render();
+      }));
       $$("#qlist [data-say]").forEach((b) => (b.onclick = () => speak(D.alerts.find((a) => a.id === b.dataset.say).briefing)));
     }
     const fresh = items.find((x) => !x.old && x.a.severity !== "INFO");
+    L.target = fresh ? fresh.a.zone : f ? f.zone : "main_gate";
+    $("#act-look").title = `Second look at the ${zname(L.target)}`; $("#act-hold").title = `Hold over the ${zname(L.target)}`;
     const line = fresh ? esc(fresh.waiting ? `${firstSentence(fresh.a.message)} I'm asking before I ${fresh.waiting.kind === "talk_down" ? "play a speaker warning" : fresh.waiting.text.toLowerCase().replace(/\.$/, "")}.` : fresh.a.briefing.replace(/^(Critical|Warning|Emergency) alert\. /, ""))
       : flying ? `Patrolling. ${esc(cap(f.zone_name))} checked against its last look${nextF ? `; next frame ${hhmm(nextF.t)}` : ""}.` : `Quiet. Drone docked${nextF ? `, next patrol around ${hhmm(nextF.t)}` : ""}.`;
     if (line !== L.line) { L.line = line; drawChat(); }
@@ -579,7 +540,7 @@ async function pageLive() {
         <div class="lead-img">${th ? `<img class="${th.ir ? "ir" : ""}" src="${th.src}" alt="">` : ""}${sev(a.severity)}<span class="ltime">${a.time}</span></div>
         <div class="lead-body"><div class="ttl">${esc(firstSentence(a.message).replace(/, \d\d:\d\d\.$/, "."))}</div>${restSentences(a.message) ? `<div class="sub">${esc(restSentences(a.message))}</div>` : ""}
         ${doneActs ? `<div class="chips">${doneActs}</div>` : ""}
-        ${x.waiting ? `<div class="rec-line">${ICON.spark}Agent asks to ${esc(ACT_LABEL(x.waiting))}</div><button class="btn danger wide" data-approve="${x.waiting.approved_at || ""}">${ICON.check}Approve: ${esc(cap(ACT_LABEL(x.waiting)))}</button>`
+        ${x.waiting ? `<div class="rec-line">${ICON.spark}Agent asks to ${esc(ACT_LABEL(x.waiting))}</div><button class="btn danger wide" data-approve="${esc(actKey(x.waiting))}">${ICON.check}Approve: ${esc(cap(ACT_LABEL(x.waiting)))}</button>`
           : `<div class="rec-line">${ICON.spark}${esc(a.recommendation || "Agent is watching")}</div>`}
         <div class="row2"><button class="btn" data-open="${a.incident_id}">${ICON.right}Open</button><button class="btn" data-dismiss="${a.incident_id}">${ICON.x}Dismiss</button></div></div></article>`;
     }
@@ -590,14 +551,16 @@ async function pageLive() {
         <button class="icon-btn mini" data-say="${a.id}" title="Read the briefing aloud" aria-label="Read aloud">${ICON.speak}</button></article>`;
     }
   }
+  const stopPlay = () => stop();
   const stop = () => { clearInterval(L.timer); L.timer = null; $("#play").innerHTML = ICON.play; $("#play").setAttribute("aria-label", "Play"); };
   const playToggle = () => {
     if (L.timer) return stop();
     if (L.t >= DAY_END - 60) L.t = DAY_START;
+    L.op = null;
     $("#play").innerHTML = ICON.pause; $("#play").setAttribute("aria-label", "Pause");
     L.timer = setInterval(() => { L.t += +$("#speed").value / 10; if (L.t >= DAY_END) { L.t = DAY_END - 1; stop(); } render(); }, 100);
   };
-  const seek = (t) => { L.t = Math.max(DAY_START, Math.min(DAY_END - 1, t)); render(); };
+  const seek = (t) => { L.op = null; L.t = Math.max(DAY_START, Math.min(DAY_END - 1, t)); render(); };
   $("#play").onclick = playToggle;
   $("#next-alert").onclick = () => { const n = D.alerts.find((a) => a.t > L.t + 20 && a.severity !== "INFO"); if (n) seek(n.t); else toast("No more alerts this night."); };
   const track = $("#track .lanes");
@@ -716,12 +679,12 @@ async function pageIncidents(id) {
       pop.hidden = false;
       pop.innerHTML = `<button class="px" aria-label="Close">${ICON.x}</button><div class="crop${irOn(f, sc.scene, irMode) ? " ir" : ""}" style="${cropStyle(sc.scene, b.box)}"></div>
         <div class="ph"><b>${esc(cap(b.label))}</b><span>${Math.round(b.conf * 100)}%</span></div>
-        <button data-a="report">${ICON.report}Add to report</button><button data-a="similar">${ICON.search}Search similar</button><button data-a="watch">${ICON.eye}Add to watchlist</button>`;
+        <button data-a="report">${ICON.report}Add to report</button><button data-a="similar">${ICON.search}Search similar</button><button data-a="watch">${ICON.eye}Where else seen</button>`;
       $(".px", pop).onclick = () => (pop.hidden = true);
       $$("[data-a]", pop).forEach((x) => (x.onclick = () => {
         if (x.dataset.a === "report") { const kk = `as-report-${S.day}`, sel = new Set(local(kk, null) || []); sel.add(f.id); setLocal(kk, [...sel]); toast("Frame added to the report."); }
         else if (x.dataset.a === "similar") { S.q = { object: b.label, zone: "" }; go("search"); }
-        else toast(`${cap(b.label)} added to the watchlist (simulated).`);
+        else { const ent = D.entities.find((e) => e.id === inc.entity_id); S.pendingAsk = ent ? `Where was the ${ent.name.toLowerCase()} seen on night ${S.day}?` : `What happened at the ${zname(inc.zone)} on night ${S.day}?`; go("search"); }
       }));
     } else pop.hidden = true;
   };
@@ -743,7 +706,7 @@ async function pageIncidents(id) {
     try { const r = await askAgent(q, ` (about incident ${inc.id}, ${kindName(inc.kind)} at the ${zname(inc.zone)}, ${hhmm(inc.start)}, night ${S.day})`); $("#i-ans").innerHTML = `<div class="bubble me">${esc(q)}</div><div class="bubble">${r.html}</div>`; bindFrameLinks($("#i-ans")); }
     catch (err) { $("#i-ans").innerHTML = `<div class="bubble">Error: ${esc(err.message)}</div>`; }
   };
-  const IM = new Aerial($("#imap"), { controls: false, toggle: false, labels: [], route: false, focus: S.aer.zones[inc.zone], zoom: 1.3 });
+  const IM = new Aerial($("#imap"), { controls: false, toggle: false, labels: [], route: false, view: "top", focusZone: inc.zone, zoom: 1.5 });
   S.cleanup.push(() => IM.destroy());
   IM.update({ incidents: [{ ...last, label: kindName(inc.kind), sub: hhmm(inc.start) }, ...(linkInc ? [{ zone: linkInc.zone, severity: linkInc.severity, label: kindName(linkInc.kind), sub: hhmm(linkInc.start) }] : [])], link: linkInc ? [linkInc.zone, inc.zone] : null });
   try {
@@ -795,7 +758,7 @@ async function pageSearch() {
   $("#f-clear").onclick = () => { S.q = { object: "person" }; ["f-zone", "f-from", "f-to", "f-text"].forEach((id) => ($("#" + id).value = "")); drawChips(); runSearch(); };
   $("#askf").onsubmit = (e) => { e.preventDefault(); ask($("#askq").value); };
   $("#mic").onclick = () => listen((q) => { $("#askq").value = q; ask(q); });
-  S.smap = new Aerial($("#smap"), { controls: false, labels: [], route: false, fence: false, focus: [306, 320], onZone: (z) => { S.q.zone = S.q.zone === z ? "" : z; $("#f-zone").value = S.q.zone; runSearch(); } });
+  S.smap = new Aerial($("#smap"), { controls: false, labels: [], route: false, fence: false, view: "top", onZone: (z) => { S.q.zone = S.q.zone === z ? "" : z; $("#f-zone").value = S.q.zone; runSearch(); } });
   S.cleanup.push(() => S.smap.destroy());
   S.tries = tries;
   if (S.chat.length) drawAnswer(S.chat[S.chat.length - 1]); else drawTries();
@@ -814,7 +777,7 @@ async function runSearch() {
   let rows = r.rows.map((x) => ({ id: x.frame_id || x.id, day: x.day, t: x.t, time: (x.time || "").slice(0, 8), zone: x.zone, zone_name: x.zone_name, text: x.text, mode: x.mode, label: x.label, action: x.action }));
   rows = rows.filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i);
   // map counts use every place; the list honours the place filter
-  const counts = {}; rows.forEach((x) => { if (S.aer.zones[x.zone]) counts[x.zone] = (counts[x.zone] || 0) + 1; });
+  const counts = {}; rows.forEach((x) => { if (VIEW("top").zones[x.zone]) counts[x.zone] = (counts[x.zone] || 0) + 1; });
   if (q.zone) rows = rows.filter((x) => x.zone === q.zone);
   $("#res-title").textContent = `${rows.length} matching frame${rows.length === 1 ? "" : "s"}`;
   $("#res-sub").textContent = [q.object && cap(q.object), q.text && `"${q.text}"`, q.zone && zname(q.zone), q.start && `from ${q.start}`, q.end && `to ${q.end}`, `night ${S.day}`].filter(Boolean).join(" · ");
@@ -889,7 +852,7 @@ async function pageReport() {
     <div class="rgrid">
       <div class="rcol">
         <section class="summary" aria-label="Summary">
-          <div class="sleft">${ICON.spark}<span class="sl">The night in one sentence</span><p>${esc(D.summary)}</p>
+          <div class="sleft">${ICON.spark}<span class="sl">The night in one sentence</span><p>${esc(D.summary.replace(/^Day \d+:\s*/, ""))}</p>
             <div class="chips"><span class="tag ok">${sc.found}/${sc.expected} real incidents caught</span>${sev(incs.some((i) => SEVS.indexOf(i.severity) >= 2) ? "CRITICAL" : "WARNING")}<span class="tag bad">${sc.false_alarms} false alarm${sc.false_alarms === 1 ? "" : "s"}</span><span class="tag">${D.summary_source === "template" ? "Written from the incident log" : "Written by Gemini"}</span></div></div>
           <div class="sright">
             <div><b>${st.looks}</b><span>frames checked</span></div><div><b>${st.rechecks}</b><span>second looks</span></div>
@@ -927,10 +890,10 @@ async function pageReport() {
   $("#r-cap").onchange = () => { setLocal("as-captions", $("#r-cap").checked); capt(); }; capt();
   $("#r-notes").oninput = () => setLocal(notesKey, $("#r-notes").value);
   $("#r-mic").onclick = () => listen((t) => { $("#r-notes").value = ($("#r-notes").value + " " + t).trim(); setLocal(notesKey, $("#r-notes").value); });
-  $("#r-say").onclick = () => speak(`Night ${D.day} report. ${D.summary} ${recs[0] ? "Recommendation: " + recs[0].text : ""}`);
+  $("#r-say").onclick = () => speak(`Night ${D.day} report. ${D.summary.replace(/^Day \d+:\s*/, "")} ${recs[0] ? "Recommendation: " + recs[0].text : ""}`);
   $("#r-print").onclick = () => window.print();
   syncSel();
-  const RM = new Aerial($("#rmap"), { controls: false, toggle: false, labels: [], route: false, onIncident: (id) => go(`incidents/${id}`) });
+  const RM = new Aerial($("#rmap"), { controls: false, toggle: false, labels: [], route: false, view: "top", onIncident: (id) => go(`incidents/${id}`) });
   S.cleanup.push(() => RM.destroy());
   const pins = {}; incs.filter((i) => i.severity !== "INFO").forEach((i) => { const a = A[i.alerts[i.alerts.length - 1]]; if (!pins[i.zone] || SEVS.indexOf(a.severity) > SEVS.indexOf(pins[i.zone].severity)) pins[i.zone] = { ...a, old: V[i.id]?.verdict === "false_alarm", label: SEVS.indexOf(a.severity) >= 2 ? kindName(i.kind) : "", sub: hhmm(i.start) }; });
   RM.update({ incidents: Object.values(pins) });
@@ -953,21 +916,20 @@ async function openFrame(fid) {
       <table><tr><th>Kind</th><th>Label</th><th>Remembered as</th><th>Doing</th></tr>${f.detections.map((d) => `<tr><td>${esc(d.kind)}</td><td>${esc(d.label)}</td><td>${esc(d.name || "")} <span class="mono dim">${esc(d.entity_id || "")}</span></td><td>${esc(d.action || d.state || "")}${d.carrying ? " · carrying " + esc(d.carrying) : ""}</td></tr>`).join("") || '<tr><td colspan="4" class="muted">Nothing</td></tr>'}</table></div>
     <div class="dsec"><h3>Objects the detector found in the picture</h3><div class="chips">${sc.scene.boxes.map((b) => `<span class="tag ${b.label === "person" ? "warn" : "accent"}">${b.label} ${b.conf.toFixed(2)}</span>`).join("") || '<span class="muted">None</span>'}</div></div>
     <div class="dsec"><h3>Telemetry</h3><div class="kv"><div><span>Latitude</span><b>${f.lat.toFixed(6)}</b></div><div><span>Longitude</span><b>${f.lon.toFixed(6)}</b></div><div><span>Altitude</span><b>${f.alt} m</b></div><div><span>Battery</span><b>${f.battery}%</b></div><div><span>Wind</span><b>${f.wind} m/s</b></div><div><span>Camera</span><b>${f.night ? (f.spotlight ? "IR + light" : "IR") : "Day"}</b></div></div></div>
-    <div class="dsec"><h3>Where</h3><div class="minimap" style="height:200px"><div class="map" id="dr-map"></div></div><div class="label" style="margin-top:6px">The place comes from the GPS fix (nearest waypoint), not from the text.</div></div>
+    <div class="dsec"><h3>Where</h3><div class="minimap" style="height:220px"><div id="dr-map" style="height:100%"></div></div><div class="label" style="margin-top:6px">The place comes from the GPS fix (nearest waypoint), not from the text.</div></div>
     <div class="dsec"><h3>As received (DJI SRT format)</h3><pre>${esc(f.srt)}</pre></div>`;
   const el = document.createElement("div"); $("#dr-media").appendChild(el); el.style.aspectRatio = "16/9";
   const mv = new MediaView(el);
   const set = (m) => { $$("#dr-ir button").forEach((b) => b.classList.toggle("on", b.dataset.v === m)); showFrame(mv, f, m); };
   $$("#dr-ir button").forEach((b) => (b.onclick = () => set(b.dataset.v))); set("auto");
   mv.hud(`<div class="tr"><span class="chipx">${dateOf(D, f.t)}  ${f.time}</span></div><div class="bl"><span class="chipx"><em>Alt</em>${Math.round(f.alt)} m</span><span class="chipx"><em>Bat</em>${f.battery}%</span><span class="chipx"><em>GPS</em>${f.lat.toFixed(5)}, ${f.lon.toFixed(5)}</span></div>`);
-  const close = () => { dr.hidden = true; mv.destroy(); if (dmap) dmap.map.remove(); document.removeEventListener("keydown", esck); };
+  const dmap = new Aerial($("#dr-map"), { controls: false, toggle: false, labels: [f.zone], route: false, view: "top", focusZone: f.zone, zoom: 1.6 });
+  dmap.update({ drone: f.zone });
+  const close = () => { dr.hidden = true; mv.destroy(); dmap.destroy(); document.removeEventListener("keydown", esck); };
   const esck = (e) => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", esck);
   $("#drawer-x").onclick = close; dr.onclick = (e) => { if (e.target === dr) close(); };
   $$("#drawer-body a[href]").forEach((a) => a.addEventListener("click", close));
-  let dmap = null;
-  dmap = await makeMap($("#dr-map"), { compact: true });
-  if (dmap) { S.maps = S.maps.filter((m) => m !== dmap.map); dmap.drone(f.zone); dmap.focus(f.zone, 17.4); }
 }
 /* ================= UNDER THE HOOD ================= */
 const HOOD = { trace: "Agent trace", try: "Try your own frame", experiments: "Experiments", how: "How it works", media: "Media & sources", clip: "Real clip" };
@@ -989,7 +951,7 @@ async function hoodTrace() {
     const rows = await api(`/api/day/${S.day}/trace?start=${$("#tr-a").value}&end=${$("#tr-b").value}&kinds=${$("#tr-k").value}`);
     $("#tr-res").innerHTML = rows.map((m) => `<div class="trace-row"><span class="mono">${m.time}</span><span><span class="who ${m.from}">${cap(m.from)}</span> <span class="dim">→</span> <span class="who ${m.to}">${cap(m.to)}</span> <span class="tag">${m.kind}</span></span><span>${esc(m.content)}</span></div>`).join("") || '<div class="empty">Nothing in this window.</div>';
   };
-  $("#tr-go").onclick = run; run();
+  $("#tr-go").onclick = run; ["tr-a", "tr-b", "tr-k"].forEach((id) => ($("#" + id).onchange = run)); run();
 }
 async function hoodTry() {
   const zs = Object.entries(S.ov.site.zones).filter(([z]) => z !== "dock").map(([z, v]) => `<option value="${z}">${esc(cap(v.name))}</option>`).join("");
@@ -1058,7 +1020,7 @@ async function hoodHow() {
       <p><b>Feedback with a safety floor.</b> Learning can only quiet rules about known people and schedules, never a critical one.</p>
       <p><b>Precompute, then replay.</b> The site serves stored results; only Ask and Try run live, so a quota never breaks the demo.</p></div>
       <div class="panel card prose"><h2 style="margin-bottom:10px">What is real and what is simulated</h2>
-      <p><b>Real:</b> the agent code, rules, memory, index, tests and experiments; the satellite map (MapTiler); the warehouse park's outline and buildings (OpenStreetMap); the footage and photos (stock); the boxes on them (YOLOX-M, run offline).</p>
+      <p><b>Real:</b> the agent code, rules, memory, index, tests and experiments; the warehouse park's outline (OpenStreetMap), used for GPS; the footage and photos (stock); the boxes on them (YOLOX-M, run offline).</p>
       <p><b>Simulated:</b> the yard's name, its people and events, the drone's flights and telemetry, the frame descriptions the agent reads, and the operator's approvals and verdicts. The thermal view of RGB footage is a false-colour filter.</p>
       <p><b>Scale:</b> Watcher, rules and memory run on the dock computer (0.3 ms per frame without models); only changed frames go to a vision model. Per site: a queue per drone, stateless Analyst workers, memory in Postgres, frames in object storage.</p></div></div>`;
 }
@@ -1080,13 +1042,13 @@ async function hoodClip() {
 
 /* ================= boot ================= */
 (async function init() {
-  [S.ov, S.cfg, S.man, S.aer] = await Promise.all([api("/api/overview"), api("/api/config").catch(() => ({})), api("/static/media/manifest.json"), api("/static/media/aerial.json")]);
+  [S.ov, S.man, S.aer] = await Promise.all([api("/api/overview"), api("/static/media/manifest.json"), api("/static/media/aerial.json")]);
   S.day = +local("as-day", 1) || 1;
   if (!S.ov.days.some((d) => d.day === S.day)) S.day = 1;
   dayPicker(); navBadge();
   $("#brief").onclick = async () => {
     if (S.page === "live" && $("#agent-line")) return speak($("#agent-line").textContent);
-    const D = await getDay(S.day); speak(`Night ${S.day}. ${D.summary}`);
+    const D = await getDay(S.day); speak(`Night ${S.day}. ${D.summary.replace(/^Day \d+:\s*/, "")}`);
   };
   $("#topsearch").onsubmit = (e) => {
     e.preventDefault(); const q = $("#topq").value.trim(); if (!q) return; $("#topq").value = "";

@@ -1,98 +1,256 @@
 {
- "size": [
-  612,
-  459
- ],
- "zones": {
-  "warehouse": [
-   450,
-   268
-  ],
-  "loading_bay": [
-   212,
-   338
-  ],
-  "parking": [
-   262,
-   392
-  ],
-  "main_gate": [
-   34,
-   342
-  ],
-  "office": [
-   500,
-   392
-  ],
-  "storage_yard": [
-   150,
-   232
-  ],
-  "fuel_tank": [
-   437,
-   326
-  ],
-  "north_fence": [
-   318,
-   196
-  ],
-  "east_fence": [
-   596,
-   276
-  ],
-  "south_fence": [
-   180,
-   440
-  ],
-  "west_fence": [
-   22,
-   292
-  ],
-  "dock": [
-   528,
-   246
-  ]
+ "views": {
+  "aerial": {
+   "src": "/static/media/aerial.jpg",
+   "size": [
+    1600,
+    900
+   ],
+   "focus": [
+    820,
+    560
+   ],
+   "zones": {
+    "dock": [
+     1215,
+     452
+    ],
+    "warehouse": [
+     1068,
+     556
+    ],
+    "loading_bay": [
+     790,
+     676
+    ],
+    "office": [
+     832,
+     762
+    ],
+    "storage_yard": [
+     232,
+     652
+    ],
+    "parking": [
+     1160,
+     838
+    ],
+    "main_gate": [
+     905,
+     860
+    ],
+    "fuel_tank": [
+     1323,
+     660
+    ],
+    "north_fence": [
+     860,
+     330
+    ],
+    "east_fence": [
+     1560,
+     500
+    ],
+    "south_fence": [
+     1430,
+     725
+    ],
+    "west_fence": [
+     95,
+     575
+    ]
+   },
+   "fence": [
+    [
+     95,
+     575
+    ],
+    [
+     60,
+     300
+    ],
+    [
+     480,
+     290
+    ],
+    [
+     860,
+     330
+    ],
+    [
+     1150,
+     340
+    ],
+    [
+     1540,
+     420
+    ],
+    [
+     1560,
+     500
+    ],
+    [
+     1540,
+     560
+    ],
+    [
+     1430,
+     725
+    ],
+    [
+     1160,
+     838
+    ],
+    [
+     905,
+     860
+    ],
+    [
+     560,
+     880
+    ],
+    [
+     232,
+     700
+    ],
+    [
+     95,
+     575
+    ]
+   ]
+  },
+  "top": {
+   "src": "/static/media/topdown.jpg",
+   "size": [
+    1600,
+    1200
+   ],
+   "focus": [
+    800,
+    640
+   ],
+   "zones": {
+    "dock": [
+     1120,
+     700
+    ],
+    "warehouse": [
+     1040,
+     870
+    ],
+    "loading_bay": [
+     1075,
+     520
+    ],
+    "office": [
+     872,
+     1022
+    ],
+    "storage_yard": [
+     340,
+     940
+    ],
+    "parking": [
+     120,
+     430
+    ],
+    "main_gate": [
+     1335,
+     800
+    ],
+    "fuel_tank": [
+     1190,
+     905
+    ],
+    "north_fence": [
+     880,
+     330
+    ],
+    "east_fence": [
+     1400,
+     620
+    ],
+    "south_fence": [
+     1290,
+     965
+    ],
+    "west_fence": [
+     200,
+     640
+    ]
+   },
+   "fence": [
+    [
+     150,
+     700
+    ],
+    [
+     60,
+     360
+    ],
+    [
+     200,
+     200
+    ],
+    [
+     330,
+     180
+    ],
+    [
+     560,
+     150
+    ],
+    [
+     700,
+     250
+    ],
+    [
+     830,
+     385
+    ],
+    [
+     1000,
+     330
+    ],
+    [
+     1300,
+     540
+    ],
+    [
+     1420,
+     620
+    ],
+    [
+     1380,
+     820
+    ],
+    [
+     1290,
+     980
+    ],
+    [
+     960,
+     1090
+    ],
+    [
+     800,
+     1105
+    ],
+    [
+     560,
+     1110
+    ],
+    [
+     340,
+     1000
+    ],
+    [
+     150,
+     700
+    ]
+   ]
+  }
  },
- "fence": [
-  [
-   85.0,
-   190.0
-  ],
-  [
-   300.0,
-   192.0
-  ],
-  [
-   470.0,
-   203.0
-  ],
-  [
-   596.0,
-   232.0
-  ],
-  [
-   608.0,
-   300.0
-  ]
- ],
- "west_fence": [
-  [
-   85.0,
-   190.0
-  ],
-  [
-   40.0,
-   250.0
-  ],
-  [
-   18.0,
-   312.0
-  ]
- ],
- "focus": [
-  306,
-  330
- ],
- "credit": "Aerial photo: Getty Images (preview). Replace with a licensed or free photo before public use; then update zone points here.",
- "note": "Zone points are pixel positions in the 612 x 459 source photo. The image file is 3x that size."
+ "credit": "Aerial and top-down photos supplied by the project author. Pins are illustrative, placed by hand.",
+ "note": "Zone pixel positions are in each view's own size; the yard name and events are simulated."
 }
