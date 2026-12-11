@@ -638,7 +638,7 @@ Two visual rules hold everywhere. The **blue gradient** means the agent is speak
 Requires **Python 3.10+**.
 
 ```bash
-git clone https://github.com/<Sanidhya-Jindal>/skysentry-ai.git
+git clone https://github.com/Sanidhya-Jindal/skysentry-ai.git
 cd skysentry-ai
 pip install -r requirements.txt
 
